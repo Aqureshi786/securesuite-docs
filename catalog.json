@@ -1,0 +1,844 @@
+[
+ {
+  "n": "securePMS",
+  "t": "Property management: reservations, front desk, cashiering, night audit and the mobile app",
+  "c": "#2ed6a8",
+  "docs": [
+   {
+    "d": "Brochure",
+    "folder": "Brochure"
+   },
+   {
+    "d": "Sales Deck",
+    "folder": "Sales-Deck"
+   },
+   {
+    "d": "Handout",
+    "folder": "Handout"
+   },
+   {
+    "d": "User Guide",
+    "folder": "User-Guide"
+   },
+   {
+    "d": "Knowledge Base",
+    "folder": "Knowledge-Base"
+   },
+   {
+    "d": "Functional Design",
+    "folder": "Functional-Design"
+   },
+   {
+    "d": "Change Log",
+    "folder": "Change-Log"
+   },
+   {
+    "d": "System Requirements",
+    "folder": "System-Requirements"
+   },
+   {
+    "d": "Installation Guide",
+    "folder": "Installation-Guide"
+   },
+   {
+    "d": "Diagrams",
+    "folder": "Diagrams"
+   },
+   {
+    "d": "Technical Design",
+    "folder": "Technical-Design"
+   },
+   {
+    "d": "Database Layout",
+    "folder": "Database-Layout"
+   },
+   {
+    "d": "API Reference",
+    "folder": "API-Reference"
+   },
+   {
+    "d": "Code Layout",
+    "folder": "Code-Layout"
+   }
+  ]
+ },
+ {
+  "n": "secureFIN",
+  "t": "Hotel accounting",
+  "c": "#f4c56b",
+  "docs": [
+   {
+    "d": "Brochure",
+    "folder": "Brochure"
+   },
+   {
+    "d": "Sales Deck",
+    "folder": "Sales-Deck"
+   },
+   {
+    "d": "Handout",
+    "folder": "Handout"
+   },
+   {
+    "d": "User Guide",
+    "folder": "User-Guide"
+   },
+   {
+    "d": "Knowledge Base",
+    "folder": "Knowledge-Base"
+   },
+   {
+    "d": "Functional Design",
+    "folder": "Functional-Design"
+   },
+   {
+    "d": "Change Log",
+    "folder": "Change-Log"
+   },
+   {
+    "d": "System Requirements",
+    "folder": "System-Requirements"
+   },
+   {
+    "d": "Installation Guide",
+    "folder": "Installation-Guide"
+   },
+   {
+    "d": "Diagrams",
+    "folder": "Diagrams"
+   },
+   {
+    "d": "Technical Design",
+    "folder": "Technical-Design"
+   },
+   {
+    "d": "Database Layout",
+    "folder": "Database-Layout"
+   },
+   {
+    "d": "API Reference",
+    "folder": "API-Reference"
+   },
+   {
+    "d": "Code Layout",
+    "folder": "Code-Layout"
+   }
+  ]
+ },
+ {
+  "n": "secureINSIGHT",
+  "t": "Analytics and AI analyst",
+  "c": "#4fd1e8",
+  "docs": [
+   {
+    "d": "Brochure",
+    "folder": "Brochure"
+   },
+   {
+    "d": "Sales Deck",
+    "folder": "Sales-Deck"
+   },
+   {
+    "d": "Handout",
+    "folder": "Handout"
+   },
+   {
+    "d": "User Guide",
+    "folder": "User-Guide"
+   },
+   {
+    "d": "Knowledge Base",
+    "folder": "Knowledge-Base"
+   },
+   {
+    "d": "Functional Design",
+    "folder": "Functional-Design"
+   },
+   {
+    "d": "Change Log",
+    "folder": "Change-Log"
+   },
+   {
+    "d": "System Requirements",
+    "folder": "System-Requirements"
+   },
+   {
+    "d": "Installation Guide",
+    "folder": "Installation-Guide"
+   },
+   {
+    "d": "Diagrams",
+    "folder": "Diagrams"
+   },
+   {
+    "d": "Technical Design",
+    "folder": "Technical-Design"
+   },
+   {
+    "d": "Database Layout",
+    "folder": "Database-Layout"
+   },
+   {
+    "d": "API Reference",
+    "folder": "API-Reference"
+   },
+   {
+    "d": "Code Layout",
+    "folder": "Code-Layout"
+   }
+  ]
+ },
+ {
+  "n": "secureHK",
+  "t": "Housekeeping",
+  "c": "#a78bfa",
+  "docs": [
+   {
+    "d": "Brochure",
+    "folder": "Brochure"
+   },
+   {
+    "d": "Sales Deck",
+    "folder": "Sales-Deck"
+   },
+   {
+    "d": "Handout",
+    "folder": "Handout"
+   },
+   {
+    "d": "User Guide",
+    "folder": "User-Guide"
+   },
+   {
+    "d": "Knowledge Base",
+    "folder": "Knowledge-Base"
+   },
+   {
+    "d": "Functional Design",
+    "folder": "Functional-Design"
+   },
+   {
+    "d": "Change Log",
+    "folder": "Change-Log"
+   },
+   {
+    "d": "System Requirements",
+    "folder": "System-Requirements"
+   },
+   {
+    "d": "Installation Guide",
+    "folder": "Installation-Guide"
+   },
+   {
+    "d": "Diagrams",
+    "folder": "Diagrams"
+   },
+   {
+    "d": "Technical Design",
+    "folder": "Technical-Design"
+   },
+   {
+    "d": "Database Layout",
+    "folder": "Database-Layout"
+   },
+   {
+    "d": "API Reference",
+    "folder": "API-Reference"
+   },
+   {
+    "d": "Code Layout",
+    "folder": "Code-Layout"
+   }
+  ]
+ },
+ {
+  "n": "secureLOYALTY",
+  "t": "Loyalty programme",
+  "c": "#5b9bff",
+  "docs": [
+   {
+    "d": "Brochure",
+    "folder": "Brochure"
+   },
+   {
+    "d": "Sales Deck",
+    "folder": "Sales-Deck"
+   },
+   {
+    "d": "Handout",
+    "folder": "Handout"
+   },
+   {
+    "d": "User Guide",
+    "folder": "User-Guide"
+   },
+   {
+    "d": "Knowledge Base",
+    "folder": "Knowledge-Base"
+   },
+   {
+    "d": "Functional Design",
+    "folder": "Functional-Design"
+   },
+   {
+    "d": "Change Log",
+    "folder": "Change-Log"
+   },
+   {
+    "d": "System Requirements",
+    "folder": "System-Requirements"
+   },
+   {
+    "d": "Installation Guide",
+    "folder": "Installation-Guide"
+   },
+   {
+    "d": "Diagrams",
+    "folder": "Diagrams"
+   },
+   {
+    "d": "Technical Design",
+    "folder": "Technical-Design"
+   },
+   {
+    "d": "Database Layout",
+    "folder": "Database-Layout"
+   },
+   {
+    "d": "API Reference",
+    "folder": "API-Reference"
+   },
+   {
+    "d": "Code Layout",
+    "folder": "Code-Layout"
+   }
+  ]
+ },
+ {
+  "n": "secureREST",
+  "t": "Restaurant reservations",
+  "c": "#e6a93e",
+  "docs": [
+   {
+    "d": "Brochure",
+    "folder": "Brochure"
+   },
+   {
+    "d": "Sales Deck",
+    "folder": "Sales-Deck"
+   },
+   {
+    "d": "Handout",
+    "folder": "Handout"
+   },
+   {
+    "d": "User Guide",
+    "folder": "User-Guide"
+   },
+   {
+    "d": "Knowledge Base",
+    "folder": "Knowledge-Base"
+   },
+   {
+    "d": "Functional Design",
+    "folder": "Functional-Design"
+   },
+   {
+    "d": "Change Log",
+    "folder": "Change-Log"
+   },
+   {
+    "d": "System Requirements",
+    "folder": "System-Requirements"
+   },
+   {
+    "d": "Installation Guide",
+    "folder": "Installation-Guide"
+   },
+   {
+    "d": "Diagrams",
+    "folder": "Diagrams"
+   },
+   {
+    "d": "Technical Design",
+    "folder": "Technical-Design"
+   },
+   {
+    "d": "Database Layout",
+    "folder": "Database-Layout"
+   },
+   {
+    "d": "API Reference",
+    "folder": "API-Reference"
+   },
+   {
+    "d": "Code Layout",
+    "folder": "Code-Layout"
+   }
+  ]
+ },
+ {
+  "n": "secureTAP",
+  "t": "Board package check by keycard",
+  "c": "#e6a93e",
+  "docs": [
+   {
+    "d": "Brochure",
+    "folder": "Brochure"
+   },
+   {
+    "d": "Sales Deck",
+    "folder": "Sales-Deck"
+   },
+   {
+    "d": "Handout",
+    "folder": "Handout"
+   },
+   {
+    "d": "User Guide",
+    "folder": "User-Guide"
+   },
+   {
+    "d": "Knowledge Base",
+    "folder": "Knowledge-Base"
+   },
+   {
+    "d": "Functional Design",
+    "folder": "Functional-Design"
+   },
+   {
+    "d": "Change Log",
+    "folder": "Change-Log"
+   },
+   {
+    "d": "System Requirements",
+    "folder": "System-Requirements"
+   },
+   {
+    "d": "Installation Guide",
+    "folder": "Installation-Guide"
+   },
+   {
+    "d": "Diagrams",
+    "folder": "Diagrams"
+   },
+   {
+    "d": "Technical Design",
+    "folder": "Technical-Design"
+   },
+   {
+    "d": "Database Layout",
+    "folder": "Database-Layout"
+   },
+   {
+    "d": "API Reference",
+    "folder": "API-Reference"
+   },
+   {
+    "d": "Code Layout",
+    "folder": "Code-Layout"
+   }
+  ]
+ },
+ {
+  "n": "secureSPA",
+  "t": "Spa and wellness",
+  "c": "#5b9bff",
+  "docs": [
+   {
+    "d": "Brochure",
+    "folder": "Brochure"
+   },
+   {
+    "d": "Sales Deck",
+    "folder": "Sales-Deck"
+   },
+   {
+    "d": "Handout",
+    "folder": "Handout"
+   },
+   {
+    "d": "User Guide",
+    "folder": "User-Guide"
+   },
+   {
+    "d": "Knowledge Base",
+    "folder": "Knowledge-Base"
+   },
+   {
+    "d": "Functional Design",
+    "folder": "Functional-Design"
+   },
+   {
+    "d": "Change Log",
+    "folder": "Change-Log"
+   },
+   {
+    "d": "System Requirements",
+    "folder": "System-Requirements"
+   },
+   {
+    "d": "Installation Guide",
+    "folder": "Installation-Guide"
+   },
+   {
+    "d": "Diagrams",
+    "folder": "Diagrams"
+   },
+   {
+    "d": "Technical Design",
+    "folder": "Technical-Design"
+   },
+   {
+    "d": "Database Layout",
+    "folder": "Database-Layout"
+   },
+   {
+    "d": "API Reference",
+    "folder": "API-Reference"
+   },
+   {
+    "d": "Code Layout",
+    "folder": "Code-Layout"
+   }
+  ]
+ },
+ {
+  "n": "secureHSIA",
+  "t": "Guest Wi-Fi",
+  "c": "#5b9bff",
+  "docs": [
+   {
+    "d": "Brochure",
+    "folder": "Brochure"
+   },
+   {
+    "d": "Sales Deck",
+    "folder": "Sales-Deck"
+   },
+   {
+    "d": "Handout",
+    "folder": "Handout"
+   },
+   {
+    "d": "User Guide",
+    "folder": "User-Guide"
+   },
+   {
+    "d": "Knowledge Base",
+    "folder": "Knowledge-Base"
+   },
+   {
+    "d": "Functional Design",
+    "folder": "Functional-Design"
+   },
+   {
+    "d": "Change Log",
+    "folder": "Change-Log"
+   },
+   {
+    "d": "System Requirements",
+    "folder": "System-Requirements"
+   },
+   {
+    "d": "Installation Guide",
+    "folder": "Installation-Guide"
+   },
+   {
+    "d": "Diagrams",
+    "folder": "Diagrams"
+   },
+   {
+    "d": "Technical Design",
+    "folder": "Technical-Design"
+   },
+   {
+    "d": "Database Layout",
+    "folder": "Database-Layout"
+   },
+   {
+    "d": "API Reference",
+    "folder": "API-Reference"
+   },
+   {
+    "d": "Code Layout",
+    "folder": "Code-Layout"
+   }
+  ]
+ },
+ {
+  "n": "secureASSET",
+  "t": "Assets and maintenance",
+  "c": "#a78bfa",
+  "docs": [
+   {
+    "d": "Brochure",
+    "folder": "Brochure"
+   },
+   {
+    "d": "Sales Deck",
+    "folder": "Sales-Deck"
+   },
+   {
+    "d": "Handout",
+    "folder": "Handout"
+   },
+   {
+    "d": "User Guide",
+    "folder": "User-Guide"
+   },
+   {
+    "d": "Knowledge Base",
+    "folder": "Knowledge-Base"
+   },
+   {
+    "d": "Functional Design",
+    "folder": "Functional-Design"
+   },
+   {
+    "d": "Change Log",
+    "folder": "Change-Log"
+   },
+   {
+    "d": "System Requirements",
+    "folder": "System-Requirements"
+   },
+   {
+    "d": "Installation Guide",
+    "folder": "Installation-Guide"
+   },
+   {
+    "d": "Diagrams",
+    "folder": "Diagrams"
+   },
+   {
+    "d": "Technical Design",
+    "folder": "Technical-Design"
+   },
+   {
+    "d": "Database Layout",
+    "folder": "Database-Layout"
+   },
+   {
+    "d": "API Reference",
+    "folder": "API-Reference"
+   },
+   {
+    "d": "Code Layout",
+    "folder": "Code-Layout"
+   }
+  ]
+ },
+ {
+  "n": "secureSIGNAGE",
+  "t": "Digital signage",
+  "c": "#5b9bff",
+  "docs": [
+   {
+    "d": "Brochure",
+    "folder": "Brochure"
+   },
+   {
+    "d": "Sales Deck",
+    "folder": "Sales-Deck"
+   },
+   {
+    "d": "Handout",
+    "folder": "Handout"
+   },
+   {
+    "d": "User Guide",
+    "folder": "User-Guide"
+   },
+   {
+    "d": "Knowledge Base",
+    "folder": "Knowledge-Base"
+   },
+   {
+    "d": "Functional Design",
+    "folder": "Functional-Design"
+   },
+   {
+    "d": "Change Log",
+    "folder": "Change-Log"
+   },
+   {
+    "d": "System Requirements",
+    "folder": "System-Requirements"
+   },
+   {
+    "d": "Installation Guide",
+    "folder": "Installation-Guide"
+   },
+   {
+    "d": "Diagrams",
+    "folder": "Diagrams"
+   },
+   {
+    "d": "Technical Design",
+    "folder": "Technical-Design"
+   },
+   {
+    "d": "Database Layout",
+    "folder": "Database-Layout"
+   },
+   {
+    "d": "API Reference",
+    "folder": "API-Reference"
+   },
+   {
+    "d": "Code Layout",
+    "folder": "Code-Layout"
+   }
+  ]
+ },
+ {
+  "n": "secureTV",
+  "t": "In-room TV and casting",
+  "c": "#5b9bff",
+  "docs": [
+   {
+    "d": "Brochure",
+    "folder": "Brochure"
+   },
+   {
+    "d": "Sales Deck",
+    "folder": "Sales-Deck"
+   },
+   {
+    "d": "Handout",
+    "folder": "Handout"
+   },
+   {
+    "d": "User Guide",
+    "folder": "User-Guide"
+   },
+   {
+    "d": "Knowledge Base",
+    "folder": "Knowledge-Base"
+   },
+   {
+    "d": "Functional Design",
+    "folder": "Functional-Design"
+   },
+   {
+    "d": "Change Log",
+    "folder": "Change-Log"
+   },
+   {
+    "d": "System Requirements",
+    "folder": "System-Requirements"
+   },
+   {
+    "d": "Installation Guide",
+    "folder": "Installation-Guide"
+   },
+   {
+    "d": "Diagrams",
+    "folder": "Diagrams"
+   },
+   {
+    "d": "Technical Design",
+    "folder": "Technical-Design"
+   },
+   {
+    "d": "Database Layout",
+    "folder": "Database-Layout"
+   },
+   {
+    "d": "API Reference",
+    "folder": "API-Reference"
+   },
+   {
+    "d": "Code Layout",
+    "folder": "Code-Layout"
+   }
+  ]
+ },
+ {
+  "n": "secureHR",
+  "t": "HR and payroll",
+  "c": "#f28bb6",
+  "docs": [
+   {
+    "d": "Brochure",
+    "folder": "Brochure"
+   },
+   {
+    "d": "Sales Deck",
+    "folder": "Sales-Deck"
+   },
+   {
+    "d": "Handout",
+    "folder": "Handout"
+   },
+   {
+    "d": "User Guide",
+    "folder": "User-Guide"
+   },
+   {
+    "d": "Knowledge Base",
+    "folder": "Knowledge-Base"
+   },
+   {
+    "d": "Functional Design",
+    "folder": "Functional-Design"
+   },
+   {
+    "d": "Change Log",
+    "folder": "Change-Log"
+   },
+   {
+    "d": "System Requirements",
+    "folder": "System-Requirements"
+   },
+   {
+    "d": "Installation Guide",
+    "folder": "Installation-Guide"
+   },
+   {
+    "d": "Diagrams",
+    "folder": "Diagrams"
+   },
+   {
+    "d": "Technical Design",
+    "folder": "Technical-Design"
+   },
+   {
+    "d": "Database Layout",
+    "folder": "Database-Layout"
+   },
+   {
+    "d": "API Reference",
+    "folder": "API-Reference"
+   },
+   {
+    "d": "Code Layout",
+    "folder": "Code-Layout"
+   }
+  ]
+ },
+ {
+  "n": "secureSuite",
+  "t": "Suite-wide packs: sales deck, training, acceptance tests and the capability showcase",
+  "c": "#9fb3d6",
+  "docs": [
+   {
+    "d": "Sales Deck",
+    "folder": "Sales-Deck"
+   },
+   {
+    "d": "Training Programme",
+    "folder": "Training-Programme"
+   },
+   {
+    "d": "Acceptance Test Pack",
+    "folder": "Acceptance-Test-Pack"
+   },
+   {
+    "d": "Capability Showcase",
+    "folder": "capability-showcase"
+   }
+  ]
+ }
+]

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>secureFIN Technical Design</title>
+<meta name="claude:search" content="secureFIN technical design posting engine tenancy roles feeds close deployment">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, experienced hotel-systems writer
+   IDEA: a chaptered binder from the Pegasus documentation shelf
+   PICTURE: tables, drawn screens and diagrams beside the text
+   COLOUR and TYPE: Pegasus2 navy, teal and amber; Space Grotesk, Inter, JetBrains Mono
+   LAYOUT: sticky contents on the left, one reading column */
+
+:root{color-scheme:dark;--bg:#080d1a;--bg2:#0a1020;--card:#101a31;--card2:#13203b;--line:#1e2a46;--line2:#263455;--ink:#eef3fb;--ink2:#c6d2e6;--muted:#8193b2;--amber:#e6a93e;--teal:#2ed6a8;--blue:#5b9bff;--red:#f2706e;--d:"Space Grotesk",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--d);margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}h3{font-size:19px;margin:30px 0 8px}
+a{color:var(--blue)}
+.nav{position:sticky;top:0;z-index:5;background:rgba(8,13,26,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:16px;padding:10px max(4vw,16px)}
+.nav img{height:34px;width:auto;display:block;padding-right:14px;border-right:1px solid var(--line2)}
+.nav b{font:700 17px var(--d)}.nav b span{color:var(--teal)}
+.nav input{margin-left:auto;font:16px Inter,sans-serif;min-height:42px;width:min(260px,45vw);padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--ink)}
+.nav input:focus-visible,.toc a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.hero{padding:clamp(36px,5vw,64px) max(4vw,16px);background:radial-gradient(800px 420px at 85% 0%,rgba(46,214,168,.14),transparent 60%);border-bottom:1px solid var(--line)}
+.hero p{color:var(--ink2);font-size:18px;max-width:64ch;margin:14px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.meta span{font:500 13px var(--m);color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:4px 12px}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:36px max(4vw,16px) 60px}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow-y:auto;font-size:15px}
+.toc a{display:block;color:var(--ink2);text-decoration:none;padding:7px 10px;border-radius:8px;border-left:2px solid transparent}
+.toc a:hover{background:var(--card);color:var(--ink)}.toc a.on{border-left-color:var(--teal);color:var(--ink);background:var(--card)}
+.toc small{font:500 13px var(--m);color:var(--muted);margin-right:6px}
+main{max-width:780px}
+main section{padding-bottom:30px;margin-bottom:34px;border-bottom:1px solid var(--line)}
+.ch{font:500 13px var(--m);color:var(--amber);display:block;margin-bottom:6px}
+main p{color:var(--ink2);margin:10px 0}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:14px 0}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 12px 44px;color:var(--ink2)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:9px;background:var(--card2);border:1px solid var(--line2);display:grid;place-items:center;font:600 14px var(--m);color:var(--teal)}
+ol.steps b,main li b{color:var(--ink)}
+ul.dots{padding-left:20px;color:var(--ink2)}ul.dots li{margin:4px 0}
+.ui{font:500 14px var(--m);background:var(--card2);border:1px solid var(--line2);border-radius:6px;padding:1px 7px;color:var(--ink);white-space:nowrap}
+.tip,.warn{border-radius:12px;padding:14px 16px;margin:16px 0;font-size:15.5px;color:var(--ink2)}
+.tip{background:rgba(46,214,168,.08);border:1px solid rgba(46,214,168,.3)}.warn{background:rgba(230,169,62,.08);border:1px solid rgba(230,169,62,.35)}
+.tip b,.warn b{color:var(--ink)}
+figure{margin:20px 0;background:var(--card);border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:10px 14px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.mock{padding:14px}
+.chrome{display:flex;align-items:center;gap:7px;padding:9px 14px;background:var(--card2);border-bottom:1px solid var(--line)}
+.chrome i{width:9px;height:9px;border-radius:50%;background:var(--line2)}.chrome span{margin-left:8px;font:13px var(--m);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13.5px}
+tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+.pill{font:500 13px var(--m);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t{background:rgba(46,214,168,.14);color:var(--teal)}.a{background:rgba(230,169,62,.15);color:var(--amber)}.b{background:rgba(91,155,255,.15);color:var(--blue)}.r{background:rgba(242,112,110,.15);color:var(--red)}
+.layout{display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:220px;font-size:14px}
+.layout div{border:1px dashed var(--line2);margin:6px;border-radius:8px;padding:10px;color:var(--ink2)}
+.layout .top{grid-column:1/-1}.layout b{display:block;color:var(--teal);font:500 13px var(--m)}
+details.q{border-bottom:1px solid var(--line);padding:12px 0}details.q summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.hidden{display:none}
+.nores{color:var(--muted);padding:20px;border:1px dashed var(--line2);border-radius:12px}
+footer{padding:28px max(4vw,16px);color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+footer img{height:38px;width:auto;display:block;margin-bottom:10px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.toc{position:static;max-height:none;display:flex;gap:4px;overflow-x:auto}.toc a{flex:none;border-left:0}.toc small{display:none}}
+@media(max-width:600px){.nav img{display:none}.layout{grid-template-columns:1fr}.layout .top{grid-column:auto}}
+@media print{.nav,.toc{display:none}.wrap{display:block}figure,section{break-inside:avoid}}
+
+</style></head><body>
+<nav class="nav"><div class="in"><img src="logo.png" alt="Pegasus Hospitality"><b>secure<span>FIN</span> Technical Design</b><input type="search" id="q" placeholder="Search this document" aria-label="Search this document"></div></nav>
+<header class="hero"><h1>secureFIN Technical Design</h1><p>How secureFIN is put together: the sealed posting engine, tenants and entities, the role policy, revenue feeds, the close, deployment shapes and configuration.</p><div class="meta"><span>For IT, auditors and architects</span><span>December 2026 build</span><span>Read with the Database Layout and API Reference</span></div></header>
+<div class="wrap"><nav class="toc" id="toc" aria-label="Contents"></nav><main id="main">
+<style>details.tb{border:1px solid #1e2a46;border-radius:10px;margin:8px 0;background:#101a31}details.tb summary{cursor:pointer;padding:10px 14px;display:flex;justify-content:space-between;gap:12px;font-size:14px}details.tb summary span{color:#8193b2;font-size:12.5px}details.tb[open] summary{border-bottom:1px solid #1e2a46}details.tb .scroll{margin:0}details.tb table{margin:0}.tdoc{padding:10px 14px 0;margin:0;color:#c6d2e6;font-size:14px}code{font-family:"JetBrains Mono",monospace;font-size:.88em;color:#2ed6a8}.mth{display:inline-block;min-width:52px;font:600 11px "JetBrains Mono",monospace;padding:2px 6px;border-radius:5px;text-align:center}.GET{background:#5b9bff22;color:#5b9bff}.POST{background:#2ed6a822;color:#2ed6a8}.PUT,.PATCH{background:#e6a93e22;color:#e6a93e}.DELETE{background:#f2706e22;color:#f2706e}pre.ex{background:#0a1020;border:1px solid #1e2a46;border-radius:10px;padding:14px;overflow:auto;font:13px/1.55 "JetBrains Mono",monospace;color:#c6d2e6}</style><section id="shape"><span class="ch">Section 1</span><h2>The Shape of the System</h2>
+<p>secureFIN is a single FastAPI service with a PostgreSQL database behind it. The web console is one page that calls the same JSON API that integrations use, so there is no second code path for the screens. Revenue arrives from securePMS, securePOS and the in-room systems as API calls. Users and integrations authenticate with a key in the <code>X-API-Key</code> header.</p>
+<figure style="padding:16px;background:#101a31"><svg viewBox="0 0 980 330" role="img" aria-label="secureFIN runtime" style="display:block;width:100%;height:auto"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8193b2"/></marker></defs><path d="M220 68 C260.0 68 260.0 168 300 168" fill="none" stroke="#5e6f8f" stroke-width="1.6" marker-end="url(#ar)"/><path d="M220 168 C260.0 168 260.0 168 300 168" fill="none" stroke="#5e6f8f" stroke-width="1.6" marker-end="url(#ar)"/><path d="M220 268 C260.0 268 260.0 168 300 168" fill="none" stroke="#5e6f8f" stroke-width="1.6" marker-end="url(#ar)"/><path d="M490 168 C530.0 168 530.0 88 570 88" fill="none" stroke="#5e6f8f" stroke-width="1.6" marker-end="url(#ar)"/><text x="530.0" y="121.0" text-anchor="middle" fill="#c6d2e6" style="font:500 12px 'JetBrains Mono',monospace;paint-order:stroke;stroke:#101a31;stroke-width:5px">post</text><path d="M490 168 C530.0 168 530.0 248 570 248" fill="none" stroke="#5e6f8f" stroke-width="1.6" marker-end="url(#ar)"/><text x="530.0" y="201.0" text-anchor="middle" fill="#c6d2e6" style="font:500 12px 'JetBrains Mono',monospace;paint-order:stroke;stroke:#101a31;stroke-width:5px">read</text><path d="M660.0 116 C660.0 168.0 660.0 168.0 660.0 220" fill="none" stroke="#5e6f8f" stroke-width="1.6" marker-end="url(#ar)"/><path d="M750 248 C785.0 248 785.0 168 820 168" fill="none" stroke="#5e6f8f" stroke-width="1.6" marker-end="url(#ar)"/><rect x="30" y="40" width="190" height="56" rx="10" fill="#13203b" stroke="#8193b2" stroke-width="1.6"/><text x="125.0" y="64" text-anchor="middle" fill="#eef3fb" style="font:600 15px Inter,sans-serif">Web console</text><text x="125.0" y="83" text-anchor="middle" fill="#8193b2" style="font:500 12px Inter,sans-serif">finance office</text><rect x="30" y="140" width="190" height="56" rx="10" fill="#13203b" stroke="#8193b2" stroke-width="1.6"/><text x="125.0" y="164" text-anchor="middle" fill="#eef3fb" style="font:600 15px Inter,sans-serif">Excel toolkit</text><text x="125.0" y="183" text-anchor="middle" fill="#8193b2" style="font:500 12px Inter,sans-serif">SF_BALANCE, post JV</text><rect x="30" y="240" width="190" height="56" rx="10" fill="#13203b" stroke="#2ed6a8" stroke-width="1.6"/><text x="125.0" y="264" text-anchor="middle" fill="#eef3fb" style="font:600 15px Inter,sans-serif">Feeds</text><text x="125.0" y="283" text-anchor="middle" fill="#8193b2" style="font:500 12px Inter,sans-serif">PMS, POS, HSIA, TV</text><rect x="300" y="140" width="190" height="56" rx="10" fill="#13203b" stroke="#5b9bff" stroke-width="1.6"/><text x="395.0" y="164" text-anchor="middle" fill="#eef3fb" style="font:600 15px Inter,sans-serif">secureFIN API</text><text x="395.0" y="183" text-anchor="middle" fill="#8193b2" style="font:500 12px Inter,sans-serif">/v1, role policy</text><rect x="570" y="60" width="180" height="56" rx="10" fill="#13203b" stroke="#e6a93e" stroke-width="1.6"/><text x="660.0" y="84" text-anchor="middle" fill="#eef3fb" style="font:600 15px Inter,sans-serif">Posting engine</text><text x="660.0" y="103" text-anchor="middle" fill="#8193b2" style="font:500 12px Inter,sans-serif">sealed, append-only</text><rect x="570" y="220" width="180" height="56" rx="10" fill="#13203b" stroke="#5b9bff" stroke-width="1.6"/><text x="660.0" y="244" text-anchor="middle" fill="#eef3fb" style="font:600 15px Inter,sans-serif">Store</text><text x="660.0" y="263" text-anchor="middle" fill="#8193b2" style="font:500 12px Inter,sans-serif">all SQL</text><rect x="820" y="140" width="140" height="56" rx="10" fill="#13203b" stroke="#e6a93e" stroke-width="1.6"/><text x="890.0" y="164" text-anchor="middle" fill="#eef3fb" style="font:600 15px Inter,sans-serif">PostgreSQL</text><text x="890.0" y="183" text-anchor="middle" fill="#8193b2" style="font:500 12px Inter,sans-serif">one database</text></svg><figcaption>Every change to the ledger goes through the posting engine; reads go straight to the store.</figcaption></figure>
+<div class="scroll"><table><thead><tr><th>Layer</th><th>What is used</th></tr></thead><tbody><tr><td>Language</td><td>Python 3.10 or later</td></tr><tr><td>Web</td><td>FastAPI on uvicorn</td></tr><tr><td>Database</td><td>PostgreSQL (tested on 16); SQLite only for the test suite</td></tr><tr><td>Driver</td><td>psycopg 3; psycopg2 only for the optional hybrid sync</td></tr><tr><td>Reports</td><td>PDF and XLSX written by in-house modules, no external libraries</td></tr><tr><td>OCR</td><td>Optional PyMuPDF or poppler, optional Tesseract</td></tr><tr><td>AI</td><td>Any OpenAI-compatible, Anthropic or Google endpoint, cloud or local</td></tr></tbody></table></div></section>
+<section id="engine"><span class="ch">Section 2</span><h2>The Posting Engine</h2>
+<p>The ledger has one door. <code>engine.post()</code> takes a journal and either writes all of it or none of it. Before writing, it checks that:</p>
+<ul class="dots"><li>the entity exists and the period for the journal's date is open;</li><li>every line hits a real account that can be posted to, with a valid USALI department;</li><li>debits equal credits in the entity's base currency;</li><li>there are at least two lines and the total is not zero.</li></ul>
+<p>Journals are append-only. A correction is <code>engine.reverse()</code>, which writes the opposite journal and links the two. Amounts are converted to integer minor units on the way in, using the right number of decimals for each currency, and stay integers all the way to storage. The engine and the accounting model are treated as sealed: changes are additive only, and every other module, from payables to leases, posts through them.</p></section>
+<section id="ten"><span class="ch">Section 3</span><h2>Tenants, Entities and Keys</h2>
+<ul class="dots"><li><b>Tenant</b> is the customer account. It comes from the API key: a registered user key carries its tenant and role; an unregistered key is treated as the owner key of its own tenant, derived from the key's hash.</li>
+<li><b>Entity</b> is a hotel or company inside the tenant, with its own base currency, chart, periods and books.</li>
+<li>Every table carries the tenant, and queries always filter by it. A key for one tenant cannot read or post to another's entities.</li>
+<li>Keys are stored as SHA-256 hashes. Small secrets such as an AI provider key are encrypted at rest.</li></ul></section>
+<section id="authz"><span class="ch">Section 4</span><h2>Who May Do What</h2>
+<p>Access control sits in one place, <code>authz.py</code>, and one middleware applies it to every <code>/v1</code> request. That means a new route is covered the moment it is added, and the policy can be reviewed on a single page.</p>
+<div class="scroll"><table><thead><tr><th>Role</th><th>Minimum for</th></tr></thead><tbody><tr><td>viewer</td><td>Any read</td></tr><tr><td>clerk</td><td>Ordinary writes: journals, invoices, receipts, orders, receiving</td></tr><tr><td>approver</td><td>Approval decisions on purchases</td></tr><tr><td>controller</td><td>Period close and reopen, journal reversal, payment runs, fixed assets, intangibles, CWIP, leases, loans, provisions, budgets, FX rates, mapping, entity setup, payroll, service charge, withholding tax payments, deposit refunds, commission payments, petty cash floats, reading the audit trail</td></tr><tr><td>admin</td><td>Users, AI configuration, activation</td></tr></tbody></table></div></section>
+<section id="feeds"><span class="ch">Section 5</span><h2>Revenue Feeds</h2>
+<p>securePMS and Oracle Opera feeds are normalised to one posting shape, mapped and posted through the engine. Each feed is keyed by source, business date and reference, so a resend is skipped instead of posted again. Transaction codes map per property to an account, a department and a tax code; an unmapped code posts to a flagged suspense account and appears on the feed monitor. The revenue reconciliation compares each day's feeds with the ledger.</p>
+<p>securePMS can also send its consolidated GL batch, which already combines rooms, securePOS, secureSPA, secureTV and secureHSIA folio revenue into one balanced journal. A preview call shows the mapped result before posting.</p></section>
+<section id="close"><span class="ch">Section 6</span><h2>The Close</h2>
+<p>A period can only be closed when the checklist has no blocking items. Today the blocks are an unbalanced ledger and assets not yet depreciated for the period. Warnings cover recurring journals, bank reconciliation, open approvals, intercompany, match exceptions and the service-charge pool. Once closed, the engine refuses any journal dated in the period. Reopening is a controller action with a reason, and is logged.</p>
+<p>The group close runs the same checks for every entity in a tenant and closes those that are ready.</p></section>
+<section id="deploy"><span class="ch">Section 7</span><h2>Deployment Shapes</h2>
+<div class="scroll"><table><thead><tr><th>Shape</th><th>Activated by</th><th>Revenue feed</th></tr></thead><tbody><tr><td>Cloud add-on</td><td>The secureSuite operator console, for a securePMS tenant</td><td>securePMS, native</td></tr><tr><td>On-Prem</td><td>Locally, beside securePMS</td><td>securePMS, native</td></tr><tr><td>Standalone</td><td>Locally</td><td>Oracle Opera for rooms, Oracle Simphony or another POS, or the generic interfaces</td></tr></tbody></table></div>
+<p>Activation never interrupts a running install: one with no activation record is treated as active. A key supplied by the operator console is stored only as a salted hash. Feeds from a source that does not match the activated interface are rejected and shown on the feed monitor.</p>
+<p>For On-Prem, the optional hybrid sync keeps a standby copy in the cloud. It is switched on with <code>SUITE_SYNC=1</code> and stays inert until a role is configured.</p></section>
+<section id="cfg"><span class="ch">Section 8</span><h2>Configuration</h2>
+<div class="scroll"><table><thead><tr><th>Setting</th><th>Purpose</th></tr></thead><tbody><tr><td><code>SECUREFIN_DSN</code> or <code>DATABASE_URL</code></td><td>The PostgreSQL connection. Required in production; without it the service refuses to start.</td></tr><tr><td><code>SECUREFIN_ALLOW_SQLITE=1</code></td><td>Allows SQLite, for local development and tests only.</td></tr><tr><td><code>SECUREFIN_ADMIN_TOKEN</code></td><td>Protects the admin endpoints.</td></tr><tr><td><code>SECUREFIN_REQUIRE_ACTIVATION=1</code></td><td>Makes activation mandatory. Off by default.</td></tr><tr><td><code>SUITE_SYNC=1</code></td><td>Loads the hybrid replication layer.</td></tr></tbody></table></div>
+<p>Connections are pinned to UTF-8 so that a database created with another default encoding still returns text correctly.</p></section>
+<section id="ai"><span class="ch">Section 9</span><h2>AI</h2>
+<p>AI is optional and off until an admin configures a provider. One client speaks to cloud services (OpenAI, Anthropic, Google, Azure, Mistral, Groq, OpenRouter) or to a local model on the hotel's own network (Ollama, LM Studio, or any OpenAI-compatible server). It is used for four things: explaining a journal, reviewing payables for unusual items, drafting variance commentary and summarising insights. It reads; it never posts.</p></section>
+<section id="limits"><span class="ch">Section 10</span><h2>Known Limits</h2>
+<ul class="dots"><li>Hybrid sync is one-way. The standby is read-only until promoted, and a failover drill should be run before relying on it.</li><li>The OCR of PDF invoices depends on optional libraries on the server.</li><li>The web console is in English.</li></ul></section>
+<div class="nores hidden" id="nores">Nothing here matches that. Try a simpler word.</div>
+</main></div>
+<footer><img src="logo.png" alt="Pegasus Hospitality">secureFIN Technical Design · December 2026 · Pegasus Hospitality. Names and figures in examples are sample data.</footer>
+<script>
+{
+const secs=[...document.querySelectorAll("main section")],toc=document.getElementById("toc");
+toc.innerHTML=secs.map((s,i)=>`<a href="#${s.id}"><small>${i+1}</small>${s.querySelector("h2").textContent}</a>`).join("");
+const links=[...toc.querySelectorAll("a")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id))}})},{rootMargin:"-30% 0px -60% 0px"});
+secs.forEach(s=>io.observe(s));
+document.getElementById("q").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();let n=0;
+ secs.forEach((s,i)=>{const hit=!q||s.textContent.toLowerCase().includes(q);s.classList.toggle("hidden",!hit);links[i].classList.toggle("hidden",!hit);if(hit)n++});
+ document.getElementById("nores").classList.toggle("hidden",n>0)});
+}
+</script></body></html>

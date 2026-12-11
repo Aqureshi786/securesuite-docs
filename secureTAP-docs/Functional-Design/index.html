@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>secureTAP Functional Design</title>
+<meta name="claude:search" content="Dark functional design for secureTAP: users, numbered functions, business rules, suite links and non-functional requirements.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, experienced hotel-systems writer
+   IDEA: a chaptered binder from the Pegasus documentation shelf
+   PICTURE: tables, drawn screens and diagrams beside the text
+   COLOUR and TYPE: Pegasus2 navy, teal and amber; Space Grotesk, Inter, JetBrains Mono
+   LAYOUT: sticky contents on the left, one reading column */
+
+:root{color-scheme:dark;--bg:#080d1a;--bg2:#0a1020;--card:#101a31;--card2:#13203b;--line:#1e2a46;--line2:#263455;--ink:#eef3fb;--ink2:#c6d2e6;--muted:#8193b2;--amber:#e6a93e;--teal:#2ed6a8;--blue:#5b9bff;--red:#f2706e;--d:"Space Grotesk",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--d);margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}h3{font-size:19px;margin:30px 0 8px}
+a{color:var(--blue)}
+.nav{position:sticky;top:0;z-index:5;background:rgba(8,13,26,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:16px;padding:10px max(4vw,16px)}
+.nav img{height:34px;width:auto;display:block;padding-right:14px;border-right:1px solid var(--line2)}
+.nav b{font:700 17px var(--d)}.nav b span{color:var(--teal)}
+.nav input{margin-left:auto;font:16px Inter,sans-serif;min-height:42px;width:min(260px,45vw);padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--ink)}
+.nav input:focus-visible,.toc a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.hero{padding:clamp(36px,5vw,64px) max(4vw,16px);background:radial-gradient(800px 420px at 85% 0%,rgba(46,214,168,.14),transparent 60%);border-bottom:1px solid var(--line)}
+.hero p{color:var(--ink2);font-size:18px;max-width:64ch;margin:14px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.meta span{font:500 13px var(--m);color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:4px 12px}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:36px max(4vw,16px) 60px}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow-y:auto;font-size:15px}
+.toc a{display:block;color:var(--ink2);text-decoration:none;padding:7px 10px;border-radius:8px;border-left:2px solid transparent}
+.toc a:hover{background:var(--card);color:var(--ink)}.toc a.on{border-left-color:var(--teal);color:var(--ink);background:var(--card)}
+.toc small{font:500 13px var(--m);color:var(--muted);margin-right:6px}
+main{max-width:780px}
+main section{padding-bottom:30px;margin-bottom:34px;border-bottom:1px solid var(--line)}
+.ch{font:500 13px var(--m);color:var(--amber);display:block;margin-bottom:6px}
+main p{color:var(--ink2);margin:10px 0}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:14px 0}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 12px 44px;color:var(--ink2)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:9px;background:var(--card2);border:1px solid var(--line2);display:grid;place-items:center;font:600 14px var(--m);color:var(--teal)}
+ol.steps b,main li b{color:var(--ink)}
+ul.dots{padding-left:20px;color:var(--ink2)}ul.dots li{margin:4px 0}
+.ui{font:500 14px var(--m);background:var(--card2);border:1px solid var(--line2);border-radius:6px;padding:1px 7px;color:var(--ink);white-space:nowrap}
+.tip,.warn{border-radius:12px;padding:14px 16px;margin:16px 0;font-size:15.5px;color:var(--ink2)}
+.tip{background:rgba(46,214,168,.08);border:1px solid rgba(46,214,168,.3)}.warn{background:rgba(230,169,62,.08);border:1px solid rgba(230,169,62,.35)}
+.tip b,.warn b{color:var(--ink)}
+figure{margin:20px 0;background:var(--card);border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:10px 14px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.mock{padding:14px}
+.chrome{display:flex;align-items:center;gap:7px;padding:9px 14px;background:var(--card2);border-bottom:1px solid var(--line)}
+.chrome i{width:9px;height:9px;border-radius:50%;background:var(--line2)}.chrome span{margin-left:8px;font:13px var(--m);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13.5px}
+tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+.pill{font:500 13px var(--m);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t{background:rgba(46,214,168,.14);color:var(--teal)}.a{background:rgba(230,169,62,.15);color:var(--amber)}.b{background:rgba(91,155,255,.15);color:var(--blue)}.r{background:rgba(242,112,110,.15);color:var(--red)}
+.layout{display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:220px;font-size:14px}
+.layout div{border:1px dashed var(--line2);margin:6px;border-radius:8px;padding:10px;color:var(--ink2)}
+.layout .top{grid-column:1/-1}.layout b{display:block;color:var(--teal);font:500 13px var(--m)}
+details.q{border-bottom:1px solid var(--line);padding:12px 0}details.q summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.hidden{display:none}
+.nores{color:var(--muted);padding:20px;border:1px dashed var(--line2);border-radius:12px}
+footer{padding:28px max(4vw,16px);color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+footer img{height:38px;width:auto;display:block;margin-bottom:10px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.toc{position:static;max-height:none;display:flex;gap:4px;overflow-x:auto}.toc a{flex:none;border-left:0}.toc small{display:none}}
+@media(max-width:600px){.nav img{display:none}.layout{grid-template-columns:1fr}.layout .top{grid-column:auto}}
+@media print{.nav,.toc{display:none}.wrap{display:block}figure,section{break-inside:avoid}}
+
+</style></head><body>
+<nav class="nav"><div class="in"><img src="logo.png" alt="Pegasus Hospitality"><b>secure<span>TAP</span> Functional Design</b><input type="search" id="q" placeholder="Search this document" aria-label="Search this document"></div></nav>
+<header class="hero"><h1>secureTAP Functional Design</h1><p>What secureTAP does and the rules it follows, with numbered functions for test cases and change requests.</p><div class="meta"><span>Version 1.0</span><span>December 2026</span><span>20 functions</span></div></header>
+<div class="wrap"><nav class="toc" id="toc" aria-label="Contents"></nav><main id="main">
+<section id="scope"><span class="ch">Section 1</span><h2>Scope</h2><p>secureTAP verifies a guest’s room keycard at hotel outlet doors and tells the operator whether the guest’s stay and meal package entitle them to enter now. It keeps a card register, reads stays and packages from the PMS, and talks to the property’s keycard system.</p></section><section id="users"><span class="ch">Section 2</span><h2>Users</h2><div class="scroll"><table class="tbl "><thead><tr><th>Role</th><th>Main tasks</th></tr></thead><tbody><tr><td>Door staff</td><td>Tap cards at breakfast, the lounge, the pool or the gym.</td></tr><tr><td>Front office manager</td><td>Cards, replacements, readers and the comparison with the lock system.</td></tr><tr><td>F&amp;B manager</td><td>Packages, serving hours and the tap reports.</td></tr><tr><td>Administrator</td><td>Settings, the PMS and lock connections, accounts.</td></tr><tr><td>Viewer</td><td>Looks at guests and taps.</td></tr><tr><td>Revenue and finance</td><td>Package use taken from the tap log.</td></tr></tbody></table></div></section><section id="fr"><span class="ch">Section 3</span><h2>Functions</h2><h3>Verification</h3><div class="scroll"><table class="tbl "><thead><tr><th>ID</th><th>Function</th></tr></thead><tbody><tr><td><b>TAP-VF-01</b></td><td>Resolve a tapped card number to card, stay, guest and package.</td></tr><tr><td><b>TAP-VF-02</b></td><td>Check card status, validity, stay state and room in a fixed order.</td></tr><tr><td><b>TAP-VF-03</b></td><td>Apply the place’s rule: breakfast hours, lounge access, hours and room types.</td></tr><tr><td><b>TAP-VF-04</b></td><td>Answer with a verdict, one reason and one action.</td></tr><tr><td><b>TAP-VF-05</b></td><td>Record every tap.</td></tr><tr><td><b>TAP-VF-06</b></td><td>Answer from the snapshot when the PMS is unreachable, marked as such.</td></tr></tbody></table></div><h3>Cards and Stays</h3><div class="scroll"><table class="tbl "><thead><tr><th>ID</th><th>Function</th></tr></thead><tbody><tr><td><b>TAP-CD-01</b></td><td>Keep a register of guest, staff, master and contractor cards.</td></tr><tr><td><b>TAP-CD-02</b></td><td>Replace, void and extend cards as new events.</td></tr><tr><td><b>TAP-CD-03</b></td><td>Encode a card for a stay where the lock vendor allows.</td></tr><tr><td><b>TAP-CD-04</b></td><td>Refresh a stay from the PMS.</td></tr></tbody></table></div><h3>Readers</h3><div class="scroll"><table class="tbl "><thead><tr><th>ID</th><th>Function</th></tr></thead><tbody><tr><td><b>TAP-RD-01</b></td><td>Register reader phones with a place and token.</td></tr><tr><td><b>TAP-RD-02</b></td><td>Accept reader heartbeats and show last seen.</td></tr><tr><td><b>TAP-RD-03</b></td><td>Disable a reader by switching off its token.</td></tr></tbody></table></div><h3>Lock Systems</h3><div class="scroll"><table class="tbl "><thead><tr><th>ID</th><th>Function</th></tr></thead><tbody><tr><td><b>TAP-LK-01</b></td><td>Register the lock vendor and its connection.</td></tr><tr><td><b>TAP-LK-02</b></td><td>State which capabilities are built for each vendor.</td></tr><tr><td><b>TAP-LK-03</b></td><td>Read, verify, encode, void, extend and poll where built.</td></tr><tr><td><b>TAP-LK-04</b></td><td>Compare lock-system records with the register.</td></tr></tbody></table></div><h3>Access</h3><div class="scroll"><table class="tbl "><thead><tr><th>ID</th><th>Function</th></tr></thead><tbody><tr><td><b>TAP-AC-01</b></td><td>Four roles with fixed permissions.</td></tr><tr><td><b>TAP-AC-02</b></td><td>First-run claim; password reset by e-mail.</td></tr><tr><td><b>TAP-AC-03</b></td><td>History of every change.</td></tr></tbody></table></div></section><section id="rules"><span class="ch">Section 4</span><h2>Business Rules</h2><div class="scroll"><table class="tbl "><thead><tr><th>Rule</th><th>Detail</th></tr></thead><tbody><tr><td>Fixed order</td><td>The first failing check gives the answer.</td></tr><tr><td>Place decides</td><td>A valid card can still be refused at a place its package does not cover.</td></tr><tr><td>Cards are evidence</td><td>A card is never edited into another; replacements point back.</td></tr><tr><td>PMS read-only</td><td>secureTAP never writes to the PMS.</td></tr><tr><td>Keep answering</td><td>A missing PMS gives a stale marker, not a blank screen.</td></tr><tr><td>Readers are limited</td><td>A reader token can only verify and read who is in house.</td></tr><tr><td>Secrets apart</td><td>Credentials live in one protected file, never in settings or exports.</td></tr><tr><td>Refuse in words</td><td>An action a lock vendor cannot do is refused with a sentence.</td></tr></tbody></table></div></section><section id="suite"><span class="ch">Section 5</span><h2>Links to Other Apps</h2><div class="scroll"><table class="tbl "><thead><tr><th>App</th><th>What passes between them</th></tr></thead><tbody><tr><td>securePMS / OPERA</td><td>Guests, rooms, stays and the rate’s meal package, read only.</td></tr><tr><td>Keycard system</td><td>Which room a card opens, whether it is live; encode, void and extend where the vendor allows.</td></tr><tr><td>secureINSIGHT</td><td>Reads the tap log to count package meals taken.</td></tr><tr><td>secureSuite launcher</td><td>Opens from the hotel’s suite launcher with the hotel’s logo on the sign-in.</td></tr></tbody></table></div></section><section id="nfr"><span class="ch">Section 6</span><h2>Non-Functional Requirements</h2><div class="scroll"><table class="tbl "><thead><tr><th>Area</th><th>Requirement</th></tr></thead><tbody><tr><td>Database</td><td>PostgreSQL in production, one database per hotel.</td></tr><tr><td>Speed</td><td>A tap answer within a second on the hotel network.</td></tr><tr><td>Readers</td><td>Android with NFC, or a keyboard-wedge reader.</td></tr><tr><td>Passwords</td><td>PBKDF2 with 200,000 rounds; common passwords refused.</td></tr><tr><td>Exposure</td><td>No public route map; everything behind a session or reader token.</td></tr></tbody></table></div></section><section id="open"><span class="ch">Section 7</span><h2>Open Points</h2><ul class="dots"><li>The securePMS link reads a securePMS database file; securePMS now runs on PostgreSQL, so this link needs updating to its API before it can be used.</li><li>Repeat taps are logged but not counted against the number of breakfasts a package includes.</li><li>Lunch and dinner allowances are shown but not checked at a door.</li></ul></section>
+<div class="nores hidden" id="nores">Nothing here matches that. Try a simpler word.</div>
+</main></div>
+<footer><img src="logo.png" alt="Pegasus Hospitality">secureTAP Functional Design · December 2026 · Pegasus Hospitality. Names and figures in examples are sample data.</footer>
+<script>
+{
+const secs=[...document.querySelectorAll("main section")],toc=document.getElementById("toc");
+toc.innerHTML=secs.map((s,i)=>`<a href="#${s.id}"><small>${i+1}</small>${s.querySelector("h2").textContent}</a>`).join("");
+const links=[...toc.querySelectorAll("a")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id))}})},{rootMargin:"-30% 0px -60% 0px"});
+secs.forEach(s=>io.observe(s));
+document.getElementById("q").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();let n=0;
+ secs.forEach((s,i)=>{const hit=!q||s.textContent.toLowerCase().includes(q);s.classList.toggle("hidden",!hit);links[i].classList.toggle("hidden",!hit);if(hit)n++});
+ document.getElementById("nores").classList.toggle("hidden",n>0)});
+}
+</script></body></html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>secureSPA Functional Design</title>
+<meta name="claude:search" content="Dark functional design for secureSPA: users, numbered functions, business rules, suite links and non-functional requirements.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, experienced hotel-systems writer
+   IDEA: a chaptered binder from the Pegasus documentation shelf
+   PICTURE: tables, drawn screens and diagrams beside the text
+   COLOUR and TYPE: Pegasus2 navy, teal and amber; Space Grotesk, Inter, JetBrains Mono
+   LAYOUT: sticky contents on the left, one reading column */
+
+:root{color-scheme:dark;--bg:#080d1a;--bg2:#0a1020;--card:#101a31;--card2:#13203b;--line:#1e2a46;--line2:#263455;--ink:#eef3fb;--ink2:#c6d2e6;--muted:#8193b2;--amber:#e6a93e;--teal:#2ed6a8;--blue:#5b9bff;--red:#f2706e;--d:"Space Grotesk",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--d);margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}h3{font-size:19px;margin:30px 0 8px}
+a{color:var(--blue)}
+.nav{position:sticky;top:0;z-index:5;background:rgba(8,13,26,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:16px;padding:10px max(4vw,16px)}
+.nav img{height:34px;width:auto;display:block;padding-right:14px;border-right:1px solid var(--line2)}
+.nav b{font:700 17px var(--d)}.nav b span{color:var(--teal)}
+.nav input{margin-left:auto;font:16px Inter,sans-serif;min-height:42px;width:min(260px,45vw);padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--ink)}
+.nav input:focus-visible,.toc a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.hero{padding:clamp(36px,5vw,64px) max(4vw,16px);background:radial-gradient(800px 420px at 85% 0%,rgba(46,214,168,.14),transparent 60%);border-bottom:1px solid var(--line)}
+.hero p{color:var(--ink2);font-size:18px;max-width:64ch;margin:14px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.meta span{font:500 13px var(--m);color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:4px 12px}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:36px max(4vw,16px) 60px}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow-y:auto;font-size:15px}
+.toc a{display:block;color:var(--ink2);text-decoration:none;padding:7px 10px;border-radius:8px;border-left:2px solid transparent}
+.toc a:hover{background:var(--card);color:var(--ink)}.toc a.on{border-left-color:var(--teal);color:var(--ink);background:var(--card)}
+.toc small{font:500 13px var(--m);color:var(--muted);margin-right:6px}
+main{max-width:780px}
+main section{padding-bottom:30px;margin-bottom:34px;border-bottom:1px solid var(--line)}
+.ch{font:500 13px var(--m);color:var(--amber);display:block;margin-bottom:6px}
+main p{color:var(--ink2);margin:10px 0}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:14px 0}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 12px 44px;color:var(--ink2)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:9px;background:var(--card2);border:1px solid var(--line2);display:grid;place-items:center;font:600 14px var(--m);color:var(--teal)}
+ol.steps b,main li b{color:var(--ink)}
+ul.dots{padding-left:20px;color:var(--ink2)}ul.dots li{margin:4px 0}
+.ui{font:500 14px var(--m);background:var(--card2);border:1px solid var(--line2);border-radius:6px;padding:1px 7px;color:var(--ink);white-space:nowrap}
+.tip,.warn{border-radius:12px;padding:14px 16px;margin:16px 0;font-size:15.5px;color:var(--ink2)}
+.tip{background:rgba(46,214,168,.08);border:1px solid rgba(46,214,168,.3)}.warn{background:rgba(230,169,62,.08);border:1px solid rgba(230,169,62,.35)}
+.tip b,.warn b{color:var(--ink)}
+figure{margin:20px 0;background:var(--card);border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:10px 14px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.mock{padding:14px}
+.chrome{display:flex;align-items:center;gap:7px;padding:9px 14px;background:var(--card2);border-bottom:1px solid var(--line)}
+.chrome i{width:9px;height:9px;border-radius:50%;background:var(--line2)}.chrome span{margin-left:8px;font:13px var(--m);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13.5px}
+tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+.pill{font:500 13px var(--m);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t{background:rgba(46,214,168,.14);color:var(--teal)}.a{background:rgba(230,169,62,.15);color:var(--amber)}.b{background:rgba(91,155,255,.15);color:var(--blue)}.r{background:rgba(242,112,110,.15);color:var(--red)}
+.layout{display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:220px;font-size:14px}
+.layout div{border:1px dashed var(--line2);margin:6px;border-radius:8px;padding:10px;color:var(--ink2)}
+.layout .top{grid-column:1/-1}.layout b{display:block;color:var(--teal);font:500 13px var(--m)}
+details.q{border-bottom:1px solid var(--line);padding:12px 0}details.q summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.hidden{display:none}
+.nores{color:var(--muted);padding:20px;border:1px dashed var(--line2);border-radius:12px}
+footer{padding:28px max(4vw,16px);color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+footer img{height:38px;width:auto;display:block;margin-bottom:10px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.toc{position:static;max-height:none;display:flex;gap:4px;overflow-x:auto}.toc a{flex:none;border-left:0}.toc small{display:none}}
+@media(max-width:600px){.nav img{display:none}.layout{grid-template-columns:1fr}.layout .top{grid-column:auto}}
+@media print{.nav,.toc{display:none}.wrap{display:block}figure,section{break-inside:avoid}}
+
+</style></head><body>
+<nav class="nav"><div class="in"><img src="logo.png" alt="Pegasus Hospitality"><b>secure<span>SPA</span> Functional Design</b><input type="search" id="q" placeholder="Search this document" aria-label="Search this document"></div></nav>
+<header class="hero"><h1>secureSPA Functional Design</h1><p>What secureSPA does and the rules it follows, with numbered functions for test cases and change requests.</p><div class="meta"><span>Version 1.0</span><span>December 2026</span><span>26 functions</span></div></header>
+<div class="wrap"><nav class="toc" id="toc" aria-label="Contents"></nav><main id="main">
+<section id="scope"><span class="ch">Section 1</span><h2>Scope</h2><p>secureSPA manages a hotel spa’s treatment book, guest safety, money and stock. It posts to the PMS folio, exchanges points with secureLOYALTY and files the day to the financial system.</p></section><section id="users"><span class="ch">Section 2</span><h2>Users</h2><div class="scroll"><table class="tbl "><thead><tr><th>Role</th><th>Main tasks</th></tr></thead><tbody><tr><td>Spa reception</td><td>Books, checks guests in, acknowledges flags, charges rooms.</td></tr><tr><td>Therapist</td><td>Reads the run sheet and starts and finishes treatments.</td></tr><tr><td>Spa supervisor</td><td>Moves bookings, handles deposits and refunds.</td></tr><tr><td>Spa manager</td><td>Menu, packages, roster, rooms, equipment, prices, day close.</td></tr><tr><td>Accounts</td><td>Finance journal, filing, settlements, commission payouts.</td></tr><tr><td>Administrator</td><td>Interfaces, accounts and settings.</td></tr></tbody></table></div></section><section id="fr"><span class="ch">Section 3</span><h2>Functions</h2><h3>Booking</h3><div class="scroll"><table class="tbl "><thead><tr><th>ID</th><th>Function</th></tr></thead><tbody><tr><td><b>SPA-BK-01</b></td><td>Offer only starts with a trained therapist in shift, a free room of the right kind and the needed equipment.</td></tr><tr><td><b>SPA-BK-02</b></td><td>Hold the therapist for the treatment and the room and equipment for the treatment plus turn-around.</td></tr><tr><td><b>SPA-BK-03</b></td><td>Seat parties (couples) with the right number of guests and room.</td></tr><tr><td><b>SPA-BK-04</b></td><td>Move a booking through Booked, Arrived, In treatment, Completed, No-show or Cancelled, recording each event.</td></tr><tr><td><b>SPA-BK-05</b></td><td>Take rooms and therapists out for a dated period.</td></tr><tr><td><b>SPA-BK-06</b></td><td>Keep a waitlist and offer freed slots.</td></tr></tbody></table></div><h3>Safety</h3><div class="scroll"><table class="tbl "><thead><tr><th>ID</th><th>Function</th></tr></thead><tbody><tr><td><b>SPA-SF-01</b></td><td>Keep a catalogue of contraindications with stop or watch severity.</td></tr><tr><td><b>SPA-SF-02</b></td><td>Refuse treatments ruled out by a stop flag.</td></tr><tr><td><b>SPA-SF-03</b></td><td>Block starting a treatment until a watch flag is acknowledged.</td></tr><tr><td><b>SPA-SF-04</b></td><td>Turn every “yes” on the online form into a flag.</td></tr></tbody></table></div><h3>Money</h3><div class="scroll"><table class="tbl "><thead><tr><th>ID</th><th>Function</th></tr></thead><tbody><tr><td><b>SPA-MN-01</b></td><td>Post completed treatments to the folio once per appointment.</td></tr><tr><td><b>SPA-MN-02</b></td><td>Reverse a charge as a new entry.</td></tr><tr><td><b>SPA-MN-03</b></td><td>Take, apply, refund and keep deposits through the PMS gateway.</td></tr><tr><td><b>SPA-MN-04</b></td><td>Sell and draw down memberships and gift cards.</td></tr><tr><td><b>SPA-MN-05</b></td><td>Sell packages with shares and VAT per treatment.</td></tr><tr><td><b>SPA-MN-06</b></td><td>Apply rate rules for windows of the week.</td></tr></tbody></table></div><h3>Day and Finance</h3><div class="scroll"><table class="tbl "><thead><tr><th>ID</th><th>Function</th></tr></thead><tbody><tr><td><b>SPA-FN-01</b></td><td>Keep one business day, moved by a person.</td></tr><tr><td><b>SPA-FN-02</b></td><td>Refuse to close a day with live work or unjournalled facts.</td></tr><tr><td><b>SPA-FN-03</b></td><td>Write and store the Z sheet.</td></tr><tr><td><b>SPA-FN-04</b></td><td>Journal every sale, payment, deposit and stock movement.</td></tr><tr><td><b>SPA-FN-05</b></td><td>File the day to the connected financial system and read back what it holds.</td></tr></tbody></table></div><h3>Links</h3><div class="scroll"><table class="tbl "><thead><tr><th>ID</th><th>Function</th></tr></thead><tbody><tr><td><b>SPA-LK-01</b></td><td>Recognise the in-house guest from the PMS.</td></tr><tr><td><b>SPA-LK-02</b></td><td>Read OPERA guests and bills; open writes only on a recorded authorisation.</td></tr><tr><td><b>SPA-LK-03</b></td><td>Ask secureLOYALTY for balances, earn and redeem.</td></tr><tr><td><b>SPA-LK-04</b></td><td>Sell through partner channels with their own prices, allocation and settlement.</td></tr><tr><td><b>SPA-LK-05</b></td><td>Send messages by SMS, WhatsApp or e-mail through the hotel’s own accounts.</td></tr></tbody></table></div></section><section id="rules"><span class="ch">Section 4</span><h2>Business Rules</h2><div class="scroll"><table class="tbl "><thead><tr><th>Rule</th><th>Detail</th></tr></thead><tbody><tr><td>Two resources, two rules</td><td>The therapist is held for the treatment; the room for the treatment plus turn-around.</td></tr><tr><td>Safety before booking</td><td>A stop flag refuses; a watch flag needs a person.</td></tr><tr><td>One treatment, one charge</td><td>The appointment reference is the key sent to the PMS.</td></tr><tr><td>Only given treatments</td><td>A booked, cancelled or no-show appointment is not charged.</td></tr><tr><td>Nothing edited</td><td>Reversals, refunds and clearances are new rows.</td></tr><tr><td>Deposits are held money</td><td>A deposit is earned only when the treatment is completed.</td></tr><tr><td>Snapshots</td><td>The rate, commission and multiplier in force are copied onto the booking.</td></tr><tr><td>No points here</td><td>Loyalty balances are asked for each time and never stored.</td></tr><tr><td>Writes need paper</td><td>OPERA writes open only while a signed authorisation stands.</td></tr></tbody></table></div></section><section id="suite"><span class="ch">Section 5</span><h2>Links to Other Apps</h2><div class="scroll"><table class="tbl "><thead><tr><th>App</th><th>What passes between them</th></tr></thead><tbody><tr><td>securePMS</td><td>Recognises the in-house guest, posts charges to the folio, takes deposits and card loads through its gateway.</td></tr><tr><td>OPERA</td><td>Reads the guest, the room and the bill; posting and booking onto the stay need the hotel’s signed authorisation.</td></tr><tr><td>secureLOYALTY</td><td>Shows the member’s balance live, earns points per settled line, redeems points as a discount.</td></tr><tr><td>secureFIN and other ledgers</td><td>Files the day’s journal, VAT and Z.</td></tr><tr><td>secureINSIGHT</td><td>Reads completed spa charges for revenue analysis.</td></tr><tr><td>secureSuite launcher</td><td>Opens from the hotel’s launcher, with the hotel’s logo on the sign-in.</td></tr></tbody></table></div></section><section id="nfr"><span class="ch">Section 6</span><h2>Non-Functional Requirements</h2><div class="scroll"><table class="tbl "><thead><tr><th>Area</th><th>Requirement</th></tr></thead><tbody><tr><td>Database</td><td>PostgreSQL in production, one database per hotel.</td></tr><tr><td>Languages</td><td>English, Arabic (right to left), Spanish, Chinese.</td></tr><tr><td>Passwords</td><td>PBKDF2-SHA256, 240,000 rounds, ten characters minimum.</td></tr><tr><td>Access</td><td>Every screen needs an account, apart from the guest booking page.</td></tr><tr><td>Money</td><td>Amounts kept in fils; package shares sum exactly.</td></tr></tbody></table></div></section><section id="open"><span class="ch">Section 7</span><h2>Open Points</h2><ul class="dots"><li>Partner channels, the OPERA write operations and the messaging providers were built and tested against labelled test doubles. Each is switched on only after the hotel provides a real account.</li><li>Waitlist and peak/quiet rate rules are available through the API but have no screen of their own yet.</li><li>Keeping a forfeited deposit as fee revenue stays off until finance approves it in Settings.</li></ul></section>
+<div class="nores hidden" id="nores">Nothing here matches that. Try a simpler word.</div>
+</main></div>
+<footer><img src="logo.png" alt="Pegasus Hospitality">secureSPA Functional Design · December 2026 · Pegasus Hospitality. Names and figures in examples are sample data.</footer>
+<script>
+{
+const secs=[...document.querySelectorAll("main section")],toc=document.getElementById("toc");
+toc.innerHTML=secs.map((s,i)=>`<a href="#${s.id}"><small>${i+1}</small>${s.querySelector("h2").textContent}</a>`).join("");
+const links=[...toc.querySelectorAll("a")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id))}})},{rootMargin:"-30% 0px -60% 0px"});
+secs.forEach(s=>io.observe(s));
+document.getElementById("q").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();let n=0;
+ secs.forEach((s,i)=>{const hit=!q||s.textContent.toLowerCase().includes(q);s.classList.toggle("hidden",!hit);links[i].classList.toggle("hidden",!hit);if(hit)n++});
+ document.getElementById("nores").classList.toggle("hidden",n>0)});
+}
+</script></body></html>

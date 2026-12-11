@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>secureLOYALTY Functional Design</title>
+<meta name="claude:search" content="Dark functional design for secureLOYALTY: users, numbered functions, business rules, suite links and non-functional requirements.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, experienced hotel-systems writer
+   IDEA: a chaptered binder from the Pegasus documentation shelf
+   PICTURE: tables, drawn screens and diagrams beside the text
+   COLOUR and TYPE: Pegasus2 navy, teal and amber; Space Grotesk, Inter, JetBrains Mono
+   LAYOUT: sticky contents on the left, one reading column */
+
+:root{color-scheme:dark;--bg:#080d1a;--bg2:#0a1020;--card:#101a31;--card2:#13203b;--line:#1e2a46;--line2:#263455;--ink:#eef3fb;--ink2:#c6d2e6;--muted:#8193b2;--amber:#e6a93e;--teal:#2ed6a8;--blue:#5b9bff;--red:#f2706e;--d:"Space Grotesk",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--d);margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}h3{font-size:19px;margin:30px 0 8px}
+a{color:var(--blue)}
+.nav{position:sticky;top:0;z-index:5;background:rgba(8,13,26,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:16px;padding:10px max(4vw,16px)}
+.nav img{height:34px;width:auto;display:block;padding-right:14px;border-right:1px solid var(--line2)}
+.nav b{font:700 17px var(--d)}.nav b span{color:var(--teal)}
+.nav input{margin-left:auto;font:16px Inter,sans-serif;min-height:42px;width:min(260px,45vw);padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--ink)}
+.nav input:focus-visible,.toc a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.hero{padding:clamp(36px,5vw,64px) max(4vw,16px);background:radial-gradient(800px 420px at 85% 0%,rgba(46,214,168,.14),transparent 60%);border-bottom:1px solid var(--line)}
+.hero p{color:var(--ink2);font-size:18px;max-width:64ch;margin:14px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.meta span{font:500 13px var(--m);color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:4px 12px}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:36px max(4vw,16px) 60px}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow-y:auto;font-size:15px}
+.toc a{display:block;color:var(--ink2);text-decoration:none;padding:7px 10px;border-radius:8px;border-left:2px solid transparent}
+.toc a:hover{background:var(--card);color:var(--ink)}.toc a.on{border-left-color:var(--teal);color:var(--ink);background:var(--card)}
+.toc small{font:500 13px var(--m);color:var(--muted);margin-right:6px}
+main{max-width:780px}
+main section{padding-bottom:30px;margin-bottom:34px;border-bottom:1px solid var(--line)}
+.ch{font:500 13px var(--m);color:var(--amber);display:block;margin-bottom:6px}
+main p{color:var(--ink2);margin:10px 0}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:14px 0}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 12px 44px;color:var(--ink2)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:9px;background:var(--card2);border:1px solid var(--line2);display:grid;place-items:center;font:600 14px var(--m);color:var(--teal)}
+ol.steps b,main li b{color:var(--ink)}
+ul.dots{padding-left:20px;color:var(--ink2)}ul.dots li{margin:4px 0}
+.ui{font:500 14px var(--m);background:var(--card2);border:1px solid var(--line2);border-radius:6px;padding:1px 7px;color:var(--ink);white-space:nowrap}
+.tip,.warn{border-radius:12px;padding:14px 16px;margin:16px 0;font-size:15.5px;color:var(--ink2)}
+.tip{background:rgba(46,214,168,.08);border:1px solid rgba(46,214,168,.3)}.warn{background:rgba(230,169,62,.08);border:1px solid rgba(230,169,62,.35)}
+.tip b,.warn b{color:var(--ink)}
+figure{margin:20px 0;background:var(--card);border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:10px 14px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.mock{padding:14px}
+.chrome{display:flex;align-items:center;gap:7px;padding:9px 14px;background:var(--card2);border-bottom:1px solid var(--line)}
+.chrome i{width:9px;height:9px;border-radius:50%;background:var(--line2)}.chrome span{margin-left:8px;font:13px var(--m);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13.5px}
+tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+.pill{font:500 13px var(--m);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t{background:rgba(46,214,168,.14);color:var(--teal)}.a{background:rgba(230,169,62,.15);color:var(--amber)}.b{background:rgba(91,155,255,.15);color:var(--blue)}.r{background:rgba(242,112,110,.15);color:var(--red)}
+.layout{display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:220px;font-size:14px}
+.layout div{border:1px dashed var(--line2);margin:6px;border-radius:8px;padding:10px;color:var(--ink2)}
+.layout .top{grid-column:1/-1}.layout b{display:block;color:var(--teal);font:500 13px var(--m)}
+details.q{border-bottom:1px solid var(--line);padding:12px 0}details.q summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.hidden{display:none}
+.nores{color:var(--muted);padding:20px;border:1px dashed var(--line2);border-radius:12px}
+footer{padding:28px max(4vw,16px);color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+footer img{height:38px;width:auto;display:block;margin-bottom:10px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.toc{position:static;max-height:none;display:flex;gap:4px;overflow-x:auto}.toc a{flex:none;border-left:0}.toc small{display:none}}
+@media(max-width:600px){.nav img{display:none}.layout{grid-template-columns:1fr}.layout .top{grid-column:auto}}
+@media print{.nav,.toc{display:none}.wrap{display:block}figure,section{break-inside:avoid}}
+
+</style></head><body>
+<nav class="nav"><div class="in"><img src="logo.png" alt="Pegasus Hospitality"><b>secure<span>LOYALTY</span> Functional Design</b><input type="search" id="q" placeholder="Search this document" aria-label="Search this document"></div></nav>
+<header class="hero"><h1>secureLOYALTY Functional Design</h1><p>What secureLOYALTY does and the rules it follows, with numbered functions for test cases and change requests.</p><div class="meta"><span>Version 1.0</span><span>December 2026</span><span>24 functions</span></div></header>
+<div class="wrap"><nav class="toc" id="toc" aria-label="Contents"></nav><main id="main">
+<section id="scope"><span class="ch">Section 1</span><h2>Scope</h2><p>secureLOYALTY is the suite’s single loyalty programme. It holds members, tiers, points types, earning rules, offers, vouchers, safety notes and one points ledger, and answers every other suite product through keyed APIs so that no product keeps a balance of its own.</p></section><section id="users"><span class="ch">Section 2</span><h2>Users</h2><div class="scroll"><table class="tbl "><thead><tr><th>Role</th><th>Main tasks</th></tr></thead><tbody><tr><td>Loyalty administrator</td><td>Every hotel in the programme: rules, tiers, products, people.</td></tr><tr><td>Loyalty manager</td><td>One hotel: members, offers, vouchers, messages.</td></tr><tr><td>Duty manager</td><td>Moves points by hand, always with a reason.</td></tr><tr><td>Loyalty desk</td><td>Finds members, issues and redeems, applies offers. Cannot change rules.</td></tr><tr><td>Read only</td><td>Sees members and reports.</td></tr><tr><td>Finance</td><td>Takes the daily settlement and expiry files.</td></tr></tbody></table></div></section><section id="fr"><span class="ch">Section 3</span><h2>Functions</h2><h3>Members</h3><div class="scroll"><table class="tbl "><thead><tr><th>ID</th><th>Function</th></tr></thead><tbody><tr><td><b>LOY-MB-01</b></td><td>Enrol a member with e-mail or mobile.</td></tr><tr><td><b>LOY-MB-02</b></td><td>Find a member by card, phone, e-mail, number, name, PMS profile or room.</td></tr><tr><td><b>LOY-MB-03</b></td><td>Record allergies and preferences that travel with orders.</td></tr><tr><td><b>LOY-MB-04</b></td><td>Merge duplicate members.</td></tr><tr><td><b>LOY-MB-05</b></td><td>Issue a private link to the member’s own page.</td></tr></tbody></table></div><h3>Ledger and Earning</h3><div class="scroll"><table class="tbl "><thead><tr><th>ID</th><th>Function</th></tr></thead><tbody><tr><td><b>LOY-LG-01</b></td><td>Credit a settled bill line by line using the first matching rule.</td></tr><tr><td><b>LOY-LG-02</b></td><td>Apply tier and offer multipliers.</td></tr><tr><td><b>LOY-LG-03</b></td><td>Refuse a second credit for the same caller reference.</td></tr><tr><td><b>LOY-LG-04</b></td><td>Redeem at the programme’s own point value, step and minimum.</td></tr><tr><td><b>LOY-LG-05</b></td><td>Reverse a movement with an opposing row.</td></tr><tr><td><b>LOY-LG-06</b></td><td>Adjust points by hand with a reason.</td></tr></tbody></table></div><h3>Tiers, Offers and Vouchers</h3><div class="scroll"><table class="tbl "><thead><tr><th>ID</th><th>Function</th></tr></thead><tbody><tr><td><b>LOY-TR-01</b></td><td>Move a member up a tier on lifetime points.</td></tr><tr><td><b>LOY-OF-01</b></td><td>Define discount, multiplier and bonus offers with limits.</td></tr><tr><td><b>LOY-OF-02</b></td><td>Apply an offer to a bill and count the use.</td></tr><tr><td><b>LOY-VC-01</b></td><td>Issue, spend once and cancel vouchers.</td></tr></tbody></table></div><h3>Expiry and Settlements</h3><div class="scroll"><table class="tbl "><thead><tr><th>ID</th><th>Function</th></tr></thead><tbody><tr><td><b>LOY-EX-01</b></td><td>Work out expiring points oldest first from each type’s life.</td></tr><tr><td><b>LOY-EX-02</b></td><td>Warn members and file the warning sheet.</td></tr><tr><td><b>LOY-EX-03</b></td><td>Expire points as dated movements on a schedule.</td></tr><tr><td><b>LOY-ST-01</b></td><td>Show what a settled bill paid the member.</td></tr><tr><td><b>LOY-ST-02</b></td><td>File the day’s settlements as a checksummed CSV.</td></tr></tbody></table></div><h3>Products and Access</h3><div class="scroll"><table class="tbl "><thead><tr><th>ID</th><th>Function</th></tr></thead><tbody><tr><td><b>LOY-SY-01</b></td><td>Issue each product a key with scopes.</td></tr><tr><td><b>LOY-SY-02</b></td><td>Record every product call, refused or answered.</td></tr><tr><td><b>LOY-SY-03</b></td><td>Read whether each product is pointed at the programme.</td></tr><tr><td><b>LOY-AC-01</b></td><td>Staff sign-in with five roles; first-run claim.</td></tr></tbody></table></div></section><section id="rules"><span class="ch">Section 4</span><h2>Business Rules</h2><div class="scroll"><table class="tbl "><thead><tr><th>Rule</th><th>Detail</th></tr></thead><tbody><tr><td>One ledger</td><td>No other product holds a balance.</td></tr><tr><td>Per line</td><td>Points are earned per bill line, never per bill.</td></tr><tr><td>On settlement</td><td>Points are earned when a bill settles, not when it is charged.</td></tr><tr><td>Idempotent</td><td>Each caller reference moves points once.</td></tr><tr><td>Corrections are rows</td><td>A reversal is a new movement naming the original.</td></tr><tr><td>Whole points</td><td>Points are rounded down.</td></tr><tr><td>Programme’s rate</td><td>A redemption at another value is refused.</td></tr><tr><td>Expiry is a reading</td><td>No expiry date is stored; it is worked out from the type’s life.</td></tr></tbody></table></div></section><section id="suite"><span class="ch">Section 5</span><h2>Links to Other Apps</h2><div class="scroll"><table class="tbl "><thead><tr><th>App</th><th>What passes between them</th></tr></thead><tbody><tr><td>securePMS</td><td>Folio settlement earns points; room stays linked to the member; points as payment on the folio.</td></tr><tr><td>securePOS and secureREST</td><td>Earn per line at the till, redeem, apply offers, spend vouchers, take back on a void.</td></tr><tr><td>secureSPA</td><td>Treatments and retail earn; offers and vouchers at the spa desk.</td></tr><tr><td>secureTV</td><td>Reads who is in the room to greet the guest.</td></tr><tr><td>secureHSIA</td><td>Reads the member at Wi-Fi sign-in.</td></tr><tr><td>secureINSIGHT</td><td>Reads the ledger to compare spending by tier and segment.</td></tr></tbody></table></div></section><section id="nfr"><span class="ch">Section 6</span><h2>Non-Functional Requirements</h2><div class="scroll"><table class="tbl "><thead><tr><th>Area</th><th>Requirement</th></tr></thead><tbody><tr><td>Database</td><td>PostgreSQL in production, one database per hotel or group.</td></tr><tr><td>Keys</td><td>Only a hash of each product key is stored.</td></tr><tr><td>Mail</td><td>Hotel’s own SMTP; queued if absent.</td></tr><tr><td>Languages</td><td>English and Arabic.</td></tr><tr><td>Proof</td><td>Each stage has a verification script.</td></tr></tbody></table></div></section><section id="open"><span class="ch">Section 7</span><h2>Open Points</h2><ul class="dots"><li>secureREST’s key is issued without the reverse scope by default; grant it so voided restaurant bills can take points back.</li><li>Tiers move up only; requalification and downgrades are manual.</li><li>Messages are sent by e-mail only.</li></ul></section>
+<div class="nores hidden" id="nores">Nothing here matches that. Try a simpler word.</div>
+</main></div>
+<footer><img src="logo.png" alt="Pegasus Hospitality">secureLOYALTY Functional Design · December 2026 · Pegasus Hospitality. Names and figures in examples are sample data.</footer>
+<script>
+{
+const secs=[...document.querySelectorAll("main section")],toc=document.getElementById("toc");
+toc.innerHTML=secs.map((s,i)=>`<a href="#${s.id}"><small>${i+1}</small>${s.querySelector("h2").textContent}</a>`).join("");
+const links=[...toc.querySelectorAll("a")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id))}})},{rootMargin:"-30% 0px -60% 0px"});
+secs.forEach(s=>io.observe(s));
+document.getElementById("q").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();let n=0;
+ secs.forEach((s,i)=>{const hit=!q||s.textContent.toLowerCase().includes(q);s.classList.toggle("hidden",!hit);links[i].classList.toggle("hidden",!hit);if(hit)n++});
+ document.getElementById("nores").classList.toggle("hidden",n>0)});
+}
+</script></body></html>

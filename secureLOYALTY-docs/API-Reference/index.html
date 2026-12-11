@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>secureLOYALTY API Reference</title>
+<meta name="claude:search" content="secureLOYALTY API system earn redeem reverse recognise loyalty program console">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, experienced hotel-systems writer
+   IDEA: a chaptered binder from the Pegasus documentation shelf
+   PICTURE: tables, drawn screens and diagrams beside the text
+   COLOUR and TYPE: Pegasus2 navy, teal and amber; Space Grotesk, Inter, JetBrains Mono
+   LAYOUT: sticky contents on the left, one reading column */
+
+:root{color-scheme:dark;--bg:#080d1a;--bg2:#0a1020;--card:#101a31;--card2:#13203b;--line:#1e2a46;--line2:#263455;--ink:#eef3fb;--ink2:#c6d2e6;--muted:#8193b2;--amber:#e6a93e;--teal:#2ed6a8;--blue:#5b9bff;--red:#f2706e;--d:"Space Grotesk",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--d);margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}h3{font-size:19px;margin:30px 0 8px}
+a{color:var(--blue)}
+.nav{position:sticky;top:0;z-index:5;background:rgba(8,13,26,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:16px;padding:10px max(4vw,16px)}
+.nav img{height:34px;width:auto;display:block;padding-right:14px;border-right:1px solid var(--line2)}
+.nav b{font:700 17px var(--d)}.nav b span{color:var(--teal)}
+.nav input{margin-left:auto;font:16px Inter,sans-serif;min-height:42px;width:min(260px,45vw);padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--ink)}
+.nav input:focus-visible,.toc a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.hero{padding:clamp(36px,5vw,64px) max(4vw,16px);background:radial-gradient(800px 420px at 85% 0%,rgba(46,214,168,.14),transparent 60%);border-bottom:1px solid var(--line)}
+.hero p{color:var(--ink2);font-size:18px;max-width:64ch;margin:14px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.meta span{font:500 13px var(--m);color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:4px 12px}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:36px max(4vw,16px) 60px}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow-y:auto;font-size:15px}
+.toc a{display:block;color:var(--ink2);text-decoration:none;padding:7px 10px;border-radius:8px;border-left:2px solid transparent}
+.toc a:hover{background:var(--card);color:var(--ink)}.toc a.on{border-left-color:var(--teal);color:var(--ink);background:var(--card)}
+.toc small{font:500 13px var(--m);color:var(--muted);margin-right:6px}
+main{max-width:780px}
+main section{padding-bottom:30px;margin-bottom:34px;border-bottom:1px solid var(--line)}
+.ch{font:500 13px var(--m);color:var(--amber);display:block;margin-bottom:6px}
+main p{color:var(--ink2);margin:10px 0}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:14px 0}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 12px 44px;color:var(--ink2)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:9px;background:var(--card2);border:1px solid var(--line2);display:grid;place-items:center;font:600 14px var(--m);color:var(--teal)}
+ol.steps b,main li b{color:var(--ink)}
+ul.dots{padding-left:20px;color:var(--ink2)}ul.dots li{margin:4px 0}
+.ui{font:500 14px var(--m);background:var(--card2);border:1px solid var(--line2);border-radius:6px;padding:1px 7px;color:var(--ink);white-space:nowrap}
+.tip,.warn{border-radius:12px;padding:14px 16px;margin:16px 0;font-size:15.5px;color:var(--ink2)}
+.tip{background:rgba(46,214,168,.08);border:1px solid rgba(46,214,168,.3)}.warn{background:rgba(230,169,62,.08);border:1px solid rgba(230,169,62,.35)}
+.tip b,.warn b{color:var(--ink)}
+figure{margin:20px 0;background:var(--card);border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:10px 14px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.mock{padding:14px}
+.chrome{display:flex;align-items:center;gap:7px;padding:9px 14px;background:var(--card2);border-bottom:1px solid var(--line)}
+.chrome i{width:9px;height:9px;border-radius:50%;background:var(--line2)}.chrome span{margin-left:8px;font:13px var(--m);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13.5px}
+tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+.pill{font:500 13px var(--m);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t{background:rgba(46,214,168,.14);color:var(--teal)}.a{background:rgba(230,169,62,.15);color:var(--amber)}.b{background:rgba(91,155,255,.15);color:var(--blue)}.r{background:rgba(242,112,110,.15);color:var(--red)}
+.layout{display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:220px;font-size:14px}
+.layout div{border:1px dashed var(--line2);margin:6px;border-radius:8px;padding:10px;color:var(--ink2)}
+.layout .top{grid-column:1/-1}.layout b{display:block;color:var(--teal);font:500 13px var(--m)}
+details.q{border-bottom:1px solid var(--line);padding:12px 0}details.q summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.hidden{display:none}
+.nores{color:var(--muted);padding:20px;border:1px dashed var(--line2);border-radius:12px}
+footer{padding:28px max(4vw,16px);color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+footer img{height:38px;width:auto;display:block;margin-bottom:10px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.toc{position:static;max-height:none;display:flex;gap:4px;overflow-x:auto}.toc a{flex:none;border-left:0}.toc small{display:none}}
+@media(max-width:600px){.nav img{display:none}.layout{grid-template-columns:1fr}.layout .top{grid-column:auto}}
+@media print{.nav,.toc{display:none}.wrap{display:block}figure,section{break-inside:avoid}}
+
+</style></head><body>
+<nav class="nav"><div class="in"><img src="logo.png" alt="Pegasus Hospitality"><b>secure<span>LOYALTY</span> API Reference</b><input type="search" id="q" placeholder="Search this document" aria-label="Search this document"></div></nav>
+<header class="hero"><h1>secureLOYALTY API Reference</h1><p>The three API faces of secureLOYALTY, with bodies, keys and scopes, plus the console API.</p><div class="meta"><span>For developers</span><span>Three faces, one ledger</span><span>Keyed by product</span></div></header>
+<div class="wrap"><nav class="toc" id="toc" aria-label="Contents"></nav><main id="main">
+<section id="doors"><span class="ch">Section 1</span><h2>Three Ways In</h2>
+<p>secureLOYALTY has one ledger and three API faces onto it. They exist because secureREST and secureSPA built their loyalty side first, each to its own contract, and the programme answers both rather than making them change. Whichever face writes a movement, the others read it.</p>
+<div class="scroll"><table><thead><tr><th>Face</th><th>Path</th><th>Sign-in</th><th>Used by</th></tr></thead><tbody><tr><td>The estate</td><td><code>/api/system/…</code></td><td>Header <code>X-Loyalty-Key</code>; the key’s scopes decide what it may do</td><td>securePOS, securePMS, secureTV, secureHSIA</td></tr><tr><td>secureREST’s contract</td><td><code>/loyalty/…</code></td><td>Header <code>X-REST-Loyalty</code></td><td>secureREST</td></tr><tr><td>secureSPA’s contract</td><td><code>/api/program/…</code></td><td>Header <code>X-Program-Token</code></td><td>secureSPA</td></tr><tr><td>The console</td><td><code>/api/…</code></td><td>E-mail and password, session cookie</td><td>Staff</td></tr></tbody></table></div>
+<p>A key is issued in the console, shown once, and stored only as a hash. A call outside its scopes is refused with a sentence such as <i>securerest may not reverse</i>. Every call is logged.</p></section>
+<section id="sys"><span class="ch">Section 2</span><h2>The Estate Face: /api/system</h2>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Path</th><th>Body or parameters</th><th>What it does</th></tr></thead><tbody><tr><td><span class="mth GET">GET</span></td><td><code>/health, /info</code></td><td><code></code></td><td>Programme health and who is calling</td></tr><tr><td><span class="mth POST">POST</span></td><td><code>/member</code></td><td><code>scope member</code></td><td>Find or enrol a member</td></tr><tr><td><span class="mth POST">POST</span></td><td><code>/member-link</code></td><td><code>scope member</code></td><td>Link the member to their id in the calling product</td></tr><tr><td><span class="mth POST">POST</span></td><td><code>/earn</code></td><td><code>scope earn</code></td><td>Credit a settled bill, line by line</td></tr><tr><td><span class="mth POST">POST</span></td><td><code>/redeem</code></td><td><code>scope redeem</code></td><td>Points or a voucher as a discount or tender</td></tr><tr><td><span class="mth POST">POST</span></td><td><code>/reverse</code></td><td><code>scope reverse</code></td><td>Take back what a bill gave</td></tr><tr><td><span class="mth GET">GET</span></td><td><code>/balance, /history, /offers, /vouchers</code></td><td><code>scope read</code></td><td>Read a member</td></tr><tr><td><span class="mth GET">GET</span></td><td><code>/safety</code></td><td><code>scope read; room=</code></td><td>What the kitchen must be told</td></tr><tr><td><span class="mth POST">POST</span></td><td><code>/voucher/convert</code></td><td><code>scope redeem</code></td><td>Turn points into a voucher</td></tr><tr><td><span class="mth POST">POST</span></td><td><code>/room, /room/end</code></td><td><code>scope member</code></td><td>Say who is in a room, or that the stay ended</td></tr><tr><td><span class="mth GET">GET</span></td><td><code>/guest</code></td><td><code>scope read; room=</code></td><td>Who a screen in the room is greeting</td></tr><tr><td><span class="mth POST">POST</span></td><td><code>/folio</code></td><td><code>scope member</code></td><td>Name the member on a folio</td></tr><tr><td><span class="mth GET">GET</span></td><td><code>/settlement, /settlements</code></td><td><code>scope read</code></td><td>What a settled bill paid the member</td></tr></tbody></table></div>
+<pre class="ex">POST /api/system/earn
+X-Loyalty-Key: …
+{"external_id": "4471", "member": {"mobile": "+971 55 444 8899"}, "currency": "USD",
+ "gross_amount": 480, "venue": "Beach Bar", "room": "1204",
+ "lines": [{"item_code": "STEAK", "item_name": "Ribeye", "category": "food", "qty": 2,
+            "unit_price": 160, "line_total": 320, "is_food": 1}, …]}
+→ {"ok": true, "duplicate": false, "member_code": "PL-SARA", "tier": "Gold",
+    "points_earned": 7200, "bonus_points": 0,
+    "lines": [{"item": "Ribeye", "line_total": 320.0, "points": 5760, "rule": "FOOD", "multiplier": 1.5, …}, …],
+    "points_balance": 75620, …}</pre>
+<p>Sending the same <code>external_id</code> again returns the first answer with <code>duplicate: true</code> and moves nothing. A bill without <code>external_id</code> is refused with 400; a member who is not active, with 409.</p></section>
+<section id="rest"><span class="ch">Section 3</span><h2>secureREST’s Contract: /loyalty</h2>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Path</th><th>Body or parameters</th><th>What it does</th></tr></thead><tbody><tr><td><span class="mth GET">GET</span></td><td><code>/loyalty/ping</code></td><td><code></code></td><td>Is the programme there</td></tr><tr><td><span class="mth GET">GET</span></td><td><code>/loyalty/member</code></td><td><code>phone, email, name or ref</code></td><td>Find a member</td></tr><tr><td><span class="mth GET">GET</span></td><td><code>/loyalty/balance</code></td><td><code>ref</code></td><td>Balance</td></tr><tr><td><span class="mth GET">GET</span></td><td><code>/loyalty/valuation</code></td><td><code>points</code></td><td>What points are worth at the programme’s rate</td></tr><tr><td><span class="mth POST">POST</span></td><td><code>/loyalty/earn</code></td><td><code>bill facts or a stated figure</code></td><td>Credit points</td></tr><tr><td><span class="mth POST">POST</span></td><td><code>/loyalty/redeem</code></td><td><code>ref, points, value</code></td><td>Spend points; refused if the value differs from the programme’s</td></tr><tr><td><span class="mth POST">POST</span></td><td><code>/loyalty/reverse</code></td><td><code>ref, key</code></td><td>Take back</td></tr><tr><td><span class="mth POST">POST</span></td><td><code>/loyalty/visit, /loyalty/visit/reverse</code></td><td><code></code></td><td>Record or cancel a dinner visit (no points)</td></tr><tr><td><span class="mth GET">GET</span></td><td><code>/loyalty/visits, /movements, /members, /calls</code></td><td><code></code></td><td>Readings</td></tr><tr><td><span class="mth GET">GET</span></td><td><code>/loyalty/recognise</code></td><td><code>any identifier</code></td><td>The at-the-door reading</td></tr><tr><td><span class="mth GET">GET</span></td><td><code>/loyalty/offers, /vouchers</code></td><td><code></code></td><td>What the member can use</td></tr><tr><td><span class="mth POST">POST</span></td><td><code>/loyalty/offer/apply</code></td><td><code>offer, bill</code></td><td>Take an offer off the bill and count the use</td></tr><tr><td><span class="mth POST">POST</span></td><td><code>/loyalty/voucher/spend</code></td><td><code>voucher, key</code></td><td>Spend a voucher once</td></tr><tr><td><span class="mth POST">POST</span></td><td><code>/loyalty/take-back</code></td><td><code>key</code></td><td>Release an offer use or reverse a voucher spend</td></tr></tbody></table></div></section>
+<section id="spa"><span class="ch">Section 4</span><h2>secureSPA’s Contract: /api/program</h2>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Path</th><th>Body or parameters</th><th>What it does</th></tr></thead><tbody><tr><td><span class="mth GET">GET</span></td><td><code>/api/program/health</code></td><td><code></code></td><td>Liveness, no key</td></tr><tr><td><span class="mth GET">GET</span></td><td><code>/api/program/ping</code></td><td><code></code></td><td></td></tr><tr><td><span class="mth GET">GET</span></td><td><code>/api/program/member</code></td><td><code>ident</code></td><td>Find a member</td></tr><tr><td><span class="mth GET">GET</span></td><td><code>/api/program/balance, /history, /ledger</code></td><td><code></code></td><td>Readings</td></tr><tr><td><span class="mth POST">POST</span></td><td><code>/api/program/earn</code></td><td><code>per line</code></td><td>Credit points</td></tr><tr><td><span class="mth POST">POST</span></td><td><code>/api/program/redeem</code></td><td><code></code></td><td>Spend points</td></tr><tr><td><span class="mth POST">POST</span></td><td><code>/api/program/reverse</code></td><td><code></code></td><td>Take back</td></tr><tr><td><span class="mth GET">GET</span></td><td><code>/api/program/recognise, /offers, /vouchers</code></td><td><code></code></td><td>The at-the-door reading and what can be used</td></tr><tr><td><span class="mth POST">POST</span></td><td><code>/api/program/offer/apply, /voucher/spend, /take-back</code></td><td><code></code></td><td>As on the /loyalty face</td></tr></tbody></table></div></section>
+<section id="desk"><span class="ch">Section 5</span><h2>The Console API: /api</h2>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Path</th><th>Body or parameters</th><th>What it does</th></tr></thead><tbody><tr><td><span class="mth POST">POST</span></td><td><code>/api/login, /api/logout</code></td><td><code>email, password</code></td><td>Staff sign-in</td></tr><tr><td><span class="mth POST">POST</span></td><td><code>/api/setup/claim</code></td><td><code>setup code</code></td><td>Claim a new installation</td></tr><tr><td><span class="mth GET">GET</span></td><td><code>/api/me</code></td><td><code></code></td><td>Who is signed in</td></tr><tr><td><span class="mth GET">GET</span></td><td><code>/api/at-the-door</code></td><td><code>q, venue</code></td><td>The desk’s reading</td></tr><tr><td><span class="mth GET / POST">GET / POST</span></td><td><code>/api/members</code></td><td><code></code></td><td>List or enrol</td></tr><tr><td><span class="mth GET / POST">GET / POST</span></td><td><code>/api/members/{{mid}}</code></td><td><code></code></td><td>Read or edit</td></tr><tr><td><span class="mth POST">POST</span></td><td><code>/api/members/{{mid}}/points</code></td><td><code>points, reason</code></td><td>Hand adjustment (duty manager and up)</td></tr><tr><td><span class="mth POST">POST</span></td><td><code>/api/members/{{mid}}/merge</code></td><td><code>into</code></td><td>Merge a duplicate</td></tr><tr><td><span class="mth POST">POST</span></td><td><code>/api/members/{{mid}}/safety</code></td><td><code></code></td><td>Allergy or preference</td></tr><tr><td><span class="mth POST">POST</span></td><td><code>/api/members/{{mid}}/voucher</code></td><td><code></code></td><td>Give a voucher</td></tr><tr><td><span class="mth GET / POST">GET / POST</span></td><td><code>/api/members/{{id}}/guest-link</code></td><td><code></code></td><td>Make the member’s own link</td></tr><tr><td><span class="mth POST">POST</span></td><td><code>/api/guest-link/{{id}}/revoke</code></td><td><code></code></td><td>Take a link back</td></tr><tr><td><span class="mth GET / POST">GET / POST</span></td><td><code>/api/tiers, /api/rules, /api/offers</code></td><td><code></code></td><td>Programme set-up</td></tr><tr><td><span class="mth POST">POST</span></td><td><code>/api/offers/{{oid}}/announce</code></td><td><code></code></td><td>E-mail an offer to members who agreed</td></tr><tr><td><span class="mth GET">GET</span></td><td><code>/api/vouchers, /api/ledger, /api/bills, /api/folios, /api/acts</code></td><td><code></code></td><td>Readings</td></tr><tr><td><span class="mth GET">GET</span></td><td><code>/api/settlements; POST /api/settlements/export</code></td><td><code>day</code></td><td>The day’s settlements and the filed CSV</td></tr><tr><td><span class="mth GET">GET</span></td><td><code>/api/expiry; POST /api/expiry/run, /warn, /clock</code></td><td><code></code></td><td>Points that run out</td></tr><tr><td><span class="mth GET / POST">GET / POST</span></td><td><code>/api/systems; POST /api/systems/{{sid}}/rotate, /scopes</code></td><td><code></code></td><td>Product keys</td></tr><tr><td><span class="mth GET">GET</span></td><td><code>/api/switchover, /reads, /events</code></td><td><code></code></td><td>Is each product really pointed here</td></tr><tr><td><span class="mth GET">GET</span></td><td><code>/api/in-the-room; POST /link, /end</code></td><td><code></code></td><td>Who is in each room</td></tr><tr><td><span class="mth GET">GET</span></td><td><code>/api/notifications; POST /deliver</code></td><td><code></code></td><td>Outbox</td></tr><tr><td><span class="mth GET / POST">GET / POST</span></td><td><code>/api/users, /api/settings</code></td><td><code></code></td><td>People and settings</td></tr><tr><td><span class="mth GET">GET</span></td><td><code>/api/audit, /api/reports/summary, /api/export/{{what}}.csv</code></td><td><code></code></td><td>Audit and exports</td></tr><tr><td><span class="mth POST">POST</span></td><td><code>/api/reconcile</code></td><td><code></code></td><td>Check balances against the ledger</td></tr></tbody></table></div></section>
+<section id="pages"><span class="ch">Section 6</span><h2>Pages and Health</h2>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Path</th><th>Body or parameters</th><th>What it does</th></tr></thead><tbody><tr><td><span class="mth GET">GET</span></td><td><code>/</code></td><td><code></code></td><td>The console</td></tr><tr><td><span class="mth GET">GET</span></td><td><code>/signin, /setup</code></td><td><code></code></td><td>Sign-in and first-run pages</td></tr><tr><td><span class="mth GET">GET</span></td><td><code>/me/{{token}}</code></td><td><code></code></td><td>The member’s own page, no sign-in</td></tr><tr><td><span class="mth GET">GET</span></td><td><code>/healthz</code></td><td><code></code></td><td>Liveness</td></tr><tr><td><span class="mth GET">GET</span></td><td><code>/api/docs.json</code></td><td><code></code></td><td>Machine-readable API description</td></tr></tbody></table></div></section>
+<div class="nores hidden" id="nores">Nothing here matches that. Try a simpler word.</div>
+</main></div>
+<footer><img src="logo.png" alt="Pegasus Hospitality">secureLOYALTY API Reference · December 2026 · Pegasus Hospitality. Names and figures in examples are sample data.</footer>
+<script>
+{
+const secs=[...document.querySelectorAll("main section")],toc=document.getElementById("toc");
+toc.innerHTML=secs.map((s,i)=>`<a href="#${s.id}"><small>${i+1}</small>${s.querySelector("h2").textContent}</a>`).join("");
+const links=[...toc.querySelectorAll("a")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id))}})},{rootMargin:"-30% 0px -60% 0px"});
+secs.forEach(s=>io.observe(s));
+document.getElementById("q").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();let n=0;
+ secs.forEach((s,i)=>{const hit=!q||s.textContent.toLowerCase().includes(q);s.classList.toggle("hidden",!hit);links[i].classList.toggle("hidden",!hit);if(hit)n++});
+ document.getElementById("nores").classList.toggle("hidden",n>0)});
+}
+</script></body></html>

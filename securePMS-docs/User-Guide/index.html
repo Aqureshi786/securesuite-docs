@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>securePMS User Guide</title>
+<meta name="claude:search" content="A dark, long-form user guide for securePMS hotel property-management software. Chapters cover signing in, reservations, pre-check-in, check-in, the stay, checkout, housekeeping, night audit, finance, reports, interfaces and troubleshooting, with numbered steps, tips and real screenshots. Reads like a printed staff manual.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm staff manual written by an experienced front office trainer
+   IDEA: the binder kept behind the front desk, chapter tabs down the side
+   PICTURE: real securePMS screenshots and small drawn screens beside numbered steps
+   COLOUR and TYPE: Pegasus2 navy with teal and amber; Space Grotesk headings, Inter body, JetBrains Mono for keys and fields
+   LAYOUT: sticky chapter list on the left, one reading column, figures breaking wider */
+:root{color-scheme:dark;--bg:#080d1a;--bg2:#0a1020;--card:#101a31;--card2:#13203b;--line:#1e2a46;--line2:#263455;--ink:#eef3fb;--ink2:#c6d2e6;--muted:#8193b2;--amber:#e6a93e;--teal:#2ed6a8;--blue:#5b9bff;--red:#f2706e;--d:"Space Grotesk",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--d);margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}h3{font-size:19px;margin:30px 0 8px}
+a{color:var(--blue)}
+.nav{position:sticky;top:0;z-index:5;background:rgba(8,13,26,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:16px;padding:10px max(4vw,16px)}
+.nav img{height:34px;width:auto;display:block;padding-right:14px;border-right:1px solid var(--line2)}
+.nav b{font:700 17px var(--d)}.nav b span{color:var(--teal)}
+.nav input{margin-left:auto;font:16px Inter,sans-serif;min-height:42px;width:min(260px,45vw);padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--ink)}
+.nav input:focus-visible,.toc a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.hero{padding:clamp(36px,5vw,64px) max(4vw,16px);background:radial-gradient(800px 420px at 85% 0%,rgba(46,214,168,.14),transparent 60%);border-bottom:1px solid var(--line)}
+.hero p{color:var(--ink2);font-size:18px;max-width:64ch;margin:14px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.meta span{font:500 13px var(--m);color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:4px 12px}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:36px max(4vw,16px) 60px}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow-y:auto;font-size:15px}
+.toc a{display:block;color:var(--ink2);text-decoration:none;padding:7px 10px;border-radius:8px;border-left:2px solid transparent}
+.toc a:hover{background:var(--card);color:var(--ink)}.toc a.on{border-left-color:var(--teal);color:var(--ink);background:var(--card)}
+.toc small{font:500 13px var(--m);color:var(--muted);margin-right:6px}
+main{max-width:780px}
+main section{padding-bottom:30px;margin-bottom:34px;border-bottom:1px solid var(--line)}
+.ch{font:500 13px var(--m);color:var(--amber);display:block;margin-bottom:6px}
+main p{color:var(--ink2);margin:10px 0}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:14px 0}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 12px 44px;color:var(--ink2)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:9px;background:var(--card2);border:1px solid var(--line2);display:grid;place-items:center;font:600 14px var(--m);color:var(--teal)}
+ol.steps b,main li b{color:var(--ink)}
+ul.dots{padding-left:20px;color:var(--ink2)}ul.dots li{margin:4px 0}
+.ui{font:500 14px var(--m);background:var(--card2);border:1px solid var(--line2);border-radius:6px;padding:1px 7px;color:var(--ink);white-space:nowrap}
+.tip,.warn{border-radius:12px;padding:14px 16px;margin:16px 0;font-size:15.5px;color:var(--ink2)}
+.tip{background:rgba(46,214,168,.08);border:1px solid rgba(46,214,168,.3)}.warn{background:rgba(230,169,62,.08);border:1px solid rgba(230,169,62,.35)}
+.tip b,.warn b{color:var(--ink)}
+figure{margin:20px 0;background:var(--card);border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:10px 14px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.mock{padding:14px}
+.chrome{display:flex;align-items:center;gap:7px;padding:9px 14px;background:var(--card2);border-bottom:1px solid var(--line)}
+.chrome i{width:9px;height:9px;border-radius:50%;background:var(--line2)}.chrome span{margin-left:8px;font:13px var(--m);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13.5px}
+tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+.pill{font:500 13px var(--m);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t{background:rgba(46,214,168,.14);color:var(--teal)}.a{background:rgba(230,169,62,.15);color:var(--amber)}.b{background:rgba(91,155,255,.15);color:var(--blue)}.r{background:rgba(242,112,110,.15);color:var(--red)}
+.layout{display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:220px;font-size:14px}
+.layout div{border:1px dashed var(--line2);margin:6px;border-radius:8px;padding:10px;color:var(--ink2)}
+.layout .top{grid-column:1/-1}.layout b{display:block;color:var(--teal);font:500 13px var(--m)}
+details.q{border-bottom:1px solid var(--line);padding:12px 0}details.q summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.hidden{display:none}
+.nores{color:var(--muted);padding:20px;border:1px dashed var(--line2);border-radius:12px}
+footer{padding:28px max(4vw,16px);color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+footer img{height:38px;width:auto;display:block;margin-bottom:10px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.toc{position:static;max-height:none;display:flex;gap:4px;overflow-x:auto}.toc a{flex:none;border-left:0}.toc small{display:none}}
+@media(max-width:600px){.nav img{display:none}.layout{grid-template-columns:1fr}.layout .top{grid-column:auto}}
+@media print{.nav,.toc{display:none}.wrap{display:block}figure,section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="in"><img src="logo.png" alt="Pegasus Hospitality"><b>secure<span>PMS</span> User Guide</b><input type="search" id="q" placeholder="Search the guide" aria-label="Search the guide"></div></nav>
+
+<header class="hero">
+ <h1>securePMS User Guide</h1>
+ <p>For front desk, reservations, housekeeping, night audit and finance staff. Each chapter covers one part of the job, in the order you'd normally do it, with the steps written out and the screens shown alongside.</p>
+ <div class="meta"><span>Version 1.1</span><span>Updated 10 December 2026</span><span>15 chapters</span></div>
+</header>
+
+<div class="wrap">
+<nav class="toc" id="toc" aria-label="Chapters"></nav>
+<main id="main">
+
+<section id="start" data-t="sign in password login reset two-factor lockout layout menu business date language mobile">
+ <span class="ch">Chapter 1</span><h2>Getting Started</h2>
+ <h3>Signing In</h3>
+ <p>Each hotel has its own address, made up of the hotel's short name followed by <span class="ui">.securehotelsystems.com</span>. Your manager will give you the address and your user name. Bookmark it on the front desk PCs.</p>
+ <ol class="steps">
+  <li>Open the hotel's address in Chrome, Edge or Safari.</li>
+  <li>Enter your <b>user name</b> and <b>password</b>.</li>
+  <li>If your account has two-factor sign-in turned on, enter the six-digit code from your authenticator app.</li>
+  <li>The first time you sign in you'll be asked to choose a new password.</li>
+ </ol>
+ <div class="warn"><b>Locked out?</b> After 10 wrong passwords in 30 minutes the account locks for 30 minutes. Wait it out, or ask a manager to help. Don't keep guessing.</div>
+ <h3>Forgotten Password</h3>
+ <p>Click <span class="ui">Forgot password</span> on the sign-in page and enter your user name. A reset link goes to the email address on your account. The link only works once.</p>
+ <h3>Finding Your Way Around</h3>
+ <figure><div class="layout"><div class="top"><b>Top bar</b>Hotel name, today's business date, who's signed in, language, and Logout</div><div><b>Left menu</b>Dashboard, Front Office, Operations, Back Office, In-Room Services, Sales &amp; Catering, Passport Scanning, and Administration for managers</div><div><b>Work area</b>The screen you're on. Most screens have filters at the top and a list underneath.</div></div><figcaption>The parts of every securePMS screen.</figcaption></figure>
+ <div class="tip"><b>The business date matters.</b> It's shown in the top bar and only moves forward when the night audit runs. A posting made at 1 a.m. before the audit still belongs to yesterday's business date.</div>
+ <h3>Fewer Pages to Scroll</h3>
+ <p>On a desktop screen (1100 pixels wide or more) securePMS packs each page tighter: label-and-value panels sit in two or three columns, short cards sit side by side, and long lists scroll inside their own box with the column headings fixed. Phones and narrow windows keep the single-column layout.</p>
+ <h3>The In-House Count</h3>
+ <p>The dashboard, the In-House Guests list, the In-House report and the mobile app all count the same people: every guest who is checked in, including guests due out today and guests who have stayed past their departure date. A guest leaves the count only when they are checked out. The night audit keeps its own room-night count for the business date.</p>
+ <h3>On Your Phone</h3>
+ <p>Add <span class="ui">/m/</span> to the end of the hotel's address to open the securePMS mobile app. Sign in with the same account, then use your browser's <span class="ui">Add to Home Screen</span> option to install it.</p>
+ <p>The app shows the same in-house guests as the web screens and lets you post to them. It refreshes itself every minute while open, when you switch tabs and when you come back to it. If a refresh fails it keeps the last list it had and tells you, rather than showing an empty screen.</p>
+</section>
+
+<section id="res" data-t="reservation booking new search confirmation group block waitlist rate cancel">
+ <span class="ch">Chapter 2</span><h2>Reservations</h2>
+ <figure><img src="img/front-office.png" alt="securePMS Reservations screen with search filters and the reservations list" loading="lazy"><figcaption>The Reservations screen. Search by confirmation number or guest name, or filter by status, room type and arrival dates.</figcaption></figure>
+ <h3>Finding a Booking</h3>
+ <ol class="steps">
+  <li>Go to <span class="ui">Front Office</span> › <span class="ui">Reservations</span>.</li>
+  <li>Type a confirmation number or part of the guest's name, for example <span class="ui">25210</span> or <span class="ui">Mitchell</span>.</li>
+  <li>Narrow it down with <b>Status</b>, <b>Room Type</b> or the <b>Arrival from / to</b> dates if needed, then press <span class="ui">Search</span>.</li>
+  <li>Click a row to open the booking. <span class="ui">Reset</span> clears the filters.</li>
+ </ol>
+ <h3>Making a New Booking</h3>
+ <ol class="steps">
+  <li>Press <span class="ui">+ New Reservation</span>.</li>
+  <li>Search for the guest first. If they've stayed before, pick their profile so their preferences and history come with them. Only create a new profile if there's no match.</li>
+  <li>Enter the arrival date, number of nights, adults and children.</li>
+  <li>Pick the room type and rate. Check what the rate includes (breakfast, for example) before you confirm it with the guest.</li>
+  <li>Set the source and market segment. Reports and secureINSIGHT depend on these, so don't leave them blank.</li>
+  <li>Add a guarantee: a card on file or a deposit.</li>
+  <li>Save. The confirmation number appears at the top of the booking.</li>
+ </ol>
+ <h3>Groups and Blocks</h3>
+ <p>Use <span class="ui">Back Office</span> › <span class="ui">Groups &amp; Blocks</span> to hold a number of rooms for a group, then pick up names into the block as the rooming list comes in. Rooms not picked up go back into general inventory on the release date.</p>
+ <h3>Waitlist</h3>
+ <p>If a room type is full, add the request to <span class="ui">Waitlist</span>. Check it whenever there's a cancellation for the same dates.</p>
+</section>
+
+<section id="pre" data-t="pre-check-in portal invite sweep pre-authorize card documents requests upgrades">
+ <span class="ch">Chapter 3</span><h2>Pre-Check-In</h2>
+ <p>The pre-check-in portal lets guests send their details, documents and requests before they arrive, so the desk has less to do at check-in.</p>
+ <figure><img src="img/guest-experience.png" alt="securePMS Pre-Check-In screen showing pending documents, pending requests, invite sweep and pre-check-in authorisation" loading="lazy"><figcaption>Pre-Check-In: documents to verify, requests to review, the invite sweep and card pre-authorisation.</figcaption></figure>
+ <ul class="dots">
+  <li><b>Invite sweep.</b> Every 30 minutes securePMS emails guests arriving in the next 24 to 48 hours who have an email address on their booking. Press <span class="ui">Run sweep now</span> to send them straight away.</li>
+  <li><b>Pending documents.</b> ID documents guests have uploaded. Open each one and check it against the booking.</li>
+  <li><b>Pending requests.</b> Upgrades and packages guests have asked for. Approve or decline each one.</li>
+  <li><b>Pre-authorise arrivals.</b> Places a hold on the card for arrivals in the next 10 days that have a card on file, so the hold is ready before they walk in.</li>
+ </ul>
+ <div class="tip"><b>Portal settings</b> (top right) controls the wording and branding guests see. Ask your front office manager before changing it.</div>
+</section>
+
+<section id="in" data-t="check in arrival room assign key registration card passport scan secureDOC">
+ <span class="ch">Chapter 4</span><h2>Checking a Guest In</h2>
+ <ol class="steps">
+  <li>Find the arrival on the front-desk board or in Reservations.</li>
+  <li>Check the stay dates, rate and number of guests with the guest.</li>
+  <li>Assign a room if one isn't assigned yet. Only clean or inspected rooms can be given out.</li>
+  <li>Scan the passport or ID under <span class="ui">Passport Scanning</span>, or with secureDOC if the hotel has it. The details are saved to the guest's profile.</li>
+  <li>Have the guest sign the registration card, on paper or on the tablet with secureDOC.</li>
+  <li>Take a card or deposit if there isn't a guarantee already.</li>
+  <li>Check in, then cut the keys.</li>
+ </ol>
+ <div class="warn"><b>Room not ready?</b> Don't check the guest in to a dirty room. Housekeeping's task board shows how close it is. Offer the lounge, or a different room of the same type.</div>
+</section>
+
+<section id="stay" data-t="stay folio posting charge room move message wake-up call routing window">
+ <span class="ch">Chapter 5</span><h2>During the Stay</h2>
+ <h3>Posting a Charge</h3>
+ <p>Charges from securePOS, secureSPA and the other suite apps post to the folio by themselves. Only post by hand for things that don't come through an app, such as laundry or a damage charge, and always pick the right transaction code.</p>
+ <h3>Posting from Cashiering</h3>
+ <p>To post to several guests without opening each booking, use <span class="ui">Front Office</span> › <span class="ui">Posting</span>, or the <span class="ui">Posting</span> button on Cashiering.</p>
+ <ol class="steps">
+  <li>Select an in-house guest. Only checked-in guests are listed.</li>
+  <li>Choose the transaction code. Charges and adjustments need the Posting privilege; payments need Cashiering.</li>
+  <li>Enter the amount, quantity, reference and a description.</li>
+  <li>Press <span class="ui">Post</span>. Tax is added by itself for taxable codes, exactly as on the folio.</li>
+ </ol>
+ <p>Today's postings are listed underneath with the time, room, guest, code, amount and who posted it.</p>
+ <h3>Folio Windows and Routing</h3>
+ <p>A folio can have several windows, each billed to someone different. A typical set-up: room and tax to the company in window 2, extras to the guest in window 1. If a charge lands in the wrong window, move it rather than correcting and re-posting it.</p>
+ <figure><div class="chrome"><i></i><i></i><i></i><span>Folio · Suite 1204 · Rahman</span></div><div class="mock scroll"><table><thead><tr><th>Window</th><th>Bill to</th><th>Holds</th><th>Balance</th></tr></thead><tbody><tr><td>1</td><td>Mr Rahman</td><td>Restaurant, spa, minibar</td><td>$734.00</td></tr><tr><td>2</td><td>Nexa Ltd</td><td>Room and tax</td><td>$3,450.00</td></tr></tbody></table></div><figcaption>A folio split between the guest and his company. Sample data.</figcaption></figure>
+ <h3>Room Moves</h3>
+ <p><span class="ui">Back Office</span> › <span class="ui">Room Moves</span>. Pick the booking, choose the new room and enter a reason. The old room goes back to housekeeping as dirty.</p>
+ <h3>Messages and Wake-Up Calls</h3>
+ <p>Take guest messages under <span class="ui">Messages</span> and book wake-up calls under <span class="ui">Wake-Up Calls</span>. Read wake-up times back to the guest; most complaints come from a.m. and p.m. mix-ups.</p>
+</section>
+
+<section id="out" data-t="check out departure settle payment split bill email folio late checkout">
+ <span class="ch">Chapter 6</span><h2>Checking a Guest Out</h2>
+ <figure><img src="img/cashier-posting.png" alt="Cashiering screen with the Posting button and the in-house guests check-out list, one line per guest with Settle, Post and Check Out" loading="lazy"><figcaption>Cashiering: one line per guest, with Post and Check Out side by side. Guests due out today are on the list. Sample data.</figcaption></figure>
+ <ol class="steps">
+  <li>Open the departure and go through the folio with the guest. Ask if they used the minibar.</li>
+  <li>Settle each window: card, cash or transfer to the company's city ledger account.</li>
+  <li>Make sure every window shows a zero balance.</li>
+  <li>Check out. Print or email the folio.</li>
+ </ol>
+ <p>From <span class="ui">Cashiering</span> or <span class="ui">Due Out</span> each guest is one line. <span class="ui">Post</span> opens the Posting screen with that guest already chosen, for a last-minute charge; <span class="ui">Check Out</span> settles with the chosen payment code and checks out.</p>
+ <div class="tip"><b>Late checkout</b> is set on the booking, so housekeeping can see it and doesn't knock at 11.</div>
+</section>
+
+<section id="hk" data-t="housekeeping schedule task board clean dirty inspected priority attendant defects">
+ <span class="ch">Chapter 7</span><h2>Housekeeping</h2>
+ <p>The Housekeeping Dashboard shows rooms to clean, today's arrivals and departures, task progress and each housekeeper's workload.</p>
+ <ol class="steps">
+  <li>Each morning, press <span class="ui">Generate Today's Schedule</span>.</li>
+  <li>Departures create cleaning tasks by themselves. A task is <b>priority 1</b> when that room type has an arrival today.</li>
+  <li>Open the <span class="ui">Task Board</span> to assign tasks to housekeepers by section.</li>
+  <li>As rooms are finished, mark them clean. The supervisor inspects and marks them inspected, and the front desk sees it straight away.</li>
+  <li>Report anything broken as a defect. Open defects show on the dashboard.</li>
+ </ol>
+ <div class="scroll"><table><thead><tr><th>Status</th><th>Meaning</th><th>Can be sold?</th></tr></thead><tbody>
+ <tr><td><span class="pill r">Vacant dirty</span></td><td>Guest has left, not cleaned yet</td><td>No</td></tr>
+ <tr><td><span class="pill t">Vacant clean</span></td><td>Cleaned, not yet inspected</td><td>Hotel's choice</td></tr>
+ <tr><td><span class="pill b">Inspected</span></td><td>Checked by a supervisor</td><td>Yes</td></tr>
+ <tr><td><span class="pill a">Out of order</span></td><td>Needs repair, taken out of inventory</td><td>No</td></tr></tbody></table></div>
+ <h3>Lost and Found</h3>
+ <p>Log every item under <span class="ui">Lost &amp; Found</span> with where it was found, a description and who found it. Link it to the guest if you know whose it is.</p>
+</section>
+
+<section id="audit" data-t="night audit end of day business date roll no-show close shift">
+ <span class="ch">Chapter 8</span><h2>Night Audit</h2>
+ <p>The night audit closes the business day. Run it once a night, after midnight and after the last arrivals have been dealt with.</p>
+ <ol class="steps">
+  <li>Deal with any arrivals not yet checked in: check them in, or mark them as no-shows.</li>
+  <li>Check out or extend any departures still showing in house.</li>
+  <li>Make sure all cashiers have closed their shifts.</li>
+  <li>Run the end of day. securePMS posts room and tax to every in-house folio and rolls the business date.</li>
+  <li>The end of day also builds the GL batch for finance (see Chapter 9).</li>
+  <li>Print or save the end-of-day reports for the morning meeting.</li>
+ </ol>
+ <div class="warn"><b>Don't run the audit twice.</b> If it stops part-way, note the message on screen and call the duty manager before trying again.</div>
+</section>
+
+<section id="fin" data-t="finance GL batch post accounting period chart of accounts mapping guest ledger city ledger">
+ <span class="ch">Chapter 9</span><h2>Finance</h2>
+ <p>The Finance screen links securePMS to the general ledger. It shows the business date, any unposted GL batches, the guest ledger balance (in-house and on-books) and the open city ledger balance.</p>
+ <ul class="dots">
+  <li><b>Post to G/L</b> sends the day's batch to the general ledger. Normally the end of day does this for you.</li>
+  <li><b>All Batches</b> lists every batch with its date, period, debit, credit and status.</li>
+  <li><b>Accounting periods.</b> Closing a period blocks new batches, GL posting and reversals for that period. Only close a period when the month's accounts are signed off.</li>
+  <li><b>Quick links</b> go to the Chart of Accounts, GL Mapping (which transaction code posts to which account) and Financial Reports.</li>
+ </ul>
+ <div class="tip"><b>Debits must equal credits.</b> If a batch doesn't balance, check the GL mapping for any transaction code added recently.</div>
+</section>
+
+<section id="stats" data-t="statistics reports occupancy ADR RevPAR revenue">
+ <span class="ch">Chapter 10</span><h2>Statistics and Reports</h2>
+ <p>The Statistics screen gives occupancy, ADR and RevPAR for any run of dates. Pick a <b>From</b> date and a number of <b>Nights</b>, then press <span class="ui">Run</span>.</p>
+ <figure><div class="chrome"><i></i><i></i><i></i><span>Statistics · Occupancy · ADR · RevPAR</span></div><div class="mock scroll"><table><thead><tr><th>Date</th><th>In-house</th><th>Occ %</th><th>Room revenue</th><th>ADR</th><th>RevPAR</th></tr></thead><tbody><tr><td>10 Dec</td><td>156</td><td>86.7</td><td>115,752</td><td>742</td><td>643</td></tr><tr><td>11 Dec</td><td>162</td><td>90.0</td><td>121,500</td><td>750</td><td>675</td></tr><tr><td>12 Dec</td><td>171</td><td>95.0</td><td>133,380</td><td>780</td><td>741</td></tr></tbody></table></div><figcaption>Statistics for three nights, in US dollars. Sample data.</figcaption></figure>
+ <table><tbody><tr><td><b>Occupancy</b></td><td>Rooms sold ÷ rooms available</td></tr><tr><td><b>ADR</b></td><td>Room revenue ÷ rooms sold</td></tr><tr><td><b>RevPAR</b></td><td>Room revenue ÷ rooms available</td></tr></tbody></table>
+</section>
+
+<section id="svc" data-t="in-room services sales catering events function">
+ <span class="ch">Chapter 11</span><h2>In-Room Services, Sales and Catering</h2>
+ <p><span class="ui">In-Room Services</span> holds guest service requests for the room. <span class="ui">Sales &amp; Catering</span> is where the sales team manages events and function bookings alongside the rooms they bring in. Your hotel will decide who has access to each.</p>
+</section>
+
+<section id="int" data-t="configuration settings hub interfaces devices payment gateway third party message log admin secureMIGRATE cloud sync failover connect your systems">
+ <span class="ch">Chapter 12</span><h2>Configuration and Interfaces (Administrators)</h2>
+ <p>Every setting lives on one page: <span class="ui">Administration</span> › <span class="ui">Configuration</span>. The tiles are grouped, with <b>Interfaces &amp; Devices</b> first, then General, Guest experience, Distribution, API &amp; AI, Licence &amp; access, and System &amp; maintenance. A module the hotel has switched off shows greyed out with a note to turn it on under <span class="ui">Editions &amp; Features</span>.</p>
+ <figure><img src="img/config-hub.png" alt="securePMS Configuration hub with Interfaces and Devices first, then General, Guest experience, Distribution API and AI, Licence and access, System and maintenance" loading="lazy"><figcaption>The Configuration hub. Sample hotel.</figcaption></figure>
+ <ul class="dots">
+  <li><b>Interfaces &amp; Devices</b> holds System Interfaces, Product Interfaces, Connect Your Systems, Integration Activity, Mobile Key / Lock Vendor, the devices (tablets, key encoder, passport scanner, card terminals), data and failover (secureMIGRATE, Cloud Sync &amp; Failover) and government reporting.</li>
+  <li><b>secureMIGRATE, Cloud Sync &amp; Failover and Connect Your Systems</b> used to be in the Administration menu. They are now tiles in the hub. The secureSuite apps open from the <span class="ui">secureSuite</span> menu.</li>
+  <li><b>Hotel Configuration and Reservation Comments</b> are at the top of the Configuration page.</li>
+ </ul>
+ <h3>System Interfaces</h3>
+ <p>System Interfaces opens at the top of the page, with one tile per kind of interface (POS, PBX, door locks, TV, Wi-Fi, GL, channel manager) and a <span class="ui">Set up</span> link on each.</p>
+ <figure><img src="img/integrations.png" alt="securePMS System Interfaces screen with payment gateways, add interface form and message log" loading="lazy"><figcaption>Payment gateways, custom interfaces and the message log.</figcaption></figure>
+ <ul class="dots">
+  <li><b>Payment gateways.</b> Add a gateway with its code and name, then enable it.</li>
+  <li><b>Add interface.</b> Give it a code, a name, a direction (in, out or both) and a short description of what it carries.</li>
+  <li><b>Message log.</b> The last 60 messages for every interface. If something isn't arriving, check here first. Checking in a test guest is a quick way to see the interfaces fire.</li>
+ </ul>
+</section>
+
+<section id="roles" data-t="roles permissions access users">
+ <span class="ch">Chapter 13</span><h2>Who Can Do What</h2>
+ <div class="scroll"><table><thead><tr><th>Role</th><th>Usually allowed</th><th>Usually not</th></tr></thead><tbody>
+ <tr><td>Front desk agent</td><td>Check-in, checkout, payments, messages, room moves</td><td>Rate changes, adjustments over limit</td></tr>
+ <tr><td>Reservations</td><td>Bookings, groups, waitlist</td><td>Postings and payments</td></tr>
+ <tr><td>Housekeeping</td><td>Room status, tasks, lost and found</td><td>Folios</td></tr>
+ <tr><td>Night auditor</td><td>End of day, no-shows, shift close</td><td>Accounting periods</td></tr>
+ <tr><td>Finance</td><td>GL, periods, city ledger, reports</td><td>Front-desk changes</td></tr>
+ <tr><td>Administrator</td><td>Everything, including interfaces and users</td><td></td></tr></tbody></table></div>
+ <p>These are typical set-ups. Each hotel sets its own permissions.</p>
+ <h3>User Administration</h3>
+ <figure><img src="img/user-admin.png" alt="securePMS User Administration list with user, name, role, privilege count and a one-line password reset" loading="lazy"><figcaption>One row per user. Sample accounts.</figcaption></figure>
+ <ul class="dots">
+  <li><b>Find a user</b> by user name, name or role in the search box.</li>
+  <li><b>Privileges</b> shows how many of the privileges the user holds, for example <span class="ui">15 of 24</span>. Click it to see and change the list.</li>
+  <li><b>Reset a password</b> on the user's own line: type a new password of at least 8 characters, tick <span class="ui">force change</span> if they must choose their own at next sign-in, and press <span class="ui">Reset</span>.</li>
+  <li><b>New user</b> opens a panel with the account details and a privilege grid, with <span class="ui">Select all</span> and <span class="ui">Clear</span>.</li>
+ </ul>
+</section>
+<section id="mkey" data-t="mobile key digital key lock vendor send email simulated revoke">
+ <span class="ch">Chapter 14</span><h2>Mobile Keys</h2>
+ <p>A mobile key is issued against a checked-in booking, from the web <span class="ui">Mobile Keys</span> screen or from the mobile app. Both work on the same key records.</p>
+ <ol class="steps">
+  <li>Open the booking's key screen and press issue.</li>
+  <li>Send the key link to the guest. It goes by e-mail to the address on the booking.</li>
+  <li>Revoke the key if the guest changes room or checks out early.</li>
+ </ol>
+ <div class="warn"><b>No e-mail, no send.</b> If the booking has no e-mail address, securePMS refuses to send and says why. Add the address and send again. It never reports a key as sent unless it was.</div>
+ <p>Until the hotel's door-lock vendor is connected, lock operations are shown as <b>simulated, not sent</b>. The guest cannot open a door with a simulated key.</p>
+</section>
+
+<section id="help" data-t="troubleshooting problems help support faq">
+ <span class="ch">Chapter 15</span><h2>When Something Goes Wrong</h2>
+ <details class="q"><summary>I press Sign in and nothing happens</summary><p>Refresh the page with Ctrl+F5. On the mobile app, close it fully and open it again so it loads the latest version.</p></details>
+ <details class="q"><summary>The page says the security certificate isn't valid</summary><p>Use the full hotel address your manager gave you, including any port number. Don't click through the warning; tell IT.</p></details>
+ <details class="q"><summary>I can't see a menu my colleague can see</summary><p>Menus follow your role. Ask a manager to check your permissions.</p></details>
+ <details class="q"><summary>A restaurant charge didn't reach the folio</summary><p>Check the check on securePOS was closed to the right room. If it was, an administrator can look at the System Interfaces message log.</p></details>
+ <details class="q"><summary>The mobile app shows different guests from the web</summary><p>Pull the app to the front or switch tabs; it refreshes. If it still differs, close it fully and reopen it so it loads the latest version.</p></details>
+ <details class="q"><summary>A setting I used to find in the Administration menu has gone</summary><p>secureMIGRATE, Cloud Sync &amp; Failover and Connect Your Systems are now tiles on the Configuration page. The secureSuite apps open from the secureSuite menu.</p></details>
+ <details class="q"><summary>The business date hasn't moved</summary><p>The night audit hasn't finished. Call the night auditor or duty manager.</p></details>
+ <details class="q"><summary>The password reset email didn't arrive</summary><p>Check the junk folder. If it's not there, ask a manager to check the email address on your account.</p></details>
+</section>
+<div class="nores hidden" id="nores">Nothing in the guide matches that. Try a simpler word, such as folio, audit or password.</div>
+</main>
+</div>
+<footer><img src="logo.png" alt="Pegasus Hospitality">securePMS User Guide · Version 1.1 · 10 December 2026 · Pegasus Hospitality. Guest names and figures in examples are sample data.</footer>
+<script>
+{
+const secs=[...document.querySelectorAll("main section")],toc=document.getElementById("toc");
+toc.innerHTML=secs.map((s,i)=>`<a href="#${s.id}"><small>${i+1}</small>${s.querySelector("h2").textContent}</a>`).join("");
+const links=[...toc.querySelectorAll("a")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id))}})},{rootMargin:"-30% 0px -60% 0px"});
+secs.forEach(s=>io.observe(s));
+document.getElementById("q").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();let n=0;
+ secs.forEach((s,i)=>{const hit=!q||(s.dataset.t+" "+s.textContent).toLowerCase().includes(q);s.classList.toggle("hidden",!hit);links[i].classList.toggle("hidden",!hit);if(hit)n++});
+ document.getElementById("nores").classList.toggle("hidden",n>0)});
+}
+</script>
+</body>
+</html>

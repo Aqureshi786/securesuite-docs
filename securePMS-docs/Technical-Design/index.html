@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>securePMS Technical Design</title>
+<meta name="claude:search" content="securePMS technical design architecture multi-tenant security integrations secureSync">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, experienced hotel-systems writer
+   IDEA: a chaptered binder from the Pegasus documentation shelf
+   PICTURE: tables, drawn screens and diagrams beside the text
+   COLOUR and TYPE: Pegasus2 navy, teal and amber; Space Grotesk, Inter, JetBrains Mono
+   LAYOUT: sticky contents on the left, one reading column */
+
+:root{color-scheme:dark;--bg:#080d1a;--bg2:#0a1020;--card:#101a31;--card2:#13203b;--line:#1e2a46;--line2:#263455;--ink:#eef3fb;--ink2:#c6d2e6;--muted:#8193b2;--amber:#e6a93e;--teal:#2ed6a8;--blue:#5b9bff;--red:#f2706e;--d:"Space Grotesk",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--d);margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}h3{font-size:19px;margin:30px 0 8px}
+a{color:var(--blue)}
+.nav{position:sticky;top:0;z-index:5;background:rgba(8,13,26,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:16px;padding:10px max(4vw,16px)}
+.nav img{height:34px;width:auto;display:block;padding-right:14px;border-right:1px solid var(--line2)}
+.nav b{font:700 17px var(--d)}.nav b span{color:var(--teal)}
+.nav input{margin-left:auto;font:16px Inter,sans-serif;min-height:42px;width:min(260px,45vw);padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--ink)}
+.nav input:focus-visible,.toc a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.hero{padding:clamp(36px,5vw,64px) max(4vw,16px);background:radial-gradient(800px 420px at 85% 0%,rgba(46,214,168,.14),transparent 60%);border-bottom:1px solid var(--line)}
+.hero p{color:var(--ink2);font-size:18px;max-width:64ch;margin:14px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.meta span{font:500 13px var(--m);color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:4px 12px}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:36px max(4vw,16px) 60px}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow-y:auto;font-size:15px}
+.toc a{display:block;color:var(--ink2);text-decoration:none;padding:7px 10px;border-radius:8px;border-left:2px solid transparent}
+.toc a:hover{background:var(--card);color:var(--ink)}.toc a.on{border-left-color:var(--teal);color:var(--ink);background:var(--card)}
+.toc small{font:500 13px var(--m);color:var(--muted);margin-right:6px}
+main{max-width:780px}
+main section{padding-bottom:30px;margin-bottom:34px;border-bottom:1px solid var(--line)}
+.ch{font:500 13px var(--m);color:var(--amber);display:block;margin-bottom:6px}
+main p{color:var(--ink2);margin:10px 0}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:14px 0}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 12px 44px;color:var(--ink2)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:9px;background:var(--card2);border:1px solid var(--line2);display:grid;place-items:center;font:600 14px var(--m);color:var(--teal)}
+ol.steps b,main li b{color:var(--ink)}
+ul.dots{padding-left:20px;color:var(--ink2)}ul.dots li{margin:4px 0}
+.ui{font:500 14px var(--m);background:var(--card2);border:1px solid var(--line2);border-radius:6px;padding:1px 7px;color:var(--ink);white-space:nowrap}
+.tip,.warn{border-radius:12px;padding:14px 16px;margin:16px 0;font-size:15.5px;color:var(--ink2)}
+.tip{background:rgba(46,214,168,.08);border:1px solid rgba(46,214,168,.3)}.warn{background:rgba(230,169,62,.08);border:1px solid rgba(230,169,62,.35)}
+.tip b,.warn b{color:var(--ink)}
+figure{margin:20px 0;background:var(--card);border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:10px 14px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.mock{padding:14px}
+.chrome{display:flex;align-items:center;gap:7px;padding:9px 14px;background:var(--card2);border-bottom:1px solid var(--line)}
+.chrome i{width:9px;height:9px;border-radius:50%;background:var(--line2)}.chrome span{margin-left:8px;font:13px var(--m);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13.5px}
+tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+.pill{font:500 13px var(--m);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t{background:rgba(46,214,168,.14);color:var(--teal)}.a{background:rgba(230,169,62,.15);color:var(--amber)}.b{background:rgba(91,155,255,.15);color:var(--blue)}.r{background:rgba(242,112,110,.15);color:var(--red)}
+.layout{display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:220px;font-size:14px}
+.layout div{border:1px dashed var(--line2);margin:6px;border-radius:8px;padding:10px;color:var(--ink2)}
+.layout .top{grid-column:1/-1}.layout b{display:block;color:var(--teal);font:500 13px var(--m)}
+details.q{border-bottom:1px solid var(--line);padding:12px 0}details.q summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.hidden{display:none}
+.nores{color:var(--muted);padding:20px;border:1px dashed var(--line2);border-radius:12px}
+footer{padding:28px max(4vw,16px);color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+footer img{height:38px;width:auto;display:block;margin-bottom:10px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.toc{position:static;max-height:none;display:flex;gap:4px;overflow-x:auto}.toc a{flex:none;border-left:0}.toc small{display:none}}
+@media(max-width:600px){.nav img{display:none}.layout{grid-template-columns:1fr}.layout .top{grid-column:auto}}
+@media print{.nav,.toc{display:none}.wrap{display:block}figure,section{break-inside:avoid}}
+
+</style></head><body>
+<nav class="nav"><div class="in"><img src="logo.png" alt="Pegasus Hospitality"><b>secure<span>PMS</span> Technical Design</b><input type="search" id="q" placeholder="Search this document" aria-label="Search this document"></div></nav>
+<header class="hero"><h1>securePMS Technical Design</h1><p>How securePMS is put together: one application serving many hotels, the path a request takes, how hotels are kept apart, editions and licences, security, integrations and the Cloud, On-Prem and Hybrid set-ups.</p><div class="meta"><span>For IT managers, architects and support</span><span>Version: December 2026 build</span><span>Read with the Database Layout and API Reference</span></div></header>
+<div class="wrap"><nav class="toc" id="toc" aria-label="Contents"></nav><main id="main">
+<style>details.tb{border:1px solid #1e2a46;border-radius:10px;margin:8px 0;background:#101a31}details.tb summary{cursor:pointer;padding:10px 14px;display:flex;justify-content:space-between;gap:12px;font-size:14px}details.tb summary span{color:#8193b2;font-size:12.5px}details.tb[open] summary{border-bottom:1px solid #1e2a46}details.tb .scroll{margin:0}details.tb table{margin:0}.tdoc{padding:10px 14px 0;margin:0;color:#c6d2e6;font-size:14px}code{font-family:"JetBrains Mono",monospace;font-size:.88em;color:#2ed6a8}.mth{display:inline-block;min-width:52px;font:600 11px "JetBrains Mono",monospace;padding:2px 6px;border-radius:5px;text-align:center}.GET{background:#5b9bff22;color:#5b9bff}.POST{background:#2ed6a822;color:#2ed6a8}.PUT,.PATCH{background:#e6a93e22;color:#e6a93e}.DELETE{background:#f2706e22;color:#f2706e}pre.ex{background:#0a1020;border:1px solid #1e2a46;border-radius:10px;padding:14px;overflow:auto;font:13px/1.55 "JetBrains Mono",monospace;color:#c6d2e6}</style><section id="shape"><span class="ch">Section 1</span><h2>The Shape of the System</h2>
+<p>securePMS is one Python web application. The same running copy serves every hotel on a server, and also serves the operator console that Pegasus uses to set those hotels up. What decides which of the two you get, and which hotel, is the address you typed. <code>grandhotel.securehotelsystems.com</code> opens the Grand Hotel's PMS. The operator address opens the console. An address the application does not know gets a plain "not found" page and never a hotel's data.</p>
+<p>Each hotel then has its own PostgreSQL database and its own folder for uploaded files such as logos, passport scans and signed registration cards. Code is shared. Data is not.</p>
+<figure style="padding:16px;background:#101a31"><svg viewBox="0 0 980 360" role="img" aria-label="securePMS runtime picture" style="display:block;width:100%;height:auto"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8193b2"/></marker></defs><path d="M210 68 C235.0 68 235.0 123 260 123" fill="none" stroke="#5e6f8f" stroke-width="1.6" marker-end="url(#ar)"/><text x="235.0" y="88.5" text-anchor="middle" fill="#c6d2e6" style="font:500 12px 'JetBrains Mono',monospace;paint-order:stroke;stroke:#101a31;stroke-width:5px">HTTPS</text><path d="M210 178 C235.0 178 235.0 123 260 123" fill="none" stroke="#5e6f8f" stroke-width="1.6" marker-end="url(#ar)"/><path d="M430 123 C455.0 123 455.0 123 480 123" fill="none" stroke="#5e6f8f" stroke-width="1.6" marker-end="url(#ar)"/><text x="455.0" y="116.0" text-anchor="middle" fill="#c6d2e6" style="font:500 12px 'JetBrains Mono',monospace;paint-order:stroke;stroke:#101a31;stroke-width:5px">by host</text><path d="M690 123 C725.0 123 725.0 48 760 48" fill="none" stroke="#5e6f8f" stroke-width="1.6" marker-end="url(#ar)"/><path d="M690 123 C725.0 123 725.0 138 760 138" fill="none" stroke="#5e6f8f" stroke-width="1.6" marker-end="url(#ar)"/><path d="M690 123 C725.0 123 725.0 228 760 228" fill="none" stroke="#5e6f8f" stroke-width="1.6" marker-end="url(#ar)"/><path d="M585.0 151 C585.0 200.5 585.0 200.5 585.0 250" fill="none" stroke="#5e6f8f" stroke-width="1.6" marker-end="url(#ar)"/><path d="M690 123 C725.0 123 725.0 318 760 318" fill="none" stroke="#5e6f8f" stroke-width="1.6" marker-end="url(#ar)"/><text x="725.0" y="213.5" text-anchor="middle" fill="#c6d2e6" style="font:500 12px 'JetBrains Mono',monospace;paint-order:stroke;stroke:#101a31;stroke-width:5px">links + feeds</text><rect x="30" y="40" width="180" height="56" rx="10" fill="#13203b" stroke="#8193b2" stroke-width="1.6"/><text x="120.0" y="64" text-anchor="middle" fill="#eef3fb" style="font:600 15px Inter,sans-serif">Browser / phone</text><text x="120.0" y="83" text-anchor="middle" fill="#8193b2" style="font:500 12px Inter,sans-serif">staff and guests</text><rect x="30" y="150" width="180" height="56" rx="10" fill="#13203b" stroke="#8193b2" stroke-width="1.6"/><text x="120.0" y="174" text-anchor="middle" fill="#eef3fb" style="font:600 15px Inter,sans-serif">Partner system</text><text x="120.0" y="193" text-anchor="middle" fill="#8193b2" style="font:500 12px Inter,sans-serif">API key</text><rect x="260" y="95" width="170" height="56" rx="10" fill="#13203b" stroke="#5b9bff" stroke-width="1.6"/><text x="345.0" y="119" text-anchor="middle" fill="#eef3fb" style="font:600 15px Inter,sans-serif">Web server</text><text x="345.0" y="138" text-anchor="middle" fill="#8193b2" style="font:500 12px Inter,sans-serif">TLS, one block per hotel</text><rect x="480" y="95" width="210" height="56" rx="10" fill="#13203b" stroke="#2ed6a8" stroke-width="1.6"/><text x="585.0" y="119" text-anchor="middle" fill="#eef3fb" style="font:600 15px Inter,sans-serif">securePMS application</text><text x="585.0" y="138" text-anchor="middle" fill="#8193b2" style="font:500 12px Inter,sans-serif">FastAPI, one process</text><rect x="760" y="20" width="190" height="56" rx="10" fill="#13203b" stroke="#e6a93e" stroke-width="1.6"/><text x="855.0" y="44" text-anchor="middle" fill="#eef3fb" style="font:600 15px Inter,sans-serif">pegasus_grandhotel</text><text x="855.0" y="63" text-anchor="middle" fill="#8193b2" style="font:500 12px Inter,sans-serif">PostgreSQL</text><rect x="760" y="110" width="190" height="56" rx="10" fill="#13203b" stroke="#e6a93e" stroke-width="1.6"/><text x="855.0" y="134" text-anchor="middle" fill="#eef3fb" style="font:600 15px Inter,sans-serif">pegasus_seaview</text><text x="855.0" y="153" text-anchor="middle" fill="#8193b2" style="font:500 12px Inter,sans-serif">PostgreSQL</text><rect x="760" y="200" width="190" height="56" rx="10" fill="#13203b" stroke="#e6a93e" stroke-width="1.6"/><text x="855.0" y="224" text-anchor="middle" fill="#eef3fb" style="font:600 15px Inter,sans-serif">pegasus_…</text><text x="855.0" y="243" text-anchor="middle" fill="#8193b2" style="font:500 12px Inter,sans-serif">one per hotel</text><rect x="480" y="250" width="210" height="56" rx="10" fill="#13203b" stroke="#a78bfa" stroke-width="1.6"/><text x="585.0" y="274" text-anchor="middle" fill="#eef3fb" style="font:600 15px Inter,sans-serif">Operator console</text><text x="585.0" y="293" text-anchor="middle" fill="#8193b2" style="font:500 12px Inter,sans-serif">same process, own address</text><rect x="760" y="290" width="190" height="56" rx="10" fill="#13203b" stroke="#8193b2" stroke-width="1.6"/><text x="855.0" y="314" text-anchor="middle" fill="#eef3fb" style="font:600 15px Inter,sans-serif">Other suite apps</text><text x="855.0" y="333" text-anchor="middle" fill="#8193b2" style="font:500 12px Inter,sans-serif">own services</text></svg><figcaption>One application, many hotels: the address picks the hotel, and each hotel has its own database.</figcaption></figure>
+<div class="scroll"><table><thead><tr><th>Layer</th><th>What is used</th></tr></thead><tbody>
+<tr><td>Language</td><td>Python 3.10 or later</td></tr><tr><td>Web framework</td><td>FastAPI on uvicorn</td></tr>
+<tr><td>Data access</td><td>SQLAlchemy 2.0, 138 mapped tables</td></tr><tr><td>Database</td><td>PostgreSQL, one database per hotel</td></tr>
+<tr><td>Screens</td><td>Server-rendered Jinja2 templates with plain JavaScript. No front-end build step.</td></tr>
+<tr><td>Languages on screen</td><td>English, Arabic (right to left) and Spanish</td></tr>
+<tr><td>Mobile</td><td>An installable web app served at <code>/m/</code>, talking to <code>/api/m</code></td></tr>
+<tr><td>Packaging</td><td>systemd services on Linux, Docker, or a Windows service for small on-site installs</td></tr></tbody></table></div>
+</section>
+<section id="req"><span class="ch">Section 2</span><h2>What Happens to a Request</h2>
+<p>Every request passes through the same short chain before it reaches a screen or an API handler. The order matters, so it is worth knowing:</p>
+<ol class="steps">
+<li><b>Tenant resolution.</b> The host name is looked up in the hotel registry. The matching hotel's database session and upload folder are attached to the request. An unknown host stops here.</li>
+<li><b>HTTPS only.</b> Plain HTTP from outside the server is redirected to HTTPS.</li>
+<li><b>Session and access.</b> The signed session cookie is read and the user's grants are loaded. Sign-in, the guest pages and the APIs have their own rules.</li>
+<li><b>Security headers.</b> Content-Security-Policy, frame and content-type protections, and HSTS when the request came over TLS.</li>
+<li><b>Change log.</b> Changes made by operators are recorded.</li>
+<li><b>Licence gate.</b> Reads the hotel's edition and licence. It fails open: a licence problem shows a warning but never stops the front desk.</li>
+<li><b>Standby guard.</b> If the hotel is a secureSync standby copy, anything that would write is refused.</li>
+<li><b>Feature gate.</b> A module that is switched off for this hotel shows a friendly "not in your edition" page instead of the screen.</li>
+<li><b>The handler.</b> Business rules live in <code>services.py</code>, and both the screens and the APIs call the same functions. A check-in from the phone and a check-in from the PC run the same code.</li></ol>
+</section>
+<section id="ten"><span class="ch">Section 3</span><h2>Keeping Hotels Apart</h2>
+<ul class="dots"><li><b>The hotel comes from the address, never from the request body.</b> There is no hotel ID a user could change in a form or a URL.</li>
+<li><b>Separate databases.</b> Each hotel's data is in its own PostgreSQL database, <code>pegasus_&lt;hotel&gt;</code>. Engines are created per hotel and cached.</li>
+<li><b>Separate files.</b> Uploads go to a per-hotel folder and are only served on that hotel's address.</li>
+<li><b>Cookies stay on their host.</b> A session from one hotel's address is not sent to another's.</li>
+<li><b>API keys and mobile tokens are tied to one hotel.</b> A token issued at one address is refused at any other.</li>
+<li><b>The registry is re-read when it changes</b>, so adding a hotel or a domain does not need a restart.</li></ul>
+<div class="warn"><b>One thing that trips people up.</b> Each hotel address needs its own entry in the web server. If it is missing, the address falls through to the default site and shows a different hotel. When a new hotel shows the wrong name, check this first.</div>
+</section>
+<section id="ed"><span class="ch">Section 4</span><h2>Editions and Feature Switches</h2>
+<p>A hotel runs one of four editions: <b>Express</b>, <b>Lite</b>, <b>Full Service</b> or <b>Multi-Property</b>. The edition is a starting set of modules. On top of it, any single module can be switched on or off for that hotel from the operator console, and the switch wins over the edition.</p>
+<p>Some things are never switched off, because without them it is not a PMS: the front desk, reservations, room status, cashiering, night audit, profiles and the basic reports. Switching a module off hides its menus and screens. It never cuts an integration or a guest link, so turning off, say, the booking engine screens cannot break a channel manager that is already connected.</p>
+</section>
+<section id="lic"><span class="ch">Section 5</span><h2>Licences</h2>
+<p>Licences are signed codes with an expiry date, issued from the operator console. There are three separate records, and mixing them up is the most common source of confusion:</p>
+<div class="scroll"><table><thead><tr><th>Record</th><th>Where it lives</th><th>What it answers</th></tr></thead><tbody>
+<tr><td>Entitlement</td><td>Operator registry</td><td>Has this hotel bought the product at all?</td></tr>
+<tr><td>Product licence</td><td>Operator product store</td><td>Is the hotel's licence for a separate suite app valid, and until when? Each suite app checks this at start-up.</td></tr>
+<tr><td>Add-on licence</td><td>The hotel's own database</td><td>Is a PMS add-on (POS, Finance, Housekeeping and so on) licensed in this hotel?</td></tr></tbody></table></div>
+<p>The secureSuite launcher inside the PMS shows an app only when it is switched on for the hotel and has a real address to open. Apps that are licensed but not yet installed stay hidden, so staff do not click into an error.</p>
+</section>
+<section id="sec"><span class="ch">Section 6</span><h2>Security</h2>
+<ul class="dots"><li><b>Passwords</b> are stored as salted PBKDF2-SHA256 hashes. Staff can reset by e-mail, and administrators can force a change at next sign-in.</li>
+<li><b>Multi-factor sign-in</b> with any authenticator app (TOTP). If a user has it, the mobile app asks for it too.</li>
+<li><b>Lockout.</b> Ten failed sign-ins in 30 minutes lock that user for 30 minutes, on the web and on the phone alike.</li>
+<li><b>Privileges.</b> Each screen and action checks a named grant (check-in, posting, cashiering, finance, settings and so on). Roles are bundles of grants.</li>
+<li><b>Single sign-on</b> with Microsoft Entra ID, for hotel groups that want staff to use their company account.</li>
+<li><b>No card numbers.</b> Card payments go through the payment gateway or terminal; securePMS keeps the reference and the last four digits.</li>
+<li><b>Fails closed on secrets.</b> If the signing secret is missing, the application refuses to issue tokens instead of using a weak default.</li>
+<li><b>Maintenance mode</b> lets only users with the settings grant in, for upgrades and data fixes.</li>
+<li><b>Audit trail.</b> Every significant action is written to the audit log with user, time and before/after detail.</li></ul>
+</section>
+<section id="int"><span class="ch">Section 7</span><h2>Integrations</h2>
+<p>securePMS talks to other systems in four ways, and it is worth choosing the right one:</p>
+<div class="scroll"><table><thead><tr><th>Route</th><th>Used for</th><th>Examples</th></tr></thead><tbody>
+<tr><td>Interface engine</td><td>Classic hotel interfaces with their own message formats</td><td>Door locks, telephone switch, IPTV, room controls, Wi-Fi, POS, government reporting</td></tr>
+<tr><td>Open REST API and webhooks</td><td>Modern systems that call in, or want to be told</td><td>Booking tools, CRMs, housekeeping apps, BI</td></tr>
+<tr><td>Channel framework</td><td>Distribution</td><td>Channel managers, the direct booking engine</td></tr>
+<tr><td>Bring-your-own feeds</td><td>Hotels that keep their own POS, finance or housekeeping system</td><td>Room open/close to the hotel's POS, posted GL batches to their accounting, room status to their HK app</td></tr></tbody></table></div>
+<p>Every interface can run against the real device or in simulated mode, so a hotel can be set up and trained before the hardware is installed. Every message is logged with its direction and result.</p>
+</section>
+<section id="sync"><span class="ch">Section 8</span><h2>Cloud, On-Prem and Hybrid</h2>
+<p>The same code runs in all three set-ups. What changes is where the database sits.</p>
+<ul class="dots"><li><b>Cloud.</b> Pegasus runs the server, the databases and the backups.</li>
+<li><b>On-Prem.</b> The application and a local PostgreSQL run on a server in the hotel. The operator console prepares the package and licence.</li>
+<li><b>Hybrid (secureSync).</b> The hotel runs a primary on site and a standby in the cloud, or the other way round. Every change is captured in the same transaction that makes it, queued, and sent over HTTPS to the other side, signed and in order. Nothing needs a database port open between sites. The standby can be read but refuses writes until it is promoted, so there is only ever one place taking changes.</li></ul>
+</section>
+<section id="ops"><span class="ch">Section 9</span><h2>Backups and Running It</h2>
+<ul class="dots"><li>Each hotel database is backed up on its own schedule with <code>pg_dump</code>, and can be restored on its own. Backup results are e-mailed.</li>
+<li>Archiving a hotel that has left writes a final dump and removes it from the live registry. It can be restored later.</li>
+<li>The night audit e-mails a report pack to management when it finishes.</li>
+<li>Application logs and an in-app troubleshooting page help support see what went wrong without a server login.</li>
+<li>Pegasus support can be let in for a limited time with a one-time support session started from the operator console. A banner shows staff while it is active.</li>
+<li>Screens and templates reload without a restart. Changes to Python code need a service restart, which takes a few seconds.</li></ul>
+</section>
+<section id="limits"><span class="ch">Section 10</span><h2>Known Limits and What Comes Next</h2>
+<ul class="dots"><li>secureSync is one-way with a single writer. Two-way sync and automatic failover are planned.</li>
+<li>secureInsight has no hotel dimension yet, so it should only be connected to one hotel per instance until that is added.</li>
+<li>The browser screens' internal routes are not a public API. Use <code>/api/v1</code> for integrations.</li></ul>
+</section>
+<div class="nores hidden" id="nores">Nothing here matches that. Try a simpler word.</div>
+</main></div>
+<footer><img src="logo.png" alt="Pegasus Hospitality">securePMS Technical Design · December 2026 · Pegasus Hospitality. Names and figures in examples are sample data.</footer>
+<script>
+{
+const secs=[...document.querySelectorAll("main section")],toc=document.getElementById("toc");
+toc.innerHTML=secs.map((s,i)=>`<a href="#${s.id}"><small>${i+1}</small>${s.querySelector("h2").textContent}</a>`).join("");
+const links=[...toc.querySelectorAll("a")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id))}})},{rootMargin:"-30% 0px -60% 0px"});
+secs.forEach(s=>io.observe(s));
+document.getElementById("q").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();let n=0;
+ secs.forEach((s,i)=>{const hit=!q||s.textContent.toLowerCase().includes(q);s.classList.toggle("hidden",!hit);links[i].classList.toggle("hidden",!hit);if(hit)n++});
+ document.getElementById("nores").classList.toggle("hidden",n>0)});
+}
+</script></body></html>

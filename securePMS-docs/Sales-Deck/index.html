@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>securePMS Sales Deck</title>
+<meta name="claude:search" content="A dark 16:9 sales presentation for securePMS hotel property-management software, sixteen slides you page through with arrows. It covers the problem, the product, screens, a guest stay across the suite, finance, mobile, deployment, migration, security, objection handling and next steps. Looks like a keynote deck.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a sales lead presenting to a hotel owner and GM: direct, specific, no hype
+   IDEA: a keynote deck projected in a hotel boardroom
+   PICTURE: each slide carries one screen, diagram or table at full size
+   COLOUR and TYPE: Pegasus2 navy with teal, amber, blue; Space Grotesk, Inter, JetBrains Mono
+   LAYOUT: one 16:9 slide per snap point, prev/next and slide counter below */
+:root{color-scheme:dark;--bg:#080d1a;--bg2:#0a1020;--card:#101a31;--card2:#13203b;--line:#1e2a46;--line2:#263455;--ink:#eef3fb;--ink2:#c6d2e6;--muted:#8193b2;--amber:#e6a93e;--teal:#2ed6a8;--blue:#5b9bff;--purple:#a78bfa;--red:#f2706e;--d:"Space Grotesk",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#04070f;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--d);margin:0;line-height:1.08;text-wrap:balance}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0}
+.deck::-webkit-scrollbar{display:none}
+.slot{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:18px max(2vw,10px)}
+.s{width:min(100%,calc((100vh - 110px)*16/9));aspect-ratio:16/9;container-type:inline-size;background:radial-gradient(70% 60% at 90% 0%,rgba(46,214,168,.10),transparent 60%),var(--bg);border:1px solid var(--line);border-radius:14px;position:relative;overflow:hidden;padding:5.5cqw 6cqw 6cqw}
+.s .lg{position:absolute;right:4cqw;bottom:3.2cqw;height:3.2cqw;opacity:.9}
+.s .pg{position:absolute;left:6cqw;bottom:3.4cqw;font:500 1.15cqw var(--m);color:var(--muted)}
+.k{font:500 1.35cqw var(--m);color:var(--teal);display:block;margin-bottom:1.2cqw}
+.s h2{font-size:3.6cqw;max-width:30ch}
+.s h1{font-size:5.6cqw;max-width:16ch}
+.s p,.s li{font-size:1.75cqw;color:var(--ink2)}
+.s p{margin:1.4cqw 0 0;max-width:60ch}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;margin-top:3cqw}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;margin-top:3cqw}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6cqw;margin-top:3cqw}
+.c{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:1.2cqw;padding:2cqw}
+.c h3{font-size:2cqw;margin-bottom:.8cqw}.c p{font-size:1.5cqw;margin:0}
+.c small{font:500 1.2cqw var(--m);color:var(--amber);display:block;margin-bottom:.6cqw}
+.scr{background:var(--card);border:1px solid var(--line2);border-radius:1.2cqw;overflow:hidden;box-shadow:0 2cqw 5cqw rgba(0,0,0,.5)}
+.scr .bar{display:flex;gap:.6cqw;align-items:center;padding:.9cqw 1.4cqw;background:var(--card2);border-bottom:1px solid var(--line);font:1.15cqw var(--m);color:var(--muted)}
+.scr .bar i{width:.8cqw;height:.8cqw;border-radius:50%;background:var(--line2)}
+.scr img{display:block;width:100%}
+table{width:100%;border-collapse:collapse;font-size:1.45cqw}
+th,td{text-align:left;padding:.9cqw 1.2cqw;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+.pill{font:500 1.15cqw var(--m);padding:.2cqw .8cqw;border-radius:99px;white-space:nowrap}
+.t{background:rgba(46,214,168,.14);color:var(--teal)}.a{background:rgba(230,169,62,.15);color:var(--amber)}.b{background:rgba(91,155,255,.15);color:var(--blue)}.r{background:rgba(242,112,110,.15);color:var(--red)}.p{background:rgba(167,139,250,.16);color:var(--purple)}
+ul.l{margin:2cqw 0 0;padding:0;list-style:none;display:grid;gap:1.1cqw}
+ul.l li{padding-left:2.4cqw;position:relative}ul.l li::before{content:"";position:absolute;left:0;top:.75cqw;width:1cqw;height:1cqw;border-radius:.3cqw;background:var(--teal)}
+ul.l b{color:var(--ink)}
+.big{font:700 6cqw var(--m);color:var(--ink);line-height:1}
+.hub{position:relative;height:30cqw;margin-top:1cqw}
+.hub svg{position:absolute;inset:0;width:100%;height:100%}
+.tl{display:grid;grid-template-columns:repeat(7,1fr);gap:1cqw;margin-top:3cqw}
+.tl div{border-top:.35cqw solid var(--c);padding-top:1cqw}.tl small{font:500 1.15cqw var(--m);color:var(--muted)}.tl b{display:block;font-size:1.55cqw;margin:.4cqw 0}.tl span{font-size:1.3cqw;color:var(--ink2)}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:1.4cqw 2.4cqw;margin-top:2.6cqw}
+.qa div{border-left:.3cqw solid var(--amber);padding-left:1.4cqw}.qa b{display:block;font-size:1.65cqw;color:var(--ink)}.qa span{font-size:1.4cqw;color:var(--ink2)}
+.title{background:radial-gradient(60% 70% at 85% 20%,rgba(46,214,168,.22),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgba(91,155,255,.18),transparent 60%),var(--bg)}
+.title .lgbig{height:7cqw;display:block;margin-bottom:5cqw}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:14px;padding:4px 0 18px}
+.ctrl button{font:600 15px Inter,sans-serif;min-height:44px;min-width:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer}
+.ctrl button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.ctrl span{font:500 14px var(--m);color:var(--muted);min-width:70px;text-align:center}
+.note{text-align:center;color:var(--muted);font-size:13px;padding-bottom:16px}
+@media(max-width:600px){.slot{padding:10px 6px}}
+@media print{.ctrl,.note{display:none}.deck{display:block;overflow:visible}.slot{break-after:page;padding:0}.s{width:100%}}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<div class="slot"><section class="s title" aria-label="Slide 1">
+ <img class="lgbig" src="logo.png" alt="Pegasus Hospitality">
+ <span class="k">securePMS · property management</span>
+ <h1>A Front Office That Runs on One Guest Record and One Bill</h1>
+ <p>securePMS, the core of secureSuite. Presented for hotel owners, general managers and front office leaders.</p>
+</section></div>
+
+<div class="slot"><section class="s" aria-label="Slide 2"><span class="k">Where most hotels are today</span>
+ <h2>Too Many Systems, and Staff Stuck in the Gaps Between Them</h2>
+ <div class="g3">
+  <div class="c"><small>The desk</small><h3>Re-Keying Charges</h3><p>Restaurant and spa bills are typed onto the folio by hand, or arrive by overnight file. Checkout finds the mistakes.</p></div>
+  <div class="c"><small>The guest</small><h3>Asked Twice</h3><p>Passport details on paper, preferences in someone's notebook, loyalty in another system. The guest notices.</p></div>
+  <div class="c"><small>The owner</small><h3>Numbers Late</h3><p>Occupancy, ADR and F&amp;B spend sit in different reports. The real picture arrives at month end.</p></div>
+ </div>
+ <span class="pg">2</span><img class="lg" src="logo.png" alt="">
+</section></div>
+
+<div class="slot"><section class="s" aria-label="Slide 3"><span class="k">What securePMS is</span>
+ <h2>The Property Management System at the Centre of secureSuite</h2>
+ <div class="g2"><ul class="l">
+  <li><b>Reservations</b>: individual, group and block, with rates, packages and deposits</li>
+  <li><b>Front office</b>: arrivals, in-house, departures, room moves, pre-check-in</li>
+  <li><b>Cashiering</b>: multi-window folios, routing, city ledger, multi-currency</li>
+  <li><b>Night audit</b>: posts room and tax, rolls the date, builds the GL batch</li>
+  <li><b>Housekeeping</b>: automatic cleaning tasks with arrival priority</li></ul>
+  <ul class="l">
+  <li><b>Finance link</b>: GL batches, accounting periods, chart of accounts</li>
+  <li><b>Interfaces</b>: payment gateways and third-party systems, with a message log</li>
+  <li><b>Mobile</b>: the staff app on any phone</li>
+  <li><b>Access</b>: roles, two-factor sign-in, full audit trail</li>
+  <li><b>Migration</b>: guided move from your current PMS</li></ul></div>
+ <span class="pg">3</span><img class="lg" src="logo.png" alt="">
+</section></div>
+
+<div class="slot"><section class="s" aria-label="Slide 4"><span class="k">The real system</span>
+ <h2>Reservations: Find Any Booking in Seconds</h2>
+ <div style="display:grid;grid-template-columns:1.7fr 1fr;gap:3cqw;margin-top:2.4cqw;align-items:start">
+  <div class="scr"><div class="bar"><i></i><i></i><i></i>securePMS · Reservations</div><img src="img/front-office.png" alt="securePMS Reservations screen"></div>
+  <ul class="l"><li>Search by confirmation number or guest name</li><li>Filter by status, room type and arrival dates</li><li>New reservation from the same screen</li><li>Back-office menu for groups, waitlist, room moves, wake-up calls and lost and found</li></ul>
+ </div>
+ <span class="pg">4</span><img class="lg" src="logo.png" alt="">
+</section></div>
+
+<div class="slot"><section class="s" aria-label="Slide 5"><span class="k">The real system</span>
+ <h2>Pre-Check-In: Most of the Arrival Is Done Before the Guest Walks In</h2>
+ <div style="display:grid;grid-template-columns:1.7fr 1fr;gap:3cqw;margin-top:2.4cqw;align-items:start">
+  <div class="scr"><div class="bar"><i></i><i></i><i></i>securePMS · Pre-Check-In</div><img src="img/guest-experience.png" alt="securePMS Pre-Check-In screen"></div>
+  <ul class="l"><li>Guests emailed automatically 24 to 48 hours before arrival</li><li>Documents and upgrade requests waiting for the desk to approve</li><li>One button pre-authorises cards for the next 10 days of arrivals</li></ul>
+ </div>
+ <span class="pg">5</span><img class="lg" src="logo.png" alt="">
+</section></div>
+
+<div class="slot"><section class="s" aria-label="Slide 6"><span class="k">Cashiering</span>
+ <h2>One Folio, Split However the Guest and Company Need</h2>
+ <div class="g2">
+  <div class="scr"><div class="bar"><i></i><i></i><i></i>Folio · Suite 1204</div><div style="padding:1.6cqw"><table><thead><tr><th>Date</th><th>Charge</th><th>From</th><th>$</th></tr></thead><tbody><tr><td>10 Dec</td><td>Room</td><td>securePMS</td><td>1,150</td></tr><tr><td>10 Dec</td><td>Dinner, Saffron</td><td>securePOS</td><td>412</td></tr><tr><td>11 Dec</td><td>Massage</td><td>secureSPA</td><td>322</td></tr><tr><td>11 Dec</td><td>Room</td><td>securePMS</td><td>1,150</td></tr></tbody></table></div></div>
+  <ul class="l"><li><b>Room and tax</b> routed to the company automatically</li><li><b>Extras</b> stay with the guest</li><li>Restaurant and spa charges arrive <b>as they happen</b>, not overnight</li><li>Folio printed, emailed or signed on a tablet</li></ul>
+ </div>
+ <p style="font-size:1.3cqw;color:var(--muted)">Sample data.</p>
+ <span class="pg">6</span><img class="lg" src="logo.png" alt="">
+</section></div>
+
+<div class="slot"><section class="s" aria-label="Slide 7"><span class="k">The suite around it</span>
+ <h2>Every Department Posts to the Same Guest and Folio</h2>
+ <div class="hub"><svg id="hub" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="securePMS connected to eight suite apps"></svg></div>
+ <span class="pg">7</span><img class="lg" src="logo.png" alt="">
+</section></div>
+
+<div class="slot"><section class="s" aria-label="Slide 8"><span class="k">One guest's stay</span>
+ <h2>Mr Rahman, Three Nights, Six Apps, One Bill</h2>
+ <div class="tl" id="tl"></div>
+ <span class="pg">8</span><img class="lg" src="logo.png" alt="">
+</section></div>
+
+<div class="slot"><section class="s" aria-label="Slide 9"><span class="k">Housekeeping</span>
+ <h2>Rooms Ready in the Order Guests Arrive</h2>
+ <div class="g2">
+  <div class="scr"><div class="bar"><i></i><i></i><i></i>Housekeeping · Today's tasks</div><div style="padding:1.6cqw"><table><thead><tr><th>Room</th><th>Type</th><th>Priority</th><th>Assigned</th></tr></thead><tbody><tr><td>1204</td><td>Departure</td><td><span class="pill r">1 · arrival today</span></td><td>Maria</td></tr><tr><td>402</td><td>Departure</td><td><span class="pill r">1 · arrival today</span></td><td>Maria</td></tr><tr><td>518</td><td>Departure</td><td><span class="pill b">2</span></td><td>Joseph</td></tr><tr><td>225</td><td>Stayover</td><td><span class="pill b">3</span></td><td>Aisha</td></tr></tbody></table></div></div>
+  <ul class="l"><li>Departures create cleaning tasks automatically</li><li><b>Priority 1</b> when that room type has an arrival today</li><li>Task board and workload per housekeeper</li><li>The desk sees the moment a room is inspected</li></ul>
+ </div>
+ <span class="pg">9</span><img class="lg" src="logo.png" alt="">
+</section></div>
+
+<div class="slot"><section class="s" aria-label="Slide 10"><span class="k">Night audit and finance</span>
+ <h2>The Day Closes the Same Way Every Night, and Finance Gets a Balanced Batch</h2>
+ <div class="g4">
+  <div class="c"><small>Step 1</small><h3>Arrivals and Departures</h3><p>No-shows marked, late departures dealt with.</p></div>
+  <div class="c"><small>Step 2</small><h3>Room and Tax</h3><p>Posted to every in-house folio.</p></div>
+  <div class="c"><small>Step 3</small><h3>Date Rolls</h3><p>Cashier shifts closed, business date moves on.</p></div>
+  <div class="c"><small>Step 4</small><h3>GL Batch</h3><p>Ready for finance. Closed periods can't be posted to.</p></div>
+ </div>
+ <span class="pg">10</span><img class="lg" src="logo.png" alt="">
+</section></div>
+
+<div class="slot"><section class="s" aria-label="Slide 11"><span class="k">Mobile</span>
+ <h2>Managers Check the Numbers from Anywhere. Duty Staff Work Away from the Desk.</h2>
+ <div class="g3">
+  <div class="c"><h3>Today at a Glance</h3><p>Occupancy, arrivals, departures and revenue.</p></div>
+  <div class="c"><h3>Check in on the Move</h3><p>Arrivals list, room assignment, posting a charge.</p></div>
+  <div class="c"><h3>Same Security</h3><p>Same account, same roles, same two-factor sign-in. Installs from the browser, no app store.</p></div>
+ </div>
+ <span class="pg">11</span><img class="lg" src="logo.png" alt="">
+</section></div>
+
+<div class="slot"><section class="s" aria-label="Slide 12"><span class="k">Where it runs</span>
+ <h2>Cloud, on Your Own Server, or Both</h2>
+ <div class="g3">
+  <div class="c"><small>Cloud</small><h3>We Run It</h3><p>Managed hosting, automatic updates and off-site backups. Nothing to install at the hotel.</p></div>
+  <div class="c"><small>On-Prem</small><h3>You Keep It on Site</h3><p>Installed on the hotel's server with a local PostgreSQL database, for data that must stay in the building.</p></div>
+  <div class="c"><small>Hybrid</small><h3>Both, in Sync</h3><p>The desk, cashiering and keys run on site and keep working if the internet drops. Analytics and group reporting run in the cloud.</p></div>
+ </div>
+ <p>Every hotel has its own database, whichever option you choose.</p>
+ <span class="pg">12</span><img class="lg" src="logo.png" alt="">
+</section></div>
+
+<div class="slot"><section class="s" aria-label="Slide 13"><span class="k">Switching over</span>
+ <h2>Changing PMS Without a Nervous Go-Live Night</h2>
+ <div class="g4">
+  <div class="c"><small>1</small><h3>Choose the Data</h3><p>Profiles, future bookings, rates, rooms and open balances.</p></div>
+  <div class="c"><small>2</small><h3>Check It</h3><p>Every record validated before anything is written. Problems listed.</p></div>
+  <div class="c"><small>3</small><h3>Trial Run</h3><p>Load into a test hotel. Staff practise on their own data.</p></div>
+  <div class="c"><small>4</small><h3>Go Live</h3><p>Final extract overnight, totals reconciled, desk opens on securePMS.</p></div>
+ </div>
+ <span class="pg">13</span><img class="lg" src="logo.png" alt="">
+</section></div>
+
+<div class="slot"><section class="s" aria-label="Slide 14"><span class="k">Security and control</span>
+ <h2>Built for the Questions Your IT and Auditors Will Ask</h2>
+ <div class="g2"><ul class="l"><li><b>Separate database per hotel</b>, routed by the hotel's own domain</li><li><b>Role-based permissions</b>: each role sees only its own menus</li><li><b>Two-factor sign-in</b> available for every user</li><li><b>Lockout</b> after repeated wrong passwords</li></ul>
+ <ul class="l"><li><b>Audit trail</b>: who changed what, and when</li><li><b>Encrypted connections</b> on every screen and the mobile app</li><li><b>Single sign-on</b> with Microsoft Entra ID</li><li><b>Closed accounting periods</b> can't be posted to</li></ul></div>
+ <span class="pg">14</span><img class="lg" src="logo.png" alt="">
+</section></div>
+
+<div class="slot"><section class="s" aria-label="Slide 15"><span class="k">Questions we usually hear</span>
+ <h2>Objections, Answered Straight</h2>
+ <div class="qa">
+  <div><b>“Our team knows our current PMS.”</b><span>The screens follow the usual PMS layout. There's a role-based training plan and a test hotel to practise on before go-live.</span></div>
+  <div><b>“What if the internet goes down?”</b><span>Choose Hybrid. The desk, cashiering and keys run on a local server and keep working.</span></div>
+  <div><b>“We already have a POS and a spa system.”</b><span>Keep them and connect them as interfaces, or move to securePOS and secureSPA when contracts end.</span></div>
+  <div><b>“Do we have to buy the whole suite?”</b><span>No. securePMS stands alone. Add apps per hotel only when you need them.</span></div>
+  <div><b>“Migration is risky.”</b><span>Data is checked before it loads, and you rehearse on a test hotel as many times as you like.</span></div>
+  <div><b>“Where is our data?”</b><span>In its own database, in our cloud or on your own server. Your choice, per hotel.</span></div>
+ </div>
+ <span class="pg">15</span><img class="lg" src="logo.png" alt="">
+</section></div>
+
+<div class="slot"><section class="s title" aria-label="Slide 16">
+ <span class="k">Next steps</span>
+ <h1 style="font-size:4.6cqw;max-width:22ch">See It Running with Your Own Rooms and Rates</h1>
+ <div class="g3" style="margin-top:4cqw">
+  <div class="c"><small>This week</small><h3>Demo</h3><p>A walkthrough built on your room types and rate codes.</p></div>
+  <div class="c"><small>Next</small><h3>Data Review</h3><p>We look at an extract from your current PMS and plan the move.</p></div>
+  <div class="c"><small>Then</small><h3>Proposal</h3><p>Licence for securePMS and any add-ons, with a go-live plan.</p></div>
+ </div>
+ <p style="margin-top:4cqw">info@pegasus-tech.com</p>
+ <img class="lg" src="logo.png" alt="" style="height:4.4cqw">
+</section></div>
+
+</div>
+<div class="ctrl"><button id="prev" aria-label="Previous slide">←</button><span id="cnt">1 / 16</span><button id="next" aria-label="Next slide">→</button></div>
+<p class="note">Use the arrow keys or swipe. Guest names and figures are sample data.</p>
+<script>
+{
+const deck=document.getElementById("deck"),slots=[...deck.children],cnt=document.getElementById("cnt");
+const cur=()=>Math.round(deck.scrollLeft/deck.clientWidth);
+const go=i=>{i=Math.max(0,Math.min(slots.length-1,i));slots[i].scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"})};
+document.getElementById("prev").addEventListener("click",()=>go(cur()-1));
+document.getElementById("next").addEventListener("click",()=>go(cur()+1));
+document.addEventListener("keydown",e=>{if(e.key=="ArrowRight"||e.key=="PageDown"){e.preventDefault();go(cur()+1)}if(e.key=="ArrowLeft"||e.key=="PageUp"){e.preventDefault();go(cur()-1)}});
+deck.addEventListener("scroll",()=>{cnt.textContent=(cur()+1)+" / "+slots.length},{passive:true});
+const A=[["securePOS","#e6a93e"],["secureSPA","#a78bfa"],["secureDOC","#2ed6a8"],["secureHK","#a78bfa"],["secureLOYALTY","#5b9bff"],["secureFIN","#f4c56b"],["secureHSIA","#5b9bff"],["secureINSIGHT","#4fd1e8"]];
+let g="";const cx=500,cy=150;
+A.forEach((a,i)=>{const ang=-Math.PI/2+i*2*Math.PI/A.length,x=cx+380*Math.cos(ang),y=cy+118*Math.sin(ang);
+ g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${a[1]}" stroke-opacity=".45" stroke-width="2"/><rect x="${x-78}" y="${y-19}" width="156" height="38" rx="10" fill="#101a31" stroke="${a[1]}"/><text x="${x}" y="${y+6}" text-anchor="middle" fill="#eef3fb" style="font:600 16px Inter,sans-serif">${a[0]}</text>`});
+g+=`<circle cx="${cx}" cy="${cy}" r="62" fill="#0d5c4b" stroke="#2ed6a8" stroke-width="2"/><text x="${cx}" y="${cy-2}" text-anchor="middle" fill="#fff" style="font:700 22px 'Space Grotesk',sans-serif">securePMS</text><text x="${cx}" y="${cy+20}" text-anchor="middle" fill="#bff5e4" style="font:500 12px 'JetBrains Mono',monospace">guest · room · folio</text>`;
+document.getElementById("hub").innerHTML=g;
+document.getElementById("tl").innerHTML=[["Booking","Booking.com","Matched to his profile","#2ed6a8"],["Day before","securePMS","Suite 1204 blocked","#2ed6a8"],["14:05","secureDOC","Passport scanned, card signed","#2ed6a8"],["14:10","secureHSIA","Wi-Fi opens","#5b9bff"],["Evening","securePOS","$412 dinner to room","#e6a93e"],["Day 2","secureSPA","$322 massage","#a78bfa"],["Checkout","securePMS","Room to Nexa, extras by card","#2ed6a8"]]
+ .map(t=>`<div style="--c:${t[3]}"><small>${t[0]}</small><b>${t[1]}</b><span>${t[2]}</span></div>`).join("");
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>secureLOYALTY Technical Design</title>
+<meta name="claude:search" content="secureLOYALTY technical design ledger earning recognise expiry security tenancy">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, experienced hotel-systems writer
+   IDEA: a chaptered binder from the Pegasus documentation shelf
+   PICTURE: tables, drawn screens and diagrams beside the text
+   COLOUR and TYPE: Pegasus2 navy, teal and amber; Space Grotesk, Inter, JetBrains Mono
+   LAYOUT: sticky contents on the left, one reading column */
+
+:root{color-scheme:dark;--bg:#080d1a;--bg2:#0a1020;--card:#101a31;--card2:#13203b;--line:#1e2a46;--line2:#263455;--ink:#eef3fb;--ink2:#c6d2e6;--muted:#8193b2;--amber:#e6a93e;--teal:#2ed6a8;--blue:#5b9bff;--red:#f2706e;--d:"Space Grotesk",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--d);margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}h3{font-size:19px;margin:30px 0 8px}
+a{color:var(--blue)}
+.nav{position:sticky;top:0;z-index:5;background:rgba(8,13,26,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:16px;padding:10px max(4vw,16px)}
+.nav img{height:34px;width:auto;display:block;padding-right:14px;border-right:1px solid var(--line2)}
+.nav b{font:700 17px var(--d)}.nav b span{color:var(--teal)}
+.nav input{margin-left:auto;font:16px Inter,sans-serif;min-height:42px;width:min(260px,45vw);padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--ink)}
+.nav input:focus-visible,.toc a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.hero{padding:clamp(36px,5vw,64px) max(4vw,16px);background:radial-gradient(800px 420px at 85% 0%,rgba(46,214,168,.14),transparent 60%);border-bottom:1px solid var(--line)}
+.hero p{color:var(--ink2);font-size:18px;max-width:64ch;margin:14px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.meta span{font:500 13px var(--m);color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:4px 12px}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:36px max(4vw,16px) 60px}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow-y:auto;font-size:15px}
+.toc a{display:block;color:var(--ink2);text-decoration:none;padding:7px 10px;border-radius:8px;border-left:2px solid transparent}
+.toc a:hover{background:var(--card);color:var(--ink)}.toc a.on{border-left-color:var(--teal);color:var(--ink);background:var(--card)}
+.toc small{font:500 13px var(--m);color:var(--muted);margin-right:6px}
+main{max-width:780px}
+main section{padding-bottom:30px;margin-bottom:34px;border-bottom:1px solid var(--line)}
+.ch{font:500 13px var(--m);color:var(--amber);display:block;margin-bottom:6px}
+main p{color:var(--ink2);margin:10px 0}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:14px 0}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 12px 44px;color:var(--ink2)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:9px;background:var(--card2);border:1px solid var(--line2);display:grid;place-items:center;font:600 14px var(--m);color:var(--teal)}
+ol.steps b,main li b{color:var(--ink)}
+ul.dots{padding-left:20px;color:var(--ink2)}ul.dots li{margin:4px 0}
+.ui{font:500 14px var(--m);background:var(--card2);border:1px solid var(--line2);border-radius:6px;padding:1px 7px;color:var(--ink);white-space:nowrap}
+.tip,.warn{border-radius:12px;padding:14px 16px;margin:16px 0;font-size:15.5px;color:var(--ink2)}
+.tip{background:rgba(46,214,168,.08);border:1px solid rgba(46,214,168,.3)}.warn{background:rgba(230,169,62,.08);border:1px solid rgba(230,169,62,.35)}
+.tip b,.warn b{color:var(--ink)}
+figure{margin:20px 0;background:var(--card);border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:10px 14px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.mock{padding:14px}
+.chrome{display:flex;align-items:center;gap:7px;padding:9px 14px;background:var(--card2);border-bottom:1px solid var(--line)}
+.chrome i{width:9px;height:9px;border-radius:50%;background:var(--line2)}.chrome span{margin-left:8px;font:13px var(--m);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13.5px}
+tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+.pill{font:500 13px var(--m);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t{background:rgba(46,214,168,.14);color:var(--teal)}.a{background:rgba(230,169,62,.15);color:var(--amber)}.b{background:rgba(91,155,255,.15);color:var(--blue)}.r{background:rgba(242,112,110,.15);color:var(--red)}
+.layout{display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:220px;font-size:14px}
+.layout div{border:1px dashed var(--line2);margin:6px;border-radius:8px;padding:10px;color:var(--ink2)}
+.layout .top{grid-column:1/-1}.layout b{display:block;color:var(--teal);font:500 13px var(--m)}
+details.q{border-bottom:1px solid var(--line);padding:12px 0}details.q summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.hidden{display:none}
+.nores{color:var(--muted);padding:20px;border:1px dashed var(--line2);border-radius:12px}
+footer{padding:28px max(4vw,16px);color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+footer img{height:38px;width:auto;display:block;margin-bottom:10px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.toc{position:static;max-height:none;display:flex;gap:4px;overflow-x:auto}.toc a{flex:none;border-left:0}.toc small{display:none}}
+@media(max-width:600px){.nav img{display:none}.layout{grid-template-columns:1fr}.layout .top{grid-column:auto}}
+@media print{.nav,.toc{display:none}.wrap{display:block}figure,section{break-inside:avoid}}
+
+</style></head><body>
+<nav class="nav"><div class="in"><img src="logo.png" alt="Pegasus Hospitality"><b>secure<span>LOYALTY</span> Technical Design</b><input type="search" id="q" placeholder="Search this document" aria-label="Search this document"></div></nav>
+<header class="hero"><h1>secureLOYALTY Technical Design</h1><p>How secureLOYALTY works: one ledger, the earning engine, the shared reading, expiry and settlements, security and hosting.</p><div class="meta"><span>For developers and Pegasus engineers</span><span>One FastAPI service</span><span>PostgreSQL</span></div></header>
+<div class="wrap"><nav class="toc" id="toc" aria-label="Contents"></nav><main id="main">
+<section id="shape"><span class="ch">Section 1</span><h2>The Shape of the System</h2>
+<p>secureLOYALTY is one FastAPI service over a PostgreSQL database. Other products call it over HTTPS with their own keys; staff use the console; members open their own page from a private link. A timer runs the expiry sweep.</p>
+<figure style="padding:16px;background:#101a31"><svg viewBox="0 0 980 300" role="img" aria-label="Shape" style="display:block;width:100%;height:auto"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8193b2"/></marker></defs><path d="M220 68 C260.0 68 260.0 148 300 148" fill="none" stroke="#5e6f8f" stroke-width="1.6" marker-end="url(#ar)"/><path d="M220 228 C260.0 228 260.0 148 300 148" fill="none" stroke="#5e6f8f" stroke-width="1.6" marker-end="url(#ar)"/><path d="M480 148 C520.0 148 520.0 68 560 68" fill="none" stroke="#5e6f8f" stroke-width="1.6" marker-end="url(#ar)"/><path d="M645.0 96 C645.0 148.0 645.0 148.0 645.0 200" fill="none" stroke="#5e6f8f" stroke-width="1.6" marker-end="url(#ar)"/><path d="M480 148 C640.0 148 640.0 68 800 68" fill="none" stroke="#5e6f8f" stroke-width="1.6" marker-end="url(#ar)"/><path d="M730 68 C765.0 68 765.0 228 800 228" fill="none" stroke="#5e6f8f" stroke-width="1.6" marker-end="url(#ar)"/><rect x="20" y="40" width="200" height="56" rx="10" fill="#13203b" stroke="#5b9bff" stroke-width="1.6"/><text x="120.0" y="64" text-anchor="middle" fill="#eef3fb" style="font:600 15px Inter,sans-serif">Suite products</text><text x="120.0" y="83" text-anchor="middle" fill="#8193b2" style="font:500 12px Inter,sans-serif">key + scopes</text><rect x="20" y="200" width="200" height="56" rx="10" fill="#13203b" stroke="#5b9bff" stroke-width="1.6"/><text x="120.0" y="224" text-anchor="middle" fill="#eef3fb" style="font:600 15px Inter,sans-serif">Staff</text><text x="120.0" y="243" text-anchor="middle" fill="#8193b2" style="font:500 12px Inter,sans-serif">console sign-in</text><rect x="300" y="120" width="180" height="56" rx="10" fill="#13203b" stroke="#a78bfa" stroke-width="1.6"/><text x="390.0" y="144" text-anchor="middle" fill="#eef3fb" style="font:600 15px Inter,sans-serif">FastAPI</text><text x="390.0" y="163" text-anchor="middle" fill="#8193b2" style="font:500 12px Inter,sans-serif">three faces</text><rect x="560" y="40" width="170" height="56" rx="10" fill="#13203b" stroke="#a78bfa" stroke-width="1.6"/><text x="645.0" y="64" text-anchor="middle" fill="#eef3fb" style="font:600 15px Inter,sans-serif">loyalty.py</text><text x="645.0" y="83" text-anchor="middle" fill="#8193b2" style="font:500 12px Inter,sans-serif">the only rules engine</text><rect x="560" y="200" width="170" height="56" rx="10" fill="#13203b" stroke="#e6a93e" stroke-width="1.6"/><text x="645.0" y="224" text-anchor="middle" fill="#eef3fb" style="font:600 15px Inter,sans-serif">PostgreSQL</text><text x="645.0" y="243" text-anchor="middle" fill="#8193b2" style="font:500 12px Inter,sans-serif">ledger</text><rect x="800" y="40" width="160" height="56" rx="10" fill="#13203b" stroke="#2ed6a8" stroke-width="1.6"/><text x="880.0" y="64" text-anchor="middle" fill="#eef3fb" style="font:600 15px Inter,sans-serif">Member page</text><text x="880.0" y="83" text-anchor="middle" fill="#8193b2" style="font:500 12px Inter,sans-serif">/me/token</text><rect x="800" y="200" width="160" height="56" rx="10" fill="#13203b" stroke="#2ed6a8" stroke-width="1.6"/><text x="880.0" y="224" text-anchor="middle" fill="#eef3fb" style="font:600 15px Inter,sans-serif">Mail</text><text x="880.0" y="243" text-anchor="middle" fill="#8193b2" style="font:500 12px Inter,sans-serif">SMTP outbox</text></svg><figcaption>Every number is decided in one module.</figcaption></figure></section>
+<section id="earn"><span class="ch">Section 2</span><h2>Earning, Step by Step</h2>
+<ol class="steps"><li>A product sends a settled bill with its own <code>external_id</code> and its lines.</li><li>The member is found by id, code or contact details; an inactive member is refused.</li><li>For each line the first active rule that matches (by priority) gives points per unit and a multiplier; the tier multiplier and the best multiplier offer in force apply on top.</li><li>Points are rounded down and written as one ledger row per line, keyed <code>system:bill:line</code>.</li><li>Bonus-points offers are added once per bill, keyed by offer.</li><li>Visits, lifetime spend and the tier are updated; a tier rise queues a message.</li></ol>
+<p>Redemption uses the programme’s own <code>point_value</code> (default 0.01), <code>redeem_step</code> (100) and <code>min_redeem_points</code> (500). A product that states a different value is refused.</p></section>
+<section id="read"><span class="ch">Section 3</span><h2>One Reading for Every Door</h2>
+<p><code>recognise.at_the_door</code> answers who the guest is, what they are owed and what the desk must do. It is reached from the console, from both partner faces and, by room, from the television and Wi-Fi portal. Each reading is logged with the time it was taken, because a reading is not a promise.</p></section>
+<section id="exp"><span class="ch">Section 4</span><h2>Expiry and Settlements</h2>
+<p>Expiry allocates spending against earn rows oldest first and answers the earliest points still standing. The desk view, the warning and the sweep share that rule. The sweep writes EXPIRE movements and files a sheet. Settlement readings and the day’s CSV come from the same reader; each file’s checksum is read back from disk, and re-filing an unchanged day changes nothing.</p></section>
+<section id="sec"><span class="ch">Section 5</span><h2>Access and Security</h2>
+<ul class="dots"><li>A fresh install is closed until claimed with a code that exists only on the server.</li><li>Staff passwords are hashed with PBKDF2; sessions are cookies; five roles.</li><li>Product keys are shown once and stored as a hash; each has scopes; keys can be rotated.</li><li>The member’s link is an unguessable token stored as a hash, refused over plain http, retired when a new one is made.</li><li>SMTP passwords come from the environment, never the database.</li></ul></section>
+<section id="ten"><span class="ch">Section 6</span><h2>Tenancy and Hosting</h2>
+<p>With multi-tenant mode on, each hotel or group has its own database, chosen from the request’s address; off, one database. PostgreSQL is the default backend. secureSync can keep a cloud standby of an on-site install. The service runs under uvicorn as <code>app.main:app</code>; <code>/healthz</code> is the liveness check.</p></section>
+<section id="lim"><span class="ch">Section 7</span><h2>Known Limits</h2>
+<ul class="dots"><li>Tiers move up only; requalification is manual.</li><li>Member messages go by e-mail only.</li><li>secureREST’s key needs the reverse scope granted before voids can take points back.</li><li>Announcing an offer is an API call; the console has no button for it yet.</li></ul></section>
+<div class="nores hidden" id="nores">Nothing here matches that. Try a simpler word.</div>
+</main></div>
+<footer><img src="logo.png" alt="Pegasus Hospitality">secureLOYALTY Technical Design · December 2026 · Pegasus Hospitality. Names and figures in examples are sample data.</footer>
+<script>
+{
+const secs=[...document.querySelectorAll("main section")],toc=document.getElementById("toc");
+toc.innerHTML=secs.map((s,i)=>`<a href="#${s.id}"><small>${i+1}</small>${s.querySelector("h2").textContent}</a>`).join("");
+const links=[...toc.querySelectorAll("a")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id))}})},{rootMargin:"-30% 0px -60% 0px"});
+secs.forEach(s=>io.observe(s));
+document.getElementById("q").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();let n=0;
+ secs.forEach((s,i)=>{const hit=!q||s.textContent.toLowerCase().includes(q);s.classList.toggle("hidden",!hit);links[i].classList.toggle("hidden",!hit);if(hit)n++});
+ document.getElementById("nores").classList.toggle("hidden",n>0)});
+}
+</script></body></html>

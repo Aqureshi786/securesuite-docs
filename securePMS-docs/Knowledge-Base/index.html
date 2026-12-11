@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>securePMS Knowledge Base</title>
+<meta name="claude:search" content="Dark searchable knowledge base for securePMS with articles on real problems: mobile sign-in, certificate warnings, wrong hotel shown, missing reset emails, lockouts, two-factor, business date, display faults, launcher and POS charges. Each article lists what you see, why and what to do.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, experienced hotel-systems writer
+   IDEA: a chaptered binder from the Pegasus documentation shelf
+   PICTURE: tables, drawn screens and diagrams beside the text
+   COLOUR and TYPE: Pegasus2 navy, teal and amber; Space Grotesk, Inter, JetBrains Mono
+   LAYOUT: sticky contents on the left, one reading column */
+
+:root{color-scheme:dark;--bg:#080d1a;--bg2:#0a1020;--card:#101a31;--card2:#13203b;--line:#1e2a46;--line2:#263455;--ink:#eef3fb;--ink2:#c6d2e6;--muted:#8193b2;--amber:#e6a93e;--teal:#2ed6a8;--blue:#5b9bff;--red:#f2706e;--d:"Space Grotesk",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--d);margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}h3{font-size:19px;margin:30px 0 8px}
+a{color:var(--blue)}
+.nav{position:sticky;top:0;z-index:5;background:rgba(8,13,26,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:16px;padding:10px max(4vw,16px)}
+.nav img{height:34px;width:auto;display:block;padding-right:14px;border-right:1px solid var(--line2)}
+.nav b{font:700 17px var(--d)}.nav b span{color:var(--teal)}
+.nav input{margin-left:auto;font:16px Inter,sans-serif;min-height:42px;width:min(260px,45vw);padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--ink)}
+.nav input:focus-visible,.toc a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.hero{padding:clamp(36px,5vw,64px) max(4vw,16px);background:radial-gradient(800px 420px at 85% 0%,rgba(46,214,168,.14),transparent 60%);border-bottom:1px solid var(--line)}
+.hero p{color:var(--ink2);font-size:18px;max-width:64ch;margin:14px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.meta span{font:500 13px var(--m);color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:4px 12px}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:36px max(4vw,16px) 60px}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow-y:auto;font-size:15px}
+.toc a{display:block;color:var(--ink2);text-decoration:none;padding:7px 10px;border-radius:8px;border-left:2px solid transparent}
+.toc a:hover{background:var(--card);color:var(--ink)}.toc a.on{border-left-color:var(--teal);color:var(--ink);background:var(--card)}
+.toc small{font:500 13px var(--m);color:var(--muted);margin-right:6px}
+main{max-width:780px}
+main section{padding-bottom:30px;margin-bottom:34px;border-bottom:1px solid var(--line)}
+.ch{font:500 13px var(--m);color:var(--amber);display:block;margin-bottom:6px}
+main p{color:var(--ink2);margin:10px 0}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:14px 0}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 12px 44px;color:var(--ink2)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:9px;background:var(--card2);border:1px solid var(--line2);display:grid;place-items:center;font:600 14px var(--m);color:var(--teal)}
+ol.steps b,main li b{color:var(--ink)}
+ul.dots{padding-left:20px;color:var(--ink2)}ul.dots li{margin:4px 0}
+.ui{font:500 14px var(--m);background:var(--card2);border:1px solid var(--line2);border-radius:6px;padding:1px 7px;color:var(--ink);white-space:nowrap}
+.tip,.warn{border-radius:12px;padding:14px 16px;margin:16px 0;font-size:15.5px;color:var(--ink2)}
+.tip{background:rgba(46,214,168,.08);border:1px solid rgba(46,214,168,.3)}.warn{background:rgba(230,169,62,.08);border:1px solid rgba(230,169,62,.35)}
+.tip b,.warn b{color:var(--ink)}
+figure{margin:20px 0;background:var(--card);border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:10px 14px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.mock{padding:14px}
+.chrome{display:flex;align-items:center;gap:7px;padding:9px 14px;background:var(--card2);border-bottom:1px solid var(--line)}
+.chrome i{width:9px;height:9px;border-radius:50%;background:var(--line2)}.chrome span{margin-left:8px;font:13px var(--m);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13.5px}
+tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+.pill{font:500 13px var(--m);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t{background:rgba(46,214,168,.14);color:var(--teal)}.a{background:rgba(230,169,62,.15);color:var(--amber)}.b{background:rgba(91,155,255,.15);color:var(--blue)}.r{background:rgba(242,112,110,.15);color:var(--red)}
+.layout{display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:220px;font-size:14px}
+.layout div{border:1px dashed var(--line2);margin:6px;border-radius:8px;padding:10px;color:var(--ink2)}
+.layout .top{grid-column:1/-1}.layout b{display:block;color:var(--teal);font:500 13px var(--m)}
+details.q{border-bottom:1px solid var(--line);padding:12px 0}details.q summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.hidden{display:none}
+.nores{color:var(--muted);padding:20px;border:1px dashed var(--line2);border-radius:12px}
+footer{padding:28px max(4vw,16px);color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+footer img{height:38px;width:auto;display:block;margin-bottom:10px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.toc{position:static;max-height:none;display:flex;gap:4px;overflow-x:auto}.toc a{flex:none;border-left:0}.toc small{display:none}}
+@media(max-width:600px){.nav img{display:none}.layout{grid-template-columns:1fr}.layout .top{grid-column:auto}}
+@media print{.nav,.toc{display:none}.wrap{display:block}figure,section{break-inside:avoid}}
+
+</style></head><body>
+<nav class="nav"><div class="in"><img src="logo.png" alt="Pegasus Hospitality"><b>secure<span>PMS</span> Knowledge Base</b><input type="search" id="q" placeholder="Search this document" aria-label="Search this document"></div></nav>
+<header class="hero"><h1>securePMS Knowledge Base</h1><p>Answers to the problems hotels actually run into with securePMS. Each article says what you see, why it happens and what to do. Search at the top.</p><div class="meta"><span>16 articles</span><span>Updated 10 December 2026</span></div></header>
+<div class="wrap"><nav class="toc" id="toc" aria-label="Contents"></nav><main id="main">
+<section id="k1"><span class="ch">KB-001 · Mobile · Sign-in</span><h2>Sign in Button Does Nothing on the Mobile App</h2>
+<h3>What You See</h3><p>The mobile app's sign-in screen appears, but pressing Sign in does nothing and no error is shown. The web version works fine with the same account.</p><h3>Why It Happens</h3><p>The phone is running an old copy of the app that it saved earlier. If that copy has a fault, the whole screen loads but none of the buttons work, which looks exactly like a password problem.</p><h3>What to Do</h3><ol class="steps"><li>Close the app fully (swipe it away), then open it again.</li><li>If that doesn't help, open the hotel address followed by <span class="ui">/m/</span> in the browser, refresh, and add it to the home screen again.</li><li>Still stuck? Tell IT the phone model and the time you tried. Don't reset the password yet; it's rarely the password.</li></ol></section><section id="k2"><span class="ch">KB-002 · Network · Certificate</span><h2>Certificate Warning When Opening the Hotel Address</h2>
+<h3>What You See</h3><p>The browser says the connection isn't private, or names a certificate for a different company. It may not let you continue.</p><h3>Why It Happens</h3><p>Usually the hotel's internet router is sending web traffic to the wrong device on the network, so the browser meets a different server's certificate. The securePMS server itself is fine.</p><h3>What to Do</h3><ol class="steps"><li>Use the full hotel address your manager gave you, including any port number after the colon.</li><li>Don't click through the warning.</li><li>IT should ask whoever manages the router to forward web traffic for the hotel's public address to the securePMS server.</li></ol></section><section id="k3"><span class="ch">KB-003 · Network · Set-up</span><h2>The Screen Shows the Wrong Hotel</h2>
+<h3>What You See</h3><p>You open your hotel's address and see another hotel's name in the top bar, or an error page.</p><h3>Why It Happens</h3><p>securePMS works out which hotel to show from the address. Every hotel address needs its own entry on the web server. If one is missing, the web server falls back to a default site.</p><h3>What to Do</h3><ol class="steps"><li>Sign out straight away and don't enter any data.</li><li>Report it to IT or Pegasus support with the exact address you used.</li><li>IT adds the missing web server entry for that address. No restart of securePMS is needed.</li></ol></section><section id="k4"><span class="ch">KB-004 · Email</span><h2>Password Reset Email Never Arrives</h2>
+<h3>What You See</h3><p>You press Forgot password, but no email turns up, even in junk.</p><h3>Why It Happens</h3><p>Either the email address on the account is wrong, or the hotel's mail settings send from an address the mail provider won't allow. Most providers only let you send from the account's own address or an alias it owns.</p><h3>What to Do</h3><ol class="steps"><li>Check the junk folder. Suite emails come from <b>support@securehotelsystems.com</b>, unless your hotel has set its own From address.</li><li>Ask a manager to check the email address on your user account.</li><li>If no one is receiving any mail from securePMS, IT should check the From address in the email settings matches the SMTP account.</li></ol></section><section id="k5"><span class="ch">KB-005 · Sign-in · Security</span><h2>Account Locked After Wrong Passwords</h2>
+<h3>What You See</h3><p>Sign-in says the account is locked, even with the right password.</p><h3>Why It Happens</h3><p>After 10 wrong passwords in 30 minutes the account locks for 30 minutes to stop password guessing.</p><h3>What to Do</h3><ol class="steps"><li>Wait 30 minutes, then sign in with the right password.</li><li>If you've forgotten it, use Forgot password once the lock has passed.</li><li>If you didn't make those attempts yourself, tell a manager.</li></ol></section><section id="k6"><span class="ch">KB-006 · Mobile · Two-factor</span><h2>Mobile App Asks for a Code</h2>
+<h3>What You See</h3><p>After entering your password on the mobile app, it asks for a code.</p><h3>Why It Happens</h3><p>Your account has two-factor sign-in turned on. The mobile app follows the same rules as the web version.</p><h3>What to Do</h3><ol class="steps"><li>Open your authenticator app and enter the six-digit code for securePMS.</li><li>If you've lost the phone with the authenticator, ask an administrator to reset two-factor on your account.</li></ol></section><section id="k7"><span class="ch">KB-007 · Mobile</span><h2>Signed Out of the Mobile App After Changing Password</h2>
+<h3>What You See</h3><p>You changed your password on the web, and now the phone asks you to sign in again.</p><h3>Why It Happens</h3><p>This is on purpose. Changing a password, or turning two-factor on or off, signs out every phone that was signed in with the old details.</p><h3>What to Do</h3><p>Sign in again on the phone with the new password.</p></section><section id="k8"><span class="ch">KB-008 · Night audit</span><h2>Business Date Hasn't Moved</h2>
+<h3>What You See</h3><p>It's morning, but the top bar still shows yesterday's business date.</p><h3>Why It Happens</h3><p>The night audit didn't finish. The date only moves on when the end of day completes.</p><h3>What to Do</h3><ol class="steps"><li>Don't run the audit again yourself.</li><li>Call the night auditor or duty manager and give them any message shown on the audit screen.</li></ol></section><section id="k9"><span class="ch">KB-009 · Display</span><h2>Finance or Housekeeping Tiles Show [] Instead of a Number</h2>
+<h3>What You See</h3><p>On the Finance or Housekeeping dashboard, a figure such as Business Date, Arrivals today or Departures today shows <span class="ui">[]</span>.</p><h3>Why It Happens</h3><p>A known display fault when the hotel has no data for that figure yet, for example a new or test hotel. The underlying data isn't affected.</p><h3>What to Do</h3><p>Nothing to do on your side. It goes away once the hotel has bookings and a completed night audit. Report it to Pegasus support if it appears on a live hotel with data.</p></section><section id="k10"><span class="ch">KB-010 · Suite launcher</span><h2>An App Is Missing from the Suite Launcher</h2>
+<h3>What You See</h3><p>A colleague at another hotel can open an app from the launcher, but your hotel can't see it.</p><h3>Why It Happens</h3><p>The launcher only shows apps that are switched on for your hotel and have a working address. Apps that aren't set up yet are hidden so they don't show an error.</p><h3>What to Do</h3><p>Ask your administrator to request it. Pegasus switches it on and sets its address in the Operator Console.</p></section><section id="k11"><span class="ch">KB-011 · Interfaces · POS</span><h2>Restaurant Charge Didn't Reach the Folio</h2>
+<h3>What You See</h3><p>The guest says they signed dinner to the room, but it's not on the folio.</p><h3>Why It Happens</h3><p>The check may have been closed to the wrong room or to another tender, or the interface may have stopped.</p><h3>What to Do</h3><ol class="steps"><li>Ask the outlet to look up the check on securePOS and see how it was closed.</li><li>If it was closed to the right room, an administrator can check the System Interfaces message log.</li><li>Don't post the charge by hand until you know, or it may appear twice.</li></ol></section><section id="k12"><span class="ch">KB-012 · Front office · Counts</span><h2>The In-House Number Looks Too High or Too Low</h2>
+<h3>What You See</h3><p>The dashboard shows more in-house guests than the night audit's room-night figure, or a guest due out today still counts as in-house.</p><h3>Why It Happens</h3><p>The dashboard, In-House list and report, and the mobile app count every guest who is checked in until they are checked out, including guests due out today and overstays. The night audit counts room-nights for the business date, which is a different figure.</p><h3>What to Do</h3><ol class="steps"><li>Check out guests who have actually left; they drop out of the count straight away.</li><li>Look at the In-House list for overstays (departure date in the past) and either extend or check them out.</li></ol></section><section id="k13"><span class="ch">KB-013 · Mobile · Refresh</span><h2>Mobile App Doesn't Show the Latest In-House Guests</h2>
+<h3>What You See</h3><p>A guest checked in on the web is missing on the phone, or the list looks old.</p><h3>Why It Happens</h3><p>The app refreshes every minute, when you switch tabs and when you bring it back to the front. It won't redraw while a panel is open, so it doesn't lose what you're doing. If a refresh fails it keeps the last list and shows a short message. An old saved copy of the app may not have this.</p><h3>What to Do</h3><ol class="steps"><li>Close any open panel and switch tabs once.</li><li>If nothing changes, close the app fully and open it again so it loads the latest version.</li><li>If you see a refresh-failed message every time, check the phone's connection, then tell IT.</li></ol></section><section id="k14"><span class="ch">KB-014 · Mobile keys</span><h2>Mobile Key Says "Not Sent" or "Simulated"</h2>
+<h3>What You See</h3><p>Sending a key fails with a message about the e-mail address, or the key's lock operation shows as simulated, not sent.</p><h3>Why It Happens</h3><p>The key link goes to the guest by e-mail, so a booking without an e-mail address can't be sent and securePMS says so. "Simulated, not sent" means no door-lock vendor is connected yet, so the lock system was not told about the key.</p><h3>What to Do</h3><ol class="steps"><li>Add the guest's e-mail address to the booking and press Send again.</li><li>For simulated keys, give the guest a plastic key card. The guest can't open a door with a simulated key.</li><li>To connect the lock vendor, an administrator opens Configuration › Mobile Key / Lock Vendor.</li></ol></section><section id="k15"><span class="ch">KB-015 · Administration · Menu</span><h2>secureMIGRATE, Cloud Sync or Connect Your Systems Is Missing from the Menu</h2>
+<h3>What You See</h3><p>An item you used to open from the Administration menu isn't there any more, and neither is the secureSuite Apps link.</p><h3>Why It Happens</h3><p>These were moved on 10 December 2026. secureMIGRATE, Cloud Sync &amp; Failover and Connect Your Systems are now tiles on the Configuration page under Interfaces &amp; Devices. The suite apps open from the secureSuite menu.</p><h3>What to Do</h3><p>Open Administration › Configuration and look in the Interfaces &amp; Devices group.</p></section><section id="k16"><span class="ch">KB-016 · Cashiering · Posting</span><h2>How Do I Post a Charge Without Opening the Booking?</h2>
+<h3>What You See</h3><p>You need to post a charge, adjustment or payment quickly, or the Post button is refused.</p><h3>Why It Happens</h3><p>Posting is now its own screen under Front Office › Posting. Charges and adjustments need the Posting privilege and payments need Cashiering, so a user without them is refused.</p><h3>What to Do</h3><ol class="steps"><li>Press Post on the guest's line in Cashiering or Due Out; the guest is already chosen.</li><li>Pick the code, enter the amount and a reference, and post. Tax is added for taxable codes.</li><li>If you're refused, ask a manager to check your privileges in User Administration.</li></ol></section>
+<div class="nores hidden" id="nores">Nothing here matches that. Try a simpler word.</div>
+</main></div>
+<footer><img src="logo.png" alt="Pegasus Hospitality">securePMS Knowledge Base · December 2026 · Pegasus Hospitality. Names and figures in examples are sample data.</footer>
+<script>
+{
+const secs=[...document.querySelectorAll("main section")],toc=document.getElementById("toc");
+toc.innerHTML=secs.map((s,i)=>`<a href="#${s.id}"><small>${i+1}</small>${s.querySelector("h2").textContent}</a>`).join("");
+const links=[...toc.querySelectorAll("a")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id))}})},{rootMargin:"-30% 0px -60% 0px"});
+secs.forEach(s=>io.observe(s));
+document.getElementById("q").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();let n=0;
+ secs.forEach((s,i)=>{const hit=!q||s.textContent.toLowerCase().includes(q);s.classList.toggle("hidden",!hit);links[i].classList.toggle("hidden",!hit);if(hit)n++});
+ document.getElementById("nores").classList.toggle("hidden",n>0)});
+}
+</script></body></html>

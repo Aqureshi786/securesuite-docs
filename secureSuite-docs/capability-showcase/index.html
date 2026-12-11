@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>secureSuite capability showcase</title>
+<meta name="claude:search" content="A dark capability and marketing showcase for a hospitality software suite. It maps every application by department, has a detail page with features and a sample screen for each app, real screenshots, four illustrative dashboards and the documentation set for each product. Reads like a product site and suite map combined.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident product showcase, precise like an operations console
+   IDEA: the hotel's own control room: one live wall of every department
+   PICTURE: an orbit map of the suite around securePMS, then working dashboard screens
+   COLOUR and TYPE: Pegasus2 tokens: deep navy, teal / amber / blue accents; Space Grotesk, Inter, JetBrains Mono
+   LAYOUT: hero with orbit map, filterable suite map by domain, tabbed dashboard wall, platform strip, document coverage */
+:root{color-scheme:dark;--bg:#080d1a;--bg2:#0a1020;--card:#101a31;--card2:#13203b;--line:#1e2a46;--line2:#263455;--ink:#eef3fb;--ink2:#c6d2e6;--muted:#8193b2;--amber:#e6a93e;--teal:#2ed6a8;--blue:#5b9bff;--purple:#a78bfa;--red:#f2706e;
+--d:"Space Grotesk",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+h1,h2,h3{font-family:var(--d);margin:0;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:19px;line-height:1.3}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.lead{color:var(--ink2);font-size:18px;max-width:62ch;margin:14px 0 0}
+.k{font:500 13px var(--m);color:var(--amber)}
+.sub{color:var(--muted);font-size:15px;max-width:70ch;margin:10px 0 26px}
+/* nav */
+.bar{position:sticky;top:0;z-index:5;background:rgba(8,13,26,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
+.logo{font:700 18px var(--d);white-space:nowrap}.logo b{color:var(--teal)}
+.scroll{display:flex;gap:6px;overflow-x:auto;margin-left:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.scroll a{flex:none;color:var(--ink2);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:8px}
+.scroll a:hover,.scroll a:focus-visible{background:var(--card);color:var(--ink);outline:none}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:center}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:30px}
+.stats div{font:700 34px var(--m);color:var(--ink)}.stats small{display:block;font:400 13px Inter,sans-serif;color:var(--muted);margin-top:4px}
+.fig{position:relative;min-height:440px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.fig{min-height:360px}}
+/* suite map */
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:22px}
+.chip{font:600 14px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.tab:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+input[type=search]{font:16px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--ink);width:min(260px,100%);margin-left:auto}
+.doms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.dom{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px;padding:18px}
+.dom header{display:flex;align-items:center;gap:10px;margin-bottom:4px}.dom header span{margin-left:auto;font:500 13px var(--m);color:var(--muted)}
+.dom>p{color:var(--muted);font-size:14px;margin:0 0 12px}
+.app{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-top:1px solid var(--line)}
+.app b{font-weight:600;font-size:15px}.app p{grid-column:1/-1;margin:0;color:var(--ink2);font-size:14px}
+.tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.tag{font:500 13px var(--m);color:var(--muted);border:1px solid var(--line2);border-radius:6px;padding:1px 7px;white-space:nowrap}
+.st{font:500 13px var(--m);white-space:nowrap;align-self:start}
+.st.core{color:var(--amber)}.st.mod{color:var(--teal)}.st.app2{color:var(--blue)}.st.tbc{color:var(--muted)}
+.empty{color:var(--muted);padding:30px;text-align:center;border:1px dashed var(--line2);border-radius:14px}
+/* dashboards */
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:16px}
+.tab{flex:none;font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--ink2);cursor:pointer}
+.tab[aria-selected=true]{background:var(--teal);color:#06231b;border-color:var(--teal)}
+.screen{background:var(--card);border:1px solid var(--line2);border-radius:16px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.chrome{display:flex;align-items:center;gap:7px;padding:11px 16px;background:var(--card2);border-bottom:1px solid var(--line)}
+.chrome i{width:10px;height:10px;border-radius:50%;background:var(--line2)}.chrome span{margin-left:10px;font:13px var(--m);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbody{padding:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi small{color:var(--muted);font-size:13px}.kpi div{font:700 28px var(--m);margin-top:4px}.kpi em{font:500 13px var(--m);font-style:normal}
+.up{color:var(--teal)}.dn{color:var(--red)}
+.g2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-top:14px}
+@media(max-width:820px){.g2{grid-template-columns:1fr}}
+.pnl{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.pnl h3{font-size:15px;font-family:Inter,sans-serif;font-weight:600;margin-bottom:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.row:first-of-type{border-top:0}.row small{color:var(--muted);display:block;font-size:13px}
+.pill{font:500 13px var(--m);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.p-t{background:rgba(46,214,168,.14);color:var(--teal)}.p-a{background:rgba(230,169,62,.15);color:var(--amber)}.p-b{background:rgba(91,155,255,.15);color:var(--blue)}.p-r{background:rgba(242,112,110,.15);color:var(--red)}.p-p{background:rgba(167,139,250,.16);color:var(--purple)}
+.hb{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px;padding:5px 0}
+.hb .tr{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.hb .tr i{display:block;height:100%;border-radius:6px}
+.hb span:last-child{font:500 13px var(--m);text-align:right;color:var(--ink2)}
+.chart{position:relative;height:230px}.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.rm{border-radius:8px;padding:6px;font:500 13px var(--m);text-align:center;border:1px solid transparent}
+.rm small{display:block;font:11px Inter,sans-serif;opacity:.85;margin-top:1px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:13px;color:var(--ink2)}.legend span{display:inline-flex;align-items:center;gap:6px}
+.ask{margin-top:14px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px}
+.ask b{color:var(--amber)}.ask p{margin:8px 0 0;color:var(--ink2)}
+.ask code{display:block;margin-top:10px;font:13px var(--m);color:var(--muted);white-space:pre-wrap}
+.mcard{border-radius:14px;padding:18px;background:linear-gradient(135deg,#1b2b52,#0f3a35);border:1px solid var(--line2)}
+.mcard .n{font:600 20px var(--d)}.mcard .pts{font:700 34px var(--m);margin-top:14px}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+/* platform */
+.layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.layer{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card)}
+.layer .k{display:block;margin-bottom:8px}.layer p{color:var(--ink2);font-size:14px;margin:8px 0 0}
+/* docs */
+.scrollx{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card)}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;background:var(--card2)}
+tr:last-child td{border-bottom:0}td a{white-space:nowrap}
+.cov{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px;margin-top:22px}
+.cv{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.cv b{display:block;margin-bottom:6px}.meter{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0}.meter i{display:block;height:100%}
+footer{padding:30px max(5vw,16px);color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:600px){input[type=search]{margin-left:0;width:100%}.bar .scroll{display:none}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.5em;color:var(--muted)}.stack td:empty{display:none}.row{grid-template-columns:minmax(0,1fr) auto}.row>:nth-child(2){display:none}}
+.ocap{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(92%,440px);text-align:center;font:500 14px Inter,sans-serif;color:var(--ink2);min-height:42px;pointer-events:none}
+.ocap b{display:block;font:700 15px 'Space Grotesk',sans-serif;color:var(--ink);margin-bottom:2px}
+#orbit .nd{cursor:pointer;outline:none}
+#orbit .nd .bub{transition:transform .35s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
+#orbit .nd .ring{opacity:0;transition:opacity .3s}
+#orbit .nd.on .bub{transform:scale(1.14)}#orbit .nd.on .ring{opacity:1}
+#orbit .ln{transition:stroke-opacity .3s,stroke-width .3s}
+#orbit.hot .ln{stroke-opacity:.12}#orbit.hot .ln.on{stroke-opacity:.95;stroke-width:2}
+#orbit.hot .nd:not(.on){opacity:.45}
+#orbit .nd{transition:opacity .3s}
+#orbit .flow{stroke-dasharray:2 10;animation:flow 1.6s linear infinite}
+#orbit .flow.rev{animation-direction:reverse}
+#orbit .in{opacity:0;animation:pop .6s cubic-bezier(.2,.8,.2,1) forwards}
+#orbit .ripple{transform-box:fill-box;transform-origin:center;animation:rip 3.2s ease-out infinite;opacity:0}
+#orbit .float{animation:bob 6s ease-in-out infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes rip{0%{opacity:.55;transform:scale(1)}100%{opacity:0;transform:scale(2.3)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.orb,#orbit .flow,#orbit .ripple,#orbit .float{animation:none!important}#orbit .in{animation:none;opacity:1}#orbit .pk{display:none}}
+
+.brand{display:flex;align-items:center;gap:10px;padding-right:14px;border-right:1px solid var(--line2)}
+.brand img{height:36px;width:auto;display:block}.brand img+.ph{display:none}
+.ph{font:600 14px var(--d);color:var(--ink2);white-space:nowrap}
+a.go{color:var(--ink);text-decoration:none;border-bottom:1px dashed var(--line2)}a.go:hover{color:var(--teal);border-color:var(--teal)}
+.xp{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
+.xlist{position:sticky;top:76px;max-height:calc(100vh - 100px);overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px}
+.xlist h4{margin:10px 10px 4px;font:600 13px Inter,sans-serif;color:var(--muted);display:flex;align-items:center;gap:8px}
+.xlist button{display:block;width:100%;text-align:left;font:500 15px Inter,sans-serif;color:var(--ink2);background:none;border:0;border-radius:8px;padding:9px 10px;min-height:40px;cursor:pointer}
+.xlist button:hover{background:var(--card2);color:var(--ink)}.xlist button[aria-current=true]{background:var(--ink);color:var(--bg)}
+.xlist button:focus-visible,.xd a:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.msel{display:none}
+.xd{background:radial-gradient(700px 300px at 100% 0%,rgba(46,214,168,.10),transparent 60%),linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line2);border-radius:18px;padding:clamp(18px,3vw,30px)}
+.xh{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.xb{width:58px;height:58px;border-radius:15px;display:grid;place-items:center;font:700 26px var(--d);color:#07131a;flex:none}
+.xh h3{font-size:clamp(24px,3vw,32px)}.xh p{margin:4px 0 0;color:var(--ink2)}
+.xmeta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.xd .about{font-size:17px;color:var(--ink2);max-width:70ch;margin:18px 0 0}
+.xcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;margin-top:24px}
+@media(max-width:1000px){.xcols{grid-template-columns:1fr}}
+.xf{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.xf li{position:relative;padding-left:24px;font-size:15px;color:var(--ink2)}
+.xf li::before{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;border-radius:4px;background:var(--c);opacity:.85}
+.xw{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.xw button{font:500 14px Inter,sans-serif;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--bg2);color:var(--ink);cursor:pointer}
+.xw button:hover{border-color:var(--teal)}
+.lbl{font:600 14px Inter,sans-serif;color:var(--muted);margin:22px 0 6px}
+.more{display:inline-block;margin-top:20px;font-weight:600}
+.mini .kpis{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}.mini .kpi div{font-size:22px}
+.mini table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+.mini th,.mini td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}.mini th{color:var(--muted);font-weight:500;font-size:13px}
+.mini tr:last-child td{border-bottom:0}
+.noscreen{border:1px dashed var(--line2);border-radius:14px;padding:26px;color:var(--muted);text-align:center}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.gal figure{margin:0;background:var(--card);border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+.gal img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.gal figcaption{padding:14px 16px;font-size:15px;color:var(--ink2)}.gal b{display:block;color:var(--ink);margin-bottom:4px}
+@media(max-width:860px){.xp{grid-template-columns:1fr}.xlist{display:none}.msel{display:flex;gap:10px;align-items:center;margin-bottom:14px}.msel select{font:16px Inter,sans-serif;min-height:44px;flex:1;background:var(--card);color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:0 10px}.brand{display:none}}
+.herob{background:radial-gradient(800px 480px at 85% 10%,rgba(46,214,168,.16),transparent 60%),radial-gradient(700px 420px at 10% 110%,rgba(91,155,255,.14),transparent 60%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="bar"><div class="in"><div class="brand"><img src="logo.png" alt="Pegasus Hospitality" onerror="this.remove()"><span class="ph">Pegasus Hospitality</span></div><div class="logo">secure<b>Suite</b></div>
+<div class="scroll"><a href="#map">Suite map</a><a href="#explore">Apps in detail</a><a href="#live">Live screens</a><a href="#dash">Dashboards</a><a href="#platform">Platform</a><a href="#docs">Documents</a></div></div></nav>
+
+<section class="band herob"><div class="in hero">
+ <div>
+  <h1>secureSuite: The Applications Behind a Pegasus Hotel</h1>
+  <p class="lead">securePMS runs the front office. The other apps cover F&amp;B, spa, housekeeping, engineering, finance, HR and reporting, and they all work off the same guest record and folio that PMS holds. Staff sign in once. Each hotel can run the suite in our cloud, on its own server, or split between the two.</p>
+  <div class="stats" id="stats"></div>
+ </div>
+ <div class="fig" id="orbit"><svg role="img" aria-label="Integration map: securePMS at the centre, connected to the thirteen secureSuite apps that share its guest record and folio"></svg><div class="ocap" id="ocap" aria-live="polite"></div></div>
+</div></section>
+
+<section class="band alt" id="map"><div class="in">
+ <h2>The Suite Map</h2>
+ <p class="sub">Every application in the estate, grouped by the department it serves. Pick a domain or search by name or function. “Core” and “In-platform” run inside the securePMS control plane; the rest are separate services, each with its own database per hotel.</p>
+ <div class="tools" id="tools"></div>
+ <div class="doms" id="doms"></div>
+</div></section>
+
+<section class="band" id="explore"><div class="in">
+ <h2>Every App in Detail</h2>
+ <p class="sub">Pick an app to see what it does, which other apps it works with, and a sample of its main screen. securePMS, securePOS and secureDOC link through to their full brochures.</p>
+ <label class="msel"><span>App</span><select id="xsel"></select></label>
+ <div class="xp"><nav class="xlist" id="xlist" aria-label="Apps"></nav><article class="xd" id="xd" aria-live="polite"></article></div>
+</div></section>
+
+<section class="band alt" id="live"><div class="in">
+ <h2>Screens from the Live System</h2>
+ <p class="sub">These are real securePMS screens, captured from a test hotel. The tables are empty because the test hotel has no bookings yet.</p>
+ <div class="gal">
+  <figure><img src="img/front-office.png" alt="securePMS reservations search screen with filters and the back-office menu" loading="lazy"><figcaption><b>Reservations</b> Search by confirmation number or guest, filter by status, room type and arrival dates, or start a new booking.</figcaption></figure>
+  <figure><img src="img/guest-experience.png" alt="securePMS pre-check-in portal with pending documents, requests, invite sweep and pre-authorisation" loading="lazy"><figcaption><b>Pre-check-in portal</b> Guests are emailed 24 to 48 hours before arrival. Upcoming arrivals with a card on file can be pre-authorised in one go.</figcaption></figure>
+  <figure><img src="img/integrations.png" alt="securePMS system interfaces screen for payment gateways and third-party interfaces" loading="lazy"><figcaption><b>System interfaces</b> Payment gateways and other third-party interfaces are added here, with a message log of what each one sends and receives.</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="band" id="dash"><div class="in">
+ <h2>Four Screens from a Working Day</h2>
+ <p class="sub">The front desk, the revenue manager, the housekeeping supervisor and the loyalty team each have a home screen. The tabs below show what they look like with a busy afternoon’s data in them.</p>
+ <div class="tabs" role="tablist" id="tabs"></div>
+ <div class="screen"><div class="chrome"><i></i><i></i><i></i><span id="url"></span></div><div class="sbody" id="scr"></div></div>
+ <p class="note">Illustrative sample data for a fictional 180-room resort. Figures are not from a live property.</p>
+</div></section>
+
+<section class="band alt" id="platform"><div class="in">
+ <h2>How the Platform Is Put Together</h2>
+ <p class="sub">There are four layers. The <a href="https://claude.ai/artifact/K2471M7m6wKyAstRod2cqN">Platform Brochure</a> covers each layer in depth, along with the hybrid model and how the Insight AI works.</p>
+ <div class="layers" id="layers"></div>
+</div></section>
+
+<section class="band" id="docs"><div class="in">
+ <h2>Documentation and Collateral</h2>
+ <p class="sub">What already exists, and how much of the 14-document product set each app has. The enablement program fills the gaps, using the securePOS and secureDOC sets as the template.</p>
+ <div class="scrollx"><table class="stack"><thead><tr><th>Document</th><th>Covers</th><th>Open</th></tr></thead><tbody id="lib"></tbody></table></div>
+ <div class="cov" id="cov"></div>
+</div></section>
+
+<footer><img src="logo.png" alt="Pegasus Hospitality" style="height:40px;width:auto;display:block;margin-bottom:12px">secureSuite · Pegasus Hospitality · Cloud, On-Prem and Hybrid on PostgreSQL. Dashboard figures are sample data.</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DOM=[
+ ["fo","Front office and rooms","#2ed6a8","Reservations to checkout, plus everything at the desk."],
+ ["fb","Food and beverage","#e6a93e","Outlets, tables and board packages, all posting to the folio."],
+ ["gx","Guest experience","#5b9bff","What the guest sees and uses: Wi-Fi, TV, spa, rewards."],
+ ["op","Operations and engineering","#a78bfa","Rooms ready on time and every asset maintained."],
+ ["fn","Finance and compliance","#f4c56b","The book of record, payments and Gulf e-invoicing."],
+ ["pp","People","#f28bb6","Hiring, rosters, payroll and HR for hospitality teams."],
+ ["ai","Intelligence and AI","#4fd1e8","One analytics warehouse and AI agents that read the whole suite."],
+ ["it","Platform and IT","#9fb3d6","The control plane, sign-on, integrations and device management."]];
+const S={core:["Core","core"],mod:["In-platform","mod"],app:["Service","app2"],tbc:["To confirm","tbc"]};
+const C="Cloud · On-Prem · Hybrid";
+/* k,dom,name,status,delivery,tag,about,features,worksWith,screen{u,k:[[label,value,note,up]],c:[cols],r:[[cells]],n:note} */
+const P=[
+{k:"pms",d:"fo",n:"securePMS",s:"core",dl:C,t:"Property management",
+ a:"The system the front office runs on: bookings, check-in, the guest bill and the night audit. Every other app in the suite reads the guest and room from securePMS and posts its charges back to the same folio, so checkout is just taking payment.",
+ f:["Individual, group and block reservations with rate codes, seasons, restrictions and packages","Front-desk board for arrivals, in-house and departures, with ETAs and VIP flags","Room rack showing every room against the coming week","Multi-window folios routed to guest, company or travel agent","Payments, deposits, city ledger and multi-currency","Night audit that posts room and tax, rolls the date and balances the ledgers","Guest, company and agent profiles with preferences and stay history","Guided migration from your current PMS, checked before anything loads","Pre-check-in portal: guests are emailed 24 to 48 hours before arrival, and arrivals with a card on file can be pre-authorised","Waitlist, room moves, wake-up calls, messages and lost and found","Sales and catering, in-room services and passport scanning menus","System interfaces screen for payment gateways and third-party links, with a message log"],
+ w:["securePOS","secureFIN","secureDOC","secureHK","secureLOYALTY","secureINSIGHT"],
+ sc:{u:"securePMS · Front desk",k:[["Occupancy","86.7%","▲ 4 pts",1],["Arrivals","42","11 in",1],["Departures","38","27 out",1],["Rooms ready","19 / 31","12 waiting",0]],c:["Guest","Room","Arrives","Status"],r:[["A. Rahman","Suite 1204","14:00","VIP"],["Orbit Events","14 rooms","14:30","Group"],["M. Haddad","Deluxe 318","15:00","Ready"],["J. Okafor","Deluxe 402","15:30","Room dirty"]]},
+ more:"https://claude.ai/artifact/5jhv7ckTWrw8S4Sy3hwTNS"},
+{k:"mobile",d:"fo",n:"securePMS Mobile",s:"mod",dl:"Installable app (iPhone, Android)",t:"The front desk in your pocket",
+ a:"A staff app that runs on any phone and signs in with the same securePMS account. Managers check the numbers from anywhere, and duty staff can check guests in or post a charge without going back to the desk.",
+ f:["Today's dashboard: occupancy, arrivals, departures and revenue","Arrivals list with one-tap check-in and room assignment","In-house list, folio view and charge posting","Room status updates for duty managers","secureSUITE launcher that opens every app the hotel has switched on","Same permissions and two-factor sign-in as the web console","Install from the browser to the home screen, no app store needed"],
+ w:["securePMS","secureHK"],
+ sc:{u:"securePMS Mobile · Today",k:[["In house","156","",1],["Arrivals left","31","",1],["Revenue today","$115.7k","▲ 6%",1]],c:["Arrival","Room","Action"],r:[["A. Rahman","1204","Check in"],["M. Haddad","318","Check in"],["J. Okafor","402","Room dirty"]]},
+ more:"https://claude.ai/artifact/KAnxQ5t96nDjtTc9u89gvp"},
+{k:"doc",d:"fo",n:"secureDOC",s:"app",dl:C,t:"Digital registration and ID capture",
+ a:"Replaces the paper registration card. The card is filled in from the booking, the passport is read by the scanner, and the guest signs on a tablet. Everything is saved to the guest's profile in securePMS.",
+ f:["Registration card pre-filled from the reservation","Passport and ID scanning that reads the MRZ and the printed page","Guest photo capture","On-tablet e-signature on the card and on the folio","Pre-arrival link so guests can complete details before they arrive","Consent and marketing opt-in recorded with the signature","Signed cards archived and reprintable"],
+ w:["securePMS"],
+ sc:{u:"secureDOC · Registration · Suite 1204",k:[["Waiting to sign","3","",1],["Signed today","27","",1]],c:["Field","Value"],r:[["Guest","Mr Amir Rahman"],["Stay","10 to 13 Dec · 3 nights"],["Passport","Scanned · MRZ read"],["Nationality","UAE"],["Signature","Signed 14:06"]]},
+ more:"https://claude.ai/artifact/7kVjaSUCSKjzYQMWb7iVd8"},
+{k:"visit",d:"fo",n:"secureVISIT",s:"app",dl:C,t:"Visitor management",
+ a:"Signs in people who aren't staying at the hotel: contractors, interview candidates, meeting guests. Visitors check in at a desk or tablet and get a pass, and security can see who is on site.",
+ f:["Desk and self-service tablet sign-in","Printed or digital visitor passes","Host notified when their visitor arrives","Who's on site right now, for security and fire roll-call","Visit history and reports"],
+ w:["secureHR"],
+ sc:{u:"secureVISIT · On site now",k:[["On site","12",""],["Today","47",""]],c:["Visitor","Host","In"],r:[["Gulf Cooling LLC","Engineering","09:12"],["N. Farouk","HR interview","10:30"],["Orbit Events","Sales","11:00"]]}},
+{k:"pos",d:"fb",n:"securePOS",s:"mod",dl:"In-platform · Hybrid",t:"Restaurant and bar point of sale",
+ a:"The till for restaurants, bars and room service. Orders go straight to the kitchen, and a check can be paid by card or cash or signed to the guest's room, where it lands on the securePMS folio at once.",
+ f:["Table plan, open checks, covers and seat numbers","Menu items with modifiers, courses and combos","Kitchen and bar printers or a kitchen display","Split, merge and move checks between tables","Card, cash, split tenders and one-tap room charge","Discounts, voids and comps with reason codes","Cashier shifts, Z-reports and outlet takings","PIN or card sign-in for each server"],
+ w:["securePMS","securePAYMENT","secureLOYALTY","secureTAP"],
+ sc:{u:"securePOS · Saffron · Table 12",k:[["Open checks","18",""],["Covers","74",""],["Sales today","$21.4k","▲ 9%",1]],c:["Item","Qty","$"],r:[["Cappuccino","2","48"],["Club sandwich","1","62"],["Fresh juice","1","28"],["Total · charge to room 1204","","138"]]},
+ more:"https://claude.ai/artifact/UqJnFcFeNywJH7z4twjNpA"},
+{k:"posadm",d:"fb",n:"securePOS Admin",s:"mod",dl:"In-platform",t:"Back office for the outlets",
+ a:"Where F&B managers set up the menus, prices and floor plans that the tills use, and check the takings afterwards.",
+ f:["Menus, items, modifiers and price levels","Happy-hour and time-based pricing","Floor plans and table sections","Tender types, service charge and tax rules","Outlet settlements and sales reports"],
+ w:["securePOS"],
+ sc:{u:"securePOS Admin · Menu",c:["Item","Outlet","Price"],r:[["Wagyu burger","Saffron","$78"],["Mezze platter","Lobby lounge","$48"],["Espresso","All outlets","$18"]]}},
+{k:"posai",d:"fb",n:"securePOS Intelligence",s:"app",dl:"Cloud",t:"Menu engineering and forecasting",
+ a:"Looks at what each outlet sells and tells the F&B team which dishes earn their place on the menu and how many covers to expect.",
+ f:["Menu engineering: stars, workhorses, puzzles and dogs","Covers forecast by outlet and meal period","Item trends and slow movers","Ask questions in plain English"],
+ w:["securePOS","secureINSIGHT"],
+ sc:{u:"securePOS Intelligence · Saffron",c:["Dish","Popularity","Margin","Class"],r:[["Wagyu burger","High","High","Star"],["Caesar salad","High","Low","Workhorse"],["Lobster linguine","Low","High","Puzzle"],["Veg lasagne","Low","Low","Dog"]]}},
+{k:"rest",d:"fb",n:"secureREST",s:"app",dl:C,t:"Restaurant reservations",
+ a:"Table bookings, the waitlist and the floor plan for the hotel's restaurants. When guests sit down their table is already open on securePOS, and their dining notes come with them.",
+ f:["Table booking with an interactive floor plan","Covers pacing, sittings and shifts","Waitlist with text-ready notifications","Diner profiles: allergies, occasions, favourite table","Online booking link for the hotel website","No-show and deposit rules","Seated tables open automatically on securePOS"],
+ w:["securePOS","securePMS","secureLOYALTY"],
+ sc:{u:"secureREST · Saffron · Tonight",k:[["Booked covers","96",""],["Waitlist","7",""]],c:["Time","Guest","Pax","Table"],r:[["19:30","Rahman (in-house)","2","T12"],["19:45","Haddad","4","T5"],["20:00","Nexa Ltd","8","Private room"]]}},
+{k:"tap",d:"fb",n:"secureTAP",s:"app",dl:C,t:"Board package check by keycard",
+ a:"At breakfast or the lounge, staff tap the guest's keycard on a handheld and see straight away what their rate includes. It keeps working if the PMS link drops and catches up when it's back.",
+ f:["Keycard or NFC tap on a handheld reader","Shows breakfast, half board, full board or lounge access","Daily allowance per room and number of guests","Works offline and syncs on reconnect","Every tap logged for audit","Reports by outlet and package"],
+ w:["securePMS","securePOS"],
+ sc:{u:"secureTAP · Breakfast · Saffron",k:[["Taps today","212",""],["Over allowance","3",""]],c:["Room","Package","Guests","Result"],r:[["1204","Bed and breakfast","2","Allowed"],["318","Room only","2","Not included"],["1501","Half board","1","Allowed"]]}},
+{k:"hsia",d:"gx",n:"secureHSIA",s:"mod",dl:"In-platform · Hybrid",t:"Guest Wi-Fi",
+ a:"The hotel's branded Wi-Fi login page. Access opens when the guest checks in and closes at checkout. Free or paid tiers follow the rate. Paid plans are not yet posted to the guest folio.",
+ f:["Branded login page with a visual designer","Speed and device tiers, free by rate or paid","Login by room number and surname","Vouchers for conferences and day guests","Paid plans recorded in secureHSIA (folio posting not built yet)","Usage and session logs"],
+ w:["securePMS"],
+ sc:{u:"secureHSIA · Sessions",k:[["Devices online","412",""],["Paid plans today","9",""]],c:["Room","Plan","Devices"],r:[["1204","Premium 100 Mb","3"],["318","Standard","2"],["Conf. Hall A","Voucher","38"]]}},
+{k:"tv",d:"gx",n:"secureTV",s:"app",dl:"Cloud · Edge · Hybrid",t:"In-room TV and casting",
+ a:"Turns the room TV into a hotel screen that greets the guest by name, shows hotel information and lets them cast from their phone. Content is managed in the cloud; a small edge server in the hotel does the streaming.",
+ f:["Welcome screen with the guest's name from securePMS","Hotel channels and programme guide","Casting from the guest's own phone","Hotel info, menus and promotions","Messages from the front desk","Reset automatically at checkout"],
+ w:["securePMS","secureSIGNAGE"],
+ sc:{u:"secureTV · Room 1204",c:["Screen","Content"],r:[["Welcome","Welcome, Mr Rahman"],["Dining","Saffron tonight: seafood night"],["Casting","Ready, 1 device paired"]]}},
+{k:"sign",d:"gx",n:"secureSIGNAGE",s:"app",dl:C,t:"Digital signage",
+ a:"Runs every screen around the hotel from one place: lobby boards, lift screens, menu boards and meeting-room signs. Event schedules can come straight from the hotel's bookings.",
+ f:["Playlists, templates and screen zones","Scheduling by time of day","Meeting and event boards from live bookings","Menu boards","Player health and proof of play","Remote updates to every screen"],
+ w:["securePMS","secureTV"],
+ sc:{u:"secureSIGNAGE · Screens",k:[["Screens online","38 / 40",""]],c:["Screen","Playing","Status"],r:[["Lobby wall","Welcome loop","Online"],["Lift L2","Spa offer","Online"],["Ballroom foyer","Orbit Events agenda","Online"],["Pool bar","Menu","Offline"]]}},
+{k:"spa",d:"gx",n:"secureSPA",s:"app",dl:C,t:"Spa and wellness",
+ a:"Books treatments against therapists and rooms, sells packages and gift cards, and puts every charge on the guest's folio. Members earn points on what they spend.",
+ f:["Therapist and treatment-room calendar","Treatments, packages and multi-step journeys","Online and front-desk booking","Charge to the room or pay at the spa","Deposits, prepaid purses and gift cards","Retail sales and stock","Day close, Z-reports and therapist commission"],
+ w:["securePMS","secureLOYALTY"],
+ sc:{u:"secureSPA · Today",k:[["Booked","34",""],["Therapist use","82%",""]],c:["Time","Treatment","Guest","Therapist"],r:[["10:00","Signature massage","Rahman · 1204","Lina"],["11:30","Facial","Walk-in","Mei"],["14:00","Couples journey","Nair · 1501","Lina, Joy"]]}},
+{k:"loy",d:"gx",n:"secureLOYALTY",s:"app",dl:C,t:"Loyalty programme",
+ a:"One membership that earns everywhere in the hotel: rooms, dining and spa. Members are recognised at the desk, at the restaurant and in the spa, and can spend their points on stays, meals or perks.",
+ f:["Members, tiers and benefits","Points earned from securePMS, securePOS, secureSPA and secureREST","Redemptions, vouchers and offers","Tier reviews and points expiry","Member statements","Enrol at check-in, the restaurant or online"],
+ w:["securePMS","securePOS","secureSPA","secureREST"],
+ sc:{u:"secureLOYALTY · Members",k:[["Active members","12,480","▲ 412",1],["Points this month","4.1M",""]],c:["Member","Tier","Points"],r:[["S. Nair","Gold","48,620"],["A. Rahman","Gold","31,240"],["L. Moretti","Silver","9,880"]]}},
+{k:"hk",d:"op",n:"secureHK",s:"app",dl:C,t:"Housekeeping",
+ a:"Gives the housekeeping office and the attendants the same room status the front desk sees. Supervisors assign sections, attendants mark rooms clean from their phone, and the desk knows the moment a room is ready.",
+ f:["Room status: dirty, clean, inspected, out of order","Attendant boards with credits balanced by workload","Departures create cleaning tasks automatically, priority 1 when the room type has an arrival today","Supervisor inspection and sign-off","DND and service refusals","Lost and found register","Maintenance requests sent to secureASSET"],
+ w:["securePMS","secureASSET"],
+ sc:{u:"secureHK · Floor 3",k:[["To clean","31",""],["Average clean","27 min","▼ 3 min",1]],c:["Room","Status","Attendant"],r:[["301","Dirty · arrival 15:00","Maria"],["302","Clean","Joseph"],["303","Inspected","Aisha"],["312","Out of order · AC","Engineering"]]}},
+{k:"asset",d:"op",n:"secureASSET",s:"app",dl:C,t:"Assets and maintenance",
+ a:"A register of every piece of furniture, fixture and equipment, each with a QR tag, plus the planned maintenance and work orders that keep it running. Finance gets depreciation and book value from the same records.",
+ f:["FF&E register with QR tags and locations","Preventive maintenance schedules","Work orders from housekeeping, the desk or engineering","Vendor and contractor records","Warranty documents","Depreciation, book value and CapEx planning"],
+ w:["secureHK","secureFACILITY","secureFIN"],
+ sc:{u:"secureASSET · Work orders",k:[["Open","14",""],["Due this week (PM)","22",""]],c:["Order","Asset","Status"],r:[["WO-2291","AC unit · Rm 312","In progress"],["WO-2288","Pool pump 2","Waiting parts"],["PM-0412","Chiller 1 service","Scheduled"]]}},
+{k:"fac",d:"op",n:"secureFACILITY",s:"app",dl:C,t:"Facilities and work orders",
+ a:"The engineering team's job board: requests come in, get assigned, and are closed with notes and time spent.",
+ f:["Job board for engineering","Request intake from any department","Assignment and status tracking","Operator console for multiple sites"],
+ w:["secureASSET","secureHK"],
+ sc:{u:"secureFACILITY · Job board",c:["Job","Area","Engineer"],r:[["Leaking tap","Rm 518","Omar"],["Light out","Lobby","Ravi"]]}},
+{k:"fin",d:"fn",n:"secureFIN",s:"mod",dl:"In-platform · Hybrid",t:"Hotel accounting",
+ a:"Takes every posting from securePMS and securePOS and turns it into the hotel's accounts: guest ledger, city ledger and general ledger, balanced at night audit and ready to export to your accounting system.",
+ f:["Guest ledger with live balances","City ledger with ageing and statements","Deposits and advance payments","Transaction codes mapped to GL accounts","GL batches posted at end of day, with accounting periods you can close to stop late postings","Revenue and tax by outlet and day","Export to your accounting system"],
+ w:["securePMS","securePOS","secureBizTalk"],
+ sc:{u:"secureFIN · Trial balance · 10 Dec",c:["Account","Debit","Credit"],r:[["4000 Room revenue","","115,752"],["4100 F&B revenue","","21,430"],["1200 Guest ledger","131,880",""],["2200 VAT payable","","6,442"]]}},
+{k:"pay",d:"fn",n:"securePAYMENT",s:"app",dl:"Cloud · On-Prem",t:"Card payments",
+ a:"Card handling for the desk and the outlets: authorisations at check-in, payments at checkout, and settlement reports for finance.",
+ f:["Pre-authorisation at check-in","Payments, refunds and top-ups","Settlement and reconciliation reports","Used by securePMS and securePOS"],
+ w:["securePMS","securePOS"],
+ sc:{u:"securePAYMENT · Today",c:["Ref","Type","$"],r:[["TX-88120","Pre-auth","3,450"],["TX-88131","Sale","734"]]}},
+{k:"biz",d:"fn",n:"secureBizTalk",s:"app",dl:"Cloud",t:"E-invoicing and integrations",
+ a:"Sends the hotel's invoices to the tax authority in the format each country needs, and handles the suite's connections to outside systems. It has its own console for tenants and licences.",
+ f:["ZATCA e-invoicing for Saudi Arabia","Peppol PINT-AE for the UAE","Gulf VAT invoice formats","Interfaces to third-party systems","Tenant and licence console","Submission log and status per invoice"],
+ w:["secureFIN","securePMS"],
+ sc:{u:"secureBizTalk · Submissions",k:[["Sent today","186",""],["Rejected","1",""]],c:["Invoice","Scheme","Status"],r:[["INV-10442","Peppol PINT-AE","Accepted"],["INV-10443","Peppol PINT-AE","Accepted"],["INV-10444","ZATCA","Rejected: VAT no."]]}},
+{k:"hr",d:"pp",n:"secureHR",s:"app",dl:"Cloud · Hybrid",t:"HR and payroll",
+ a:"Human resources built around how hotels staff up: employee records, rosters, leave, payroll with WPS files, and the visa and document dates that hotel HR teams spend so much time chasing.",
+ f:["Employee records, documents and photos","Org structure and positions","Rosters, shifts, leave and attendance","Payroll and payslips with WPS bank files","Visa, permit and document expiry alerts","Training records and appraisals","Each hotel on its own database"],
+ w:["secureTIME","secureHIRE"],
+ sc:{u:"secureHR · People",k:[["Headcount","214",""],["Docs expiring (30 days)","6",""]],c:["Employee","Department","Alert"],r:[["Maria Santos","Housekeeping","Visa 22 Dec"],["Omar Khalid","Engineering",""],["Lina Park","Spa","Permit 4 Jan"]]}},
+{k:"hrop",d:"pp",n:"secureHR Operator",s:"app",dl:"Cloud",t:"Onboarding hotels to HR",
+ a:"Pegasus's console for setting up a hotel on secureHR, managing its licence and seat count.",
+ f:["Hotel onboarding","Licences and seats","Edition settings"],w:["secureHR"],
+ sc:{u:"secureHR Operator · Tenants",c:["Hotel","Seats"],r:[["Pegasus Host Resort","250"]]}},
+{k:"hire",d:"pp",n:"secureHIRE",s:"app",dl:"Cloud",t:"Recruitment with AI screening",
+ a:"Screens CVs against the job and ranks applicants, so HR spends its time interviewing the right people.",
+ f:["Job posts and applications","AI CV screening and ranking","Shortlists for hiring managers"],w:["secureHR"],
+ sc:{u:"secureHIRE · Front desk agent",c:["Applicant","Match"],r:[["N. Farouk","92%"],["J. Mensah","88%"],["R. Iyer","71%"]]}},
+{k:"time",d:"pp",n:"secureTIME",s:"app",dl:C,t:"Attendance and rosters",
+ a:"Clock-in, rosters and overtime, feeding hours straight into payroll.",
+ f:["Clock-in and clock-out","Rosters and shift swaps","Overtime and absence","Payroll feed to secureHR"],w:["secureHR"],
+ sc:{u:"secureTIME · Today",c:["Employee","In","Shift"],r:[["Maria Santos","06:58","07:00 to 15:00"],["Joseph Ade","07:04","07:00 to 15:00"]]}},
+{k:"ins",d:"ai",n:"secureINSIGHT",s:"app",dl:C,t:"Analytics and AI analyst",
+ a:"Pulls data from every app into one warehouse per hotel, so managers can ask questions in plain English and get the answer, a chart and the query behind it. It can also look things up live, and anything that would change data waits for a person to approve it.",
+ f:["Warehouse built nightly from PMS, POS, spa, loyalty and more","Questions in plain English, answered with figures and a chart","Read-only queries behind a strict guard","Forecasts and budgets from history","Live look-ups through each app","Any change it suggests is held for approval","Choice of AI model, including one that runs locally"],
+ w:["securePMS","securePOS","secureSPA","secureLOYALTY"],
+ sc:{u:"secureINSIGHT · December",k:[["Room revenue MTD","$1.82M","▲ 11.4%",1],["RevPAR","$641","▲ 7.9%",1]],c:["Segment","Revenue","Per guest"],r:[["Corporate","612k","$1,980"],["Leisure","455k","$1,475"],["OTA","371k","$1,210"]]}},
+{k:"opc",d:"it",n:"Operator Console",s:"core",dl:"Cloud",t:"Run the whole estate",
+ a:"Pegasus's console for every hotel on the platform: create a hotel, switch apps on, issue licences, choose Cloud or On-Prem, and see each property's health.",
+ f:["Create and provision hotels","Switch each app on or off per hotel","Issue and renew add-on licences","Cloud, On-Prem and Hybrid settings","Backups and restore per hotel"],
+ w:["Application Launcher"],
+ sc:{u:"Operator Console · Hotels",c:["Hotel","Edition","Apps"],r:[["Pegasus Host Resort","Enterprise","11"],["Marina Suites","Standard","5"]]}},
+{k:"launch",d:"it",n:"Application Launcher",s:"core",dl:"Cloud",t:"Every app, every hotel, one grid",
+ a:"A grid of every hotel against every app, showing whether each one is up, switched on and licensed, with one click to turn it on or renew it.",
+ f:["Live status of each app","Enable or disable per hotel","Licence status and renewal","View by app or by hotel"],w:["Operator Console"],
+ sc:{u:"Launcher · By application",c:["App","Hotels on","Status"],r:[["secureLOYALTY","6","Up"],["secureHK","4","Up"],["secureTV","2","Up"]]}},
+{k:"sso",d:"it",n:"Single sign-on",s:"core",dl:"Cloud",t:"One login for every app",
+ a:"Staff sign in once with their Microsoft account and move between suite apps without signing in again.",
+ f:["Microsoft Entra ID (OpenID Connect)","Suite federation token","Hotel branding on the sign-in page"],w:["securePMS"],sc:null},
+{k:"sync",d:"it",n:"secureSYNC",s:"core",dl:"Hybrid",t:"Keeps on-site and cloud in step",
+ a:"For hybrid hotels: the desk runs on a local server, and secureSYNC keeps the cloud copy up to date for analytics and group reporting.",
+ f:["Two-way sync","Catches up after an outage"],w:["securePMS","secureINSIGHT"],sc:null}];
+
+const APPS=P.map(p=>[p.d,p.n,p.t,p.s,p.dl,p.k]);
+const domOf=k=>DOM.find(d=>d[0]==k);
+/* stats */
+document.getElementById("stats").innerHTML=[[APPS.length,"applications"],[DOM.length,"domains"],["3","ways to deploy"]].map(([n,l])=>`<div>${n}<small>${l}</small></div>`).join("");
+/* orbit: securePMS and the apps that share its guest record and folio */
+const orbit=document.querySelector("#orbit svg"),ocap=document.getElementById("ocap"),ofig=document.getElementById("orbit");
+const LINKS=[
+ ["pos","POS","Restaurant and bar checks post straight to the room folio.",1],
+ ["hsia","HSIA","Guests sign in to Wi-Fi with their room number and surname.",0],
+ ["tv","TV","Welcome screen shows the guest's name; the TV resets at checkout.",0],
+ ["spa","SPA","Treatments and retail charge to the room.",1],
+ ["mobile","MOBILE","The front desk on a phone: arrivals, check-in, folio, room status.",2],
+ ["sign","SIGNAGE","Lobby and event screens show today's groups and functions.",0],
+ ["rest","REST","Table bookings recognise in-house guests and charge to the room.",1],
+ ["doc","DOC","Digital registration card and ID scan land on the reservation.",1],
+ ["fin","FIN","Night audit revenue and city ledger flow into the general ledger.",1],
+ ["hk","HK","Room status and housekeeping tasks stay in step with the desk.",2],
+ ["loy","LOYALTY","Stays earn points; members are recognised at booking.",2],
+ ["tap","TAP","A keycard tap checks the guest's board package at breakfast.",0],
+ ["ins","INSIGHT","Stays, rates and revenue feed the analytics warehouse.",1]];
+const RM=matchMedia("(prefers-reduced-motion: reduce)");
+let hot=null,auto=0,timer=null,user=false;
+const setHot=(k,fromUser)=>{hot=k;ofig.classList.toggle("hot",!!k);
+ orbit.querySelectorAll(".nd").forEach(n=>n.classList.toggle("on",n.dataset.k==k));
+ orbit.querySelectorAll(".ln").forEach(n=>n.classList.toggle("on",n.dataset.k==k));
+ const L=LINKS.find(l=>l[0]==k),p=L&&P.find(x=>x.k==k);
+ ocap.innerHTML=L?`<b>${esc(p?p.n:L[1])}</b>${esc(L[2])}`:`<b>securePMS</b>One guest record and one folio, shared by ${LINKS.length} apps.`};
+const cycle=()=>{if(user||RM.matches)return;setHot(LINKS[auto%LINKS.length][0]);auto++};
+const drawOrbit=()=>{const W=orbit.clientWidth,H=orbit.clientHeight-46,cx=W/2,cy=H/2+4,small=W<520,r=small?21:27,R=Math.min(W/2,H/2)-r-10;let s="";
+ s+=`<defs><radialGradient id="hg"><stop offset="0" stop-color="#3ff0c0"/><stop offset=".6" stop-color="#1fae88"/><stop offset="1" stop-color="#0d5c4b"/></radialGradient>
+ <radialGradient id="glow"><stop offset="0" stop-color="#2ed6a8" stop-opacity=".28"/><stop offset="1" stop-color="#2ed6a8" stop-opacity="0"/></radialGradient></defs>`;
+ s+=`<circle cx="${cx}" cy="${cy}" r="${R+r+8}" fill="url(#glow)"/>`;
+ s+=`<g class="orb" style="transform-origin:${cx}px ${cy}px;animation:spin 120s linear infinite"><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#263455" stroke-dasharray="3 9"/></g>`;
+ s+=`<g class="orb" style="transform-origin:${cx}px ${cy}px;animation:spin 80s linear infinite reverse"><circle cx="${cx}" cy="${cy}" r="${R*.58}" fill="none" stroke="#1e2a46" stroke-dasharray="1 6"/></g>`;
+ const pts=LINKS.map((l,i)=>{const a=-Math.PI/2+i*2*Math.PI/LINKS.length;return [l,a,cx+R*Math.cos(a),cy+R*Math.sin(a)]});
+ pts.forEach(([l,a,x,y],i)=>{const p=P.find(q=>q.k==l[0]),col=(domOf(p?p.d:"it")||[0,0,"#9fb3d6"])[2];
+  const mx=cx+(x-cx)*.5+Math.cos(a+Math.PI/2)*R*.12,my=cy+(y-cy)*.5+Math.sin(a+Math.PI/2)*R*.12,d=`M${cx} ${cy} Q${mx} ${my} ${x} ${y}`,id="op"+i;
+  s+=`<path id="${id}" class="ln" data-k="${l[0]}" d="${d}" fill="none" stroke="${col}" stroke-opacity=".32" stroke-width="1.2"/>`;
+  s+=`<path class="flow${l[3]==0?" rev":""}" d="${d}" fill="none" stroke="${col}" stroke-opacity=".7" stroke-width="1.6" style="animation-delay:-${(i*.37).toFixed(2)}s"/>`;
+  const dur=(3.2+(i%4)*.45).toFixed(2),beg=(i*.41).toFixed(2);
+  if(l[3]!=0)s+=`<circle class="pk" r="2.6" fill="${col}"><animateMotion dur="${dur}s" begin="${beg}s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#${id}"/></animateMotion></circle>`;
+  if(l[3]!=1)s+=`<circle class="pk" r="2.6" fill="#fff"><animateMotion dur="${dur}s" begin="${(+beg+1.1).toFixed(2)}s" repeatCount="indefinite"><mpath href="#${id}"/></animateMotion></circle>`});
+ s+=`<circle class="ripple" cx="${cx}" cy="${cy}" r="${small?44:56}" fill="none" stroke="#2ed6a8" stroke-width="1.5"/><circle class="ripple" style="animation-delay:1.6s" cx="${cx}" cy="${cy}" r="${small?44:56}" fill="none" stroke="#2ed6a8" stroke-width="1.5"/>`;
+ s+=`<g class="in" style="transform-origin:${cx}px ${cy}px"><circle cx="${cx}" cy="${cy}" r="${small?44:56}" fill="url(#hg)" stroke="#7ff5d4" stroke-opacity=".5"/><text x="${cx}" y="${cy-2}" text-anchor="middle" fill="#fff" style="font:700 ${small?15:19}px 'Space Grotesk',sans-serif">securePMS</text><text x="${cx}" y="${cy+16}" text-anchor="middle" fill="#d9fff2" style="font:500 ${small?9:11}px 'JetBrains Mono',monospace">guest · room · folio</text></g>`;
+ pts.forEach(([l,a,x,y],i)=>{const p=P.find(q=>q.k==l[0]),col=(domOf(p?p.d:"it")||[0,0,"#9fb3d6"])[2],fs=small?(l[1].length>5?7.5:9):(l[1].length>5?9.5:11.5);
+  s+=`<g class="nd in" data-k="${l[0]}" tabindex="0" role="button" aria-label="${esc(p?p.n:l[1])}: ${esc(l[2])}" style="animation-delay:${(.25+i*.07).toFixed(2)}s;transform-origin:${x}px ${y}px"><g class="float" style="animation-delay:-${(i*.6).toFixed(1)}s"><g class="bub">
+   <circle class="ring" cx="${x}" cy="${y}" r="${r+6}" fill="none" stroke="${col}" stroke-opacity=".5" stroke-dasharray="2 4"/>
+   <circle cx="${x}" cy="${y}" r="${r}" fill="#101a31" stroke="${col}" stroke-width="1.6"/>
+   <text x="${x}" y="${y-(small?3:5)}" text-anchor="middle" fill="#8ea0c2" style="font:500 ${small?7:8}px 'JetBrains Mono',monospace">secure</text>
+   <text x="${x}" y="${y+(small?7:9)}" text-anchor="middle" fill="${col}" style="font:700 ${fs}px 'JetBrains Mono',monospace">${l[1]}</text></g></g></g>`});
+ orbit.innerHTML=s;setHot(hot)};
+orbit.addEventListener("mouseover",e=>{const n=e.target.closest(".nd");if(n){user=true;setHot(n.dataset.k)}});
+orbit.addEventListener("mouseleave",()=>{user=false;setHot(null)});
+orbit.addEventListener("focusin",e=>{const n=e.target.closest(".nd");if(n){user=true;setHot(n.dataset.k)}});
+orbit.addEventListener("focusout",()=>{user=false});
+const goApp=k=>{if(typeof pick=="function"&&P.find(p=>p.k==k)){pick(k);document.getElementById("explore")?.scrollIntoView({behavior:RM.matches?"auto":"smooth"})}};
+orbit.addEventListener("click",e=>{const n=e.target.closest(".nd");if(n)goApp(n.dataset.k)});
+orbit.addEventListener("keydown",e=>{const n=e.target.closest(".nd");if(n&&(e.key=="Enter"||e.key==" ")){e.preventDefault();goApp(n.dataset.k)}});
+const roO=new ResizeObserver(drawOrbit);roO.observe(orbit);
+timer=setInterval(cycle,2600);setTimeout(cycle,1400);
+
+/* suite map */
+let cur="all",q="";
+const tools=document.getElementById("tools");
+tools.innerHTML=`<button class="chip" data-d="all" aria-pressed="true">All ${APPS.length}</button>`+DOM.map(d=>`<button class="chip" data-d="${d[0]}" aria-pressed="false"><span class="dot" style="background:${d[2]}"></span>${esc(d[1])}</button>`).join("")+`<input type="search" id="q" placeholder="Search apps or functions" aria-label="Search apps">`;
+const renderMap=()=>{const qq=q.toLowerCase();const html=DOM.filter(d=>cur=="all"||d[0]==cur).map(d=>{
+  const list=APPS.filter(a=>a[0]==d[0]&&(!qq||(a[1]+" "+a[2]).toLowerCase().includes(qq)));if(!list.length)return"";
+  return `<article class="dom"><header><span class="dot" style="background:${d[2]}"></span><h3>${esc(d[1])}</h3><span>${list.length}</span></header><p>${esc(d[3])}</p>`+
+  list.map(a=>`<div class="app"><b><a class="go" href="#explore" data-k="${a[5]}">${esc(a[1])}</a></b><span class="st ${S[a[3]][1]}">${S[a[3]][0]}</span><p>${esc(a[2])}</p><div class="tags" hidden><span class="tag">${esc(a[4])}</span></div></div>`).join("")+`</article>`}).join("");
+ document.getElementById("doms").innerHTML=html||`<div class="empty">No app matches “${esc(q)}”. Try a function such as folio, payroll or keycard.</div>`};
+tools.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=b.dataset.d;tools.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c==b));renderMap()});
+document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim();renderMap()});
+renderMap();
+/* explorer */
+const xl=document.getElementById("xlist"),xd=document.getElementById("xd"),xs=document.getElementById("xsel");
+xl.innerHTML=DOM.map(d=>`<h4><span class="dot" style="background:${d[2]}"></span>${esc(d[1])}</h4>`+P.filter(p=>p.d==d[0]).map(p=>`<button data-k="${p.k}">${esc(p.n)}</button>`).join("")).join("");
+xs.innerHTML=DOM.map(d=>`<optgroup label="${esc(d[1])}">`+P.filter(p=>p.d==d[0]).map(p=>`<option value="${p.k}">${esc(p.n)}</option>`).join("")+`</optgroup>`).join("");
+const byName=n=>P.find(p=>p.n==n);
+const mini=sc=>{if(!sc)return `<div class="noscreen">No sample screen for this one yet.</div>`;
+ return `<div class="screen mini"><div class="chrome"><i></i><i></i><i></i><span>${esc(sc.u)}</span></div><div class="sbody">`+
+ (sc.k?`<div class="kpis">${sc.k.map(k=>`<div class="kpi"><small>${esc(k[0])}</small><div>${esc(k[1])}</div>${k[2]?`<em class="${k[3]?"up":"dn"}">${esc(k[2])}</em>`:""}</div>`).join("")}</div>`:"")+
+ `<table><thead><tr>${sc.c.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${sc.r.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`};
+const pick=k=>{const p=P.find(x=>x.k==k)||P[0],d=domOf(p.d);
+ xl.querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.k==p.k));xs.value=p.k;
+ xd.style.setProperty("--c",d[2]);
+ xd.innerHTML=`<div class="xh"><span class="xb" style="background:${d[2]}">${esc(p.n.replace(/^secure/,"")[0])}</span><div><h3>${esc(p.n)}</h3><p>${esc(p.t)}</p></div></div>
+ <div class="xmeta"><span class="pill" style="background:${d[2]}22;color:${d[2]}">${esc(d[1])}</span><span class="pill p-b">${S[p.s][0]}</span><span class="tag">${esc(p.dl)}</span></div>
+ <p class="about">${esc(p.a)}</p>
+ <div class="xcols"><div>${p.f.length?`<div class="lbl">What it does</div><ul class="xf">${p.f.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+ ${p.w.length?`<div class="lbl">Works with</div><div class="xw">${p.w.map(n=>byName(n)?`<button data-k="${byName(n).k}">${esc(n)}</button>`:"").join("")}</div>`:""}
+ ${p.more?`<a class="more" href="${p.more}">Open the full ${esc(p.n)} document →</a>`:""}</div>
+ <div><div class="lbl">Sample screen</div>${mini(p.sc)}</div></div>`};
+xl.addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(b.dataset.k)});
+xs.addEventListener("change",()=>pick(xs.value));
+xd.addEventListener("click",e=>{const b=e.target.closest(".xw button");if(b)pick(b.dataset.k)});
+document.getElementById("doms").addEventListener("click",e=>{const a=e.target.closest("a.go");if(a)pick(a.dataset.k)});
+pick("pms");
+/* dashboards */
+const kpi=(l,v,c,up)=>`<div class="kpi"><small>${l}</small><div>${v}</div><em class="${up?"up":"dn"}">${c}</em></div>`;
+const hb=(l,p,col,v)=>`<div class="hb"><span>${l}</span><div class="tr"><i style="width:${p}%;background:${col}"></i></div><span>${v}</span></div>`;
+const row=(a,b,c,cls)=>`<div class="row"><div>${a}<small>${b}</small></div><small>${c[0]}</small><span class="pill ${cls}">${c[1]}</span></div>`;
+const SCR={
+ today:{t:"Front desk today",u:"phs.securehotelsystems.com · securePMS · Today",h:()=>`
+  <div class="kpis">${kpi("Occupancy tonight","87%","▲ 4 pts vs yesterday",1)}${kpi("Arrivals","42","11 checked in",1)}${kpi("Departures","38","27 checked out",1)}${kpi("Rooms ready","19 of 31","12 waiting on HK",0)}${kpi("Open balances","$4,210","3 folios",0)}</div>
+  <div class="g2"><div class="pnl"><h3>Arrivals, Next Three Hours</h3>
+   ${row("A. Rahman","Suite 1204 · BAR flex · 3 nights",["14:00","VIP"],"p-a")}
+   ${row("Orbit Events group","14 rooms · block ORB26",["14:30","Group"],"p-b")}
+   ${row("M. Haddad","Deluxe 318 · reg card pre-signed",["15:00","secureDOC"],"p-t")}
+   ${row("J. Okafor","Deluxe 402 · room dirty",["15:30","Waiting HK"],"p-r")}
+   ${row("S. Nair","Suite 1501 · Gold member",["16:00","Loyalty"],"p-p")}</div>
+   <div class="pnl"><h3>Room Status, Live from secureHK</h3>
+   ${hb("Clean",48,"#2ed6a8","86")}${hb("Inspected",22,"#5b9bff","40")}${hb("Dirty",17,"#e6a93e","31")}${hb("Out of order",3,"#f2706e","5")}
+   <div class="ask" style="margin-top:10px"><b>Next action</b><p>Room 402 is next on Maria's board. Estimated ready 15:10, before Mr Okafor's ETA.</p></div></div></div>`},
+ insight:{t:"Revenue analytics",u:"insight.securehotelsystems.com · secureINSIGHT · December",h:()=>`
+  <div class="kpis">${kpi("Room revenue MTD","$1.82M","▲ 11.4% vs Nov",1)}${kpi("RevPAR","$641","▲ 7.9%",1)}${kpi("ADR","$742","▲ 4.0%",1)}${kpi("F&B per guest","$148","▼ 1.8%",0)}${kpi("Forecast, month end","$2.64M","92% of budget",1)}</div>
+  <div class="g2"><div class="pnl"><h3>RevPAR, Last 30 Days Against the Same Days Last Year ($)</h3><div class="chart" id="rv"><svg></svg></div>
+   <div class="legend"><span><span class="dot" style="background:#2ed6a8"></span>This year</span><span><span class="dot" style="background:#5b7096"></span>Last year</span></div></div>
+   <div class="pnl"><h3>Room Revenue by Segment</h3>${hb("Corporate",100,"#e6a93e","612k")}${hb("Leisure",74,"#e6a93e","455k")}${hb("OTA",61,"#e6a93e","371k")}${hb("Groups",41,"#e6a93e","251k")}${hb("Government",22,"#e6a93e","131k")}</div></div>
+  <div class="ask"><b>Asked:</b> Why did RevPAR dip on the 18th?<p>Occupancy fell 9 points while ADR held. The drop is all Groups: the Orbit block released 22 rooms on the 16th and OTA did not backfill at the BAR rate. Recommend opening an OTA promotion for the 26th, where the same pattern is forming.</p>
+  <code>SELECT d.date, s.segment, SUM(f.room_nights) FROM fact_room f JOIN dim_date d USING (date_key) JOIN dim_segment s USING (segment_key) WHERE d.date BETWEEN '2026-12-14' AND '2026-12-20' GROUP BY 1,2;</code></div>`,
+  after:()=>{const s=document.querySelector("#rv svg");const ty=[548,560,571,602,644,690,702,588,575,580,611,652,701,716,596,583,571,560,612,668,705,724,640,622,630,651,688,731,748,661],ly=ty.map((v,i)=>v*0.93+Math.sin(i*1.7)*14);
+   const draw=()=>{const W=s.clientWidth,H=s.clientHeight,p={l:W<520?8:44,r:8,t:10,b:24},mn=480,mx=780,x=i=>p.l+i*(W-p.l-p.r)/29,y=v=>p.t+(mx-v)/(mx-mn)*(H-p.t-p.b);
+    const path=a=>a.map((v,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)).join("");let g="";
+    [500,600,700].forEach(v=>{g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${y(v)}" y2="${y(v)}" stroke="#1e2a46"/>`+(W<520?"":`<text x="${p.l-8}" y="${y(v)+4}" text-anchor="end" fill="#8193b2" style="font:12px 'JetBrains Mono'">${v}</text>`)});
+    g+=`<path d="${path(ly)}" fill="none" stroke="#5b7096" stroke-width="2" stroke-dasharray="4 4"/><path d="${path(ty)}" fill="none" stroke="#2ed6a8" stroke-width="2.5"/>`;
+    g+=`<circle cx="${x(17)}" cy="${y(ty[17])}" r="5" fill="#f2706e"/><text x="${x(17)}" y="${H-6}" text-anchor="middle" fill="#f2706e" style="font:12px 'JetBrains Mono'">18th</text>`;
+    s.innerHTML=g};const roR=new ResizeObserver(draw);roR.observe(s)}},
+ hk:{t:"Housekeeping board",u:"hk.securehotelsystems.com · secureHK · Floor 3 and 4",h:()=>{
+  const ST={c:["Clean","#2ed6a8"],i:["Inspected","#5b9bff"],d:["Dirty","#e6a93e"],o:["Out of order","#f2706e"],n:["Occupied","#5e6f8f"],x:["DND","#a78bfa"]};
+  const L="ddcinnicddnxcioidcnndcciidndcnxicddcin";const who=["Maria","Joseph","Aisha","Ken"];
+  const rooms=[...L].map((c,i)=>{const no=(i<19?301+i:401+i-19);return `<div class="rm" style="background:${ST[c][1]}22;border-color:${ST[c][1]}66;color:${ST[c][1]}">${no}<small>${c=="d"?who[i%4]:ST[c][0]}</small></div>`}).join("");
+  return `<div class="kpis">${kpi("Rooms to clean","31","12 checkouts due",0)}${kpi("Cleaned so far","58","▲ on pace",1)}${kpi("Average clean","27 min","▼ 3 min vs last week",1)}${kpi("Awaiting inspection","9","2 VIP arrivals",0)}</div>
+  <div class="g2"><div class="pnl"><h3>Rooms by Status</h3><div class="rooms">${rooms}</div><div class="legend">${Object.values(ST).map(s=>`<span><span class="dot" style="background:${s[1]}"></span>${s[0]}</span>`).join("")}</div></div>
+  <div class="pnl"><h3>Attendant Progress, Credits Done of Assigned</h3>${hb("Maria",78,"#2ed6a8","11/14")}${hb("Joseph",64,"#2ed6a8","9/14")}${hb("Aisha",85,"#2ed6a8","12/14")}${hb("Ken",50,"#e6a93e","7/14")}
+  <div class="ask"><b>Linked work</b><p>Room 312 out of order, AC fault. Work order WO-2291 raised in secureASSET, engineer assigned, back in service 17:00.</p></div></div></div>`}},
+ loyalty:{t:"Loyalty",u:"loyalty.securehotelsystems.com · secureLOYALTY · Programme",h:()=>`
+  <div class="kpis">${kpi("Active members","12,480","▲ 412 this month",1)}${kpi("Member room nights","38%","▲ 2.1 pts",1)}${kpi("Points earned MTD","4.1M","rooms, dining, spa",1)}${kpi("Redemption rate","22%","▼ 1.3 pts",0)}</div>
+  <div class="g2"><div class="pnl"><h3>Where Members Earn This Month (Points)</h3>${hb("Rooms",100,"#5b9bff","2.46M")}${hb("Dining",42,"#e6a93e","1.03M")}${hb("Spa",18,"#a78bfa","0.45M")}${hb("Bars and lounge",7,"#2ed6a8","0.16M")}
+   <h3 style="margin-top:16px">Members by Tier</h3>${hb("Blue",100,"#5b9bff","8,210")}${hb("Silver",36,"#c6d2e6","2,960")}${hb("Gold",14,"#e6a93e","1,120")}${hb("Platinum",2,"#2ed6a8","190")}</div>
+   <div class="pnl"><div class="mcard"><small style="color:#c6d2e6">Gold member · since 2023</small><div class="n">Sanjay Nair</div><div class="pts">48,620 pts</div><small style="color:#c6d2e6">11,380 points to Platinum</small></div>
+   <h3 style="margin-top:14px">Recent Activity</h3>${row("Stay, Suite 1501","3 nights",["+9,600","Rooms"],"p-b")}${row("Dinner at Saffron","$640",["+1,280","Dining"],"p-a")}${row("Signature massage","$520",["+1,040","Spa"],"p-p")}${row("Redeemed late checkout","",["−2,000","Reward"],"p-t")}</div></div>`}};
+const tabs=document.getElementById("tabs");
+tabs.innerHTML=Object.entries(SCR).map(([k,v],i)=>`<button class="tab" role="tab" data-k="${k}" aria-selected="${!i}">${v.t}</button>`).join("");
+const show=k=>{const v=SCR[k];document.getElementById("url").textContent=v.u;document.getElementById("scr").innerHTML=v.h();v.after&&v.after();
+ tabs.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.k==k));try{localStorage.setItem("ss_tab",k)}catch(e){}};
+tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)show(b.dataset.k)});
+tabs.addEventListener("keydown",e=>{const ks=Object.keys(SCR),i=ks.indexOf(tabs.querySelector('[aria-selected=true]').dataset.k);if(e.key=="ArrowRight"||e.key=="ArrowLeft"){const n=ks[(i+(e.key=="ArrowRight"?1:ks.length-1))%ks.length];show(n);tabs.querySelector(`[data-k=${n}]`).focus()}});
+let st="today";try{const s=localStorage.getItem("ss_tab");if(SCR[s])st=s}catch(e){}show(st);
+/* platform */
+document.getElementById("layers").innerHTML=[
+ ["Layer 1","Access and identity","nginx front door per hotel domain, wildcard TLS, Entra ID sign-on and the operator console."],
+ ["Layer 2","Control plane","securePMS with POS, FIN and HSIA inside one application, chosen per hotel by host name."],
+ ["Layer 3","Suite services","Each separate app runs as its own service with its own database per hotel, joined by shared guest, room and folio keys."],
+ ["Layer 4","Data and intelligence","PostgreSQL database per tenant, per-hotel backups, and the secureINSIGHT warehouse reading every product."]]
+ .map(l=>`<div class="layer"><span class="k">${l[0]}</span><h3>${l[1]}</h3><p>${l[2]}</p></div>`).join("");
+/* docs */
+const A="https://claude.ai/artifact/";
+document.getElementById("lib").innerHTML=[
+ ["secureSuite Platform Brochure","Architecture, hybrid, all products, Insight AI","K2471M7m6wKyAstRod2cqN"],
+ ["securePMS Platform deck","Base deck and style reference","VdXaT2XLZfsWWjfPLo91tx"],
+ ["Pegasus vs Industry Leaders","Competitive comparison","3ViG6i8i7PcujK7U3WbzXt"],
+ ["Suite Gap Analysis","Capability gaps across the suite","9Suzzp5Ae5GvpKHRrfSgg6"],
+ ["securePOS Brochure","Lead document of the full 14-document POS set","UqJnFcFeNywJH7z4twjNpA"],
+ ["secureDOC Brochure","Lead document of the full DOC set","7kVjaSUCSKjzYQMWb7iVd8"],
+ ["securePMS Brochure","Full product brochure","5jhv7ckTWrw8S4Sy3hwTNS"],
+ ["securePMS Sales Deck","16-slide presentation","WS7Qnpfzm92h6GXW1CGjjA"],
+ ["securePMS Handout","Two-page leave-behind","4QyLCZ7Zs25aHxWpNzAwNC"],
+ ["securePMS User Guide","14-chapter staff manual","NQWEQcPYJVhmFq776fhs4w"],
+ ["securePMS System Requirements","PCs, network, server, email","N58bZucxxLwnsMrbXfqdsE"],
+ ["securePMS Installation Guide","On-Prem and Hybrid install","SUUAB9FYUNsNLVgeyQ3hgd"],
+ ["securePMS Knowledge Base","11 problem-and-fix articles","SEhteDrQ3vPioFGsxKMNHC"],
+ ["securePMS Change Log","Releases Nov to Dec 2026","AydZt3hCAeeBFCPysUH9bY"],
+ ["securePMS Functional Design","46 functions with rules","FrSMtAeXPgFn4aznEUUUSh"],
+ ["securePMS Diagrams","10 flow and architecture diagrams","L95T1RRrYTNxcBWA9uKn9j"],
+ ["securePMS Technical Design","Architecture, tenancy, security, sync","4bo547s7UjoGMXrw1EREFe"],
+ ["securePMS Database Layout","All 138 tables and columns","Hy7gtYfyaXTK84vwFaqgKk"],
+ ["securePMS API Reference","REST API, webhooks, mobile API","MnRcaQh6ae6FyL29pfP19c"],
+ ["securePMS Code Layout","Repository map for developers","FC7YCAauZWF2JiUEZ8GWCF"],
+ ["secureFIN Brochure","Full product brochure","JAaXSructXHFc9RNvroKDt"],
+ ["secureFIN Sales Deck","14-slide presentation","6zwX724vzz9gY2YrYkkPQG"],
+ ["secureFIN Handout","Two-page leave-behind","1QzRiM3bMXmF1Rx8z3qQNs"],
+ ["secureFIN User Guide","13-chapter finance office manual","5F1JF9Y4G4Yz3yhpjGCG4g"],
+ ["secureFIN Functional Design","57 numbered functions and rules","AzowCPnbZBfLKiEpd2BQVy"],
+ ["secureFIN Knowledge Base","10 problem-and-fix articles","BPYS8RMdNHCocFQTDetFj4"],
+ ["secureFIN System Requirements","PCs, server, network, feeds","3EzxKsAH7epJgTx7JvsY7z"],
+ ["secureFIN Installation Guide","Activation to first close","BZ1rMbgMgjsWAg54LfNEFE"],
+ ["secureFIN Diagrams","8 flow diagrams","YYHQGMRbPQVWxAbpPVxWkp"],
+ ["secureFIN Change Log","December 2026 releases","SuojZ44BA9Ddnc84a5BP3Q"],
+ ["secureFIN Technical Design","Engine, roles, feeds, deployment","Hoy74PD7wmh65q66kx1Qie"],
+ ["secureFIN Database Layout","All 84 tables and columns","XAgN2pCdPydXETWu6S29VP"],
+ ["secureFIN API Reference","380 routes with examples","VKZb2dCgRdmZMNZ8gkWDmZ"],
+ ["secureFIN Code Layout","Repository map for developers","A939QGcJ9QLPTWrfrrUD12"],
+ ["secureINSIGHT Brochure","Full product brochure","GMkbrkyxJQA7cbLtebcpFr"],
+ ["secureINSIGHT Sales Deck","Presentation","EmoWDFwPLBRQvD3x7g1pC4"],
+ ["secureINSIGHT Handout","Two-page leave-behind","U1kxgxNrodnZnFjAJyPWag"],
+ ["secureINSIGHT User Guide","9-chapter manual","8dYn6BLF84CgCu6MDK2uAu"],
+ ["secureINSIGHT Functional Design","Numbered functions and rules","6Y1irZygwyZJ8gd23W4H1b"],
+ ["secureINSIGHT Knowledge Base","8 problem-and-fix articles","5BLwHqTFuJXxiHA8AC5NZh"],
+ ["secureINSIGHT System Requirements","Server, model, network","6xRKLMohN5yTdAAoPRPtGs"],
+ ["secureINSIGHT Installation Guide","Service, warehouse, sources","53jtijVdipbXA8zYjcbK96"],
+ ["secureINSIGHT Diagrams","5 flow diagrams","XvbwxFmFfyNmPmtsmufNVW"],
+ ["secureINSIGHT Change Log","Nov to Dec 2026","Ehxz3h8XNXrnbSHiaokJAP"],
+ ["secureINSIGHT Technical Design","Warehouse, guard, tenancy","2pGZto7biL4H3FRkDjnBGk"],
+ ["secureINSIGHT Database Layout","Star schema, 16 tables","3EazD46HiqWkSGPYyi36Mr"],
+ ["secureINSIGHT API Reference","Ask, forecast, agent, sync","5x5GrsLF1eBZdKvBtDaaUS"],
+ ["secureINSIGHT Code Layout","Repository map","VMR1Au6BG9vgPF8hBhfKt7"],
+ ["secureHK Brochure","Product brochure with screens","R5n3g9eNefHdFRMVrG9H6i"],
+ ["secureHK Sales Deck","16:9 presentation","6Z2hJp7e5Vh3j8rbfNmCRV"],
+ ["secureHK Handout","One-page summary","9j61eNoRjPnZVeCvos3zwM"],
+ ["secureHK User Guide","Desk, cleaner and supervisor apps","WzcTUyoYuEDL3HvpALVFX8"],
+ ["secureHK Functional Design","Requirements and rules","XnW8hhkbLL6SiA6FxebtmZ"],
+ ["secureHK Knowledge Base","Fixes for common problems","QgNV5Vy4JPfL5izHHM1p2T"],
+ ["secureHK System Requirements","Servers, devices, PMS","BZrfeyvwNfrnKSmV8aRCTz"],
+ ["secureHK Installation Guide","Setup and PMS connection","3N5Adxpo8T5FK7N7dFTVdp"],
+ ["secureHK Diagrams","Sync, cleaning and requests","Cz97FKsh7PBDGYrQwaJz1p"],
+ ["secureHK Change Log","Release history","PiEEvdJct6xgeLp5kgofxh"],
+ ["secureHK Technical Design","Sync engine, voice, security","H6fyJdShESJQtGbJ6XaFRo"],
+ ["secureHK Database Layout","18 tables","3eKALPExHjPyPyN4pLodQH"],
+ ["secureHK API Reference","Every endpoint","5gk1VGjBJUrKzzGeUyYgZv"],
+ ["secureHK Code Layout","Repository map","TSdt5V8XHLENDM89RPLMUX"],
+ ["secureLOYALTY Brochure","Product brochure with screens","N1JMMpRh6qD6e9wLnUa2nh"],
+ ["secureLOYALTY Sales Deck","16:9 presentation","7ZiBuNm8rgqPkXXVbtsKNG"],
+ ["secureLOYALTY Handout","One-page summary","JVg7ELheoN9KK4w2NkcfAF"],
+ ["secureLOYALTY User Guide","The loyalty console","MMrvPb6KojMK393xFCy7Q3"],
+ ["secureLOYALTY Functional Design","Requirements and rules","ET3kzg3B8FBHSF3ZiiRapn"],
+ ["secureLOYALTY Knowledge Base","Fixes for common problems","QpqRpwccF5UtkRH6hG1afC"],
+ ["secureLOYALTY System Requirements","Servers and network","KMKKZiWwXMuurD7H84U45N"],
+ ["secureLOYALTY Installation Guide","Setup and product keys","Hi74rE5KB7ehdrvJCFvkr2"],
+ ["secureLOYALTY Diagrams","Ledger, earning, expiry","Ceu8JEXix5TD3t58XsF5F4"],
+ ["secureLOYALTY Change Log","Release history","HBErYvrQ8ygmXywvMaSS8W"],
+ ["secureLOYALTY Technical Design","Ledger, engine, security","YKkLFkWik9HT23xoBtKGR4"],
+ ["secureLOYALTY Database Layout","38 tables","5CMyNaA9ezSyYr7t6FZ41x"],
+ ["secureLOYALTY API Reference","Three faces, one ledger","6wcszmB1c9qtfqsZrNieb1"],
+ ["secureLOYALTY Code Layout","Repository map","WAashS51UUC2f9CosQBAmf"],
+ ["secureREST Brochure","Brochure with real screens","SsxrmXS9t8P127E91vtBpZ"],
+ ["secureREST Sales Deck","16:9 presentation","Q1BPX59L4Bmg7cqZZb8E8Y"],
+ ["secureREST Handout","One-page summary","CTG1Cd3BrZq5JqGyvbRMn5"],
+ ["secureREST User Guide","Host stand and manager","2MifVXFbCXTK69uEAWcRNo"],
+ ["secureREST Functional Design","Requirements and rules","5NZ7w8qcR994ESbnc5aQAF"],
+ ["secureREST Knowledge Base","Fixes for common problems","HZxPzc42Zpbvz6xwkZg6N7"],
+ ["secureREST System Requirements","Servers and network","BWPJeTZj1xbyxC4bNnAoBF"],
+ ["secureREST Installation Guide","Outlets, staff, interfaces","9hmhzZBv9HgYi8iBL7xfVF"],
+ ["secureREST Diagrams","Booking, waitlist, guarantee","1K2h8Z8FD2fLxReVgJwfJH"],
+ ["secureREST Change Log","Release history","L2iRSD3gAQqgbEmvuDT8ux"],
+ ["secureREST Technical Design","Tables, bills, money","NY8PC53gzbrstFPmLnoUk3"],
+ ["secureREST Database Layout","50 tables","Fw6u3NH1zCnjLEEHhECbqH"],
+ ["secureREST API Reference","Staff, channel, guest pages","SwFcZqZHLtX88NqZcyN7Xi"],
+ ["secureREST Code Layout","Repository map","HGrPbvE2bpVfzggnPxFsHy"],
+ ["secureTAP Brochure","Keycard check at outlet doors","1WqU41PGfrzumCakUKWYe7"],
+ ["secureTAP Sales Deck","16:9 presentation","GD7CbVGNzSdPEFqBYGuWFu"],
+ ["secureTAP Handout","One-page summary","JPgUocWf3wsRU8YH4PEK53"],
+ ["secureTAP User Guide","Door staff and front office","SpgezvGaTtxjS5rB2UDPzX"],
+ ["secureTAP Functional Design","Requirements and rules","MJ11TLJCi7EAGpzyF7pf2U"],
+ ["secureTAP Knowledge Base","Fixes for common problems","SifBw19ZKT8CSJwP94DeUE"],
+ ["secureTAP System Requirements","Servers, phones, locks","JbT7zc2PwJbr8XV58tRnbT"],
+ ["secureTAP Installation Guide","PMS, locks, readers","FbfuhHyJggrSemWdsU9TiU"],
+ ["secureTAP Diagrams","Checks, cards, vendors","F6f8cPSEgyAHRwemsHMxQ5"],
+ ["secureTAP Change Log","Release history","KuTPMXgbSrQ4q5Rth9AoV1"],
+ ["secureTAP Technical Design","Verdict, PMS, lock drivers","6sQECBDZ27AVPQvDPApgdb"],
+ ["secureTAP Database Layout","14 tables","3ZmUqPRqVCnQ2m9rfL6tu5"],
+ ["secureTAP API Reference","Staff and reader routes","55N95XccG7UGo44ZSmiENz"],
+ ["secureTAP Code Layout","Repository map","T97SFnEApaiKvPgdDNEc5o"],
+ ["secureSPA Brochure","Brochure with real screens","6ebawGE6UueeBgJXLDXgTV"],
+ ["secureSPA Sales Deck","16:9 presentation","HqV3hk4DfADhq69kTxS5r8"],
+ ["secureSPA Handout","One-page summary","L3QfYMnH2KAJNnZdzSUNCm"],
+ ["secureSPA User Guide","Step-by-step user guide","7pGgUskuDR7u4qd9j25onq"],
+ ["secureSPA Functional Design","Requirements and rules","3TgZr26rbkn1LCjqTmr4uc"],
+ ["secureSPA Knowledge Base","Fixes for common problems","C6TBXjZcVxAxa4fkoqCo5C"],
+ ["secureSPA System Requirements","Servers and network","7aqj3GBqaUZMcjs1ouoyCB"],
+ ["secureSPA Installation Guide","Setup and connections","NYVmGbTWxkGGM2ogTGeJeB"],
+ ["secureSPA Diagrams","Flows and architecture","2aoRsS5iGY653tCUX4YLN6"],
+ ["secureSPA Change Log","Release history","J7czVQU66wQzrAh5WceRe3"],
+ ["secureSPA Technical Design","Design and security","VNz7GyVSrcdDFwHH7gHrF5"],
+ ["secureSPA Database Layout","Every table","SKgTzch7RiNCyaqxZfkeMv"],
+ ["secureSPA API Reference","Every endpoint","LRdXFwT7BHHBH2cU6t7eYY"],
+ ["secureSPA Code Layout","Repository map","RSYBm13GMz8EEtbiUf8UVc"],
+ ["secureHSIA Brochure","Product brochure","27DqonsQE3Um6QuPitRRi5"],
+ ["secureHSIA Sales Deck","16:9 presentation","EhHpTjAMV1a6LEL4h9P7Ym"],
+ ["secureHSIA Handout","One-page summary","HDU8uRUuA9fCjQc67Yf1kM"],
+ ["secureHSIA User Guide","Step-by-step user guide","TgL5mzn2VXd9NtZRM7iKwN"],
+ ["secureHSIA Functional Design","Requirements and rules","GpV2ndhJwq4P9UZhYVWvuw"],
+ ["secureHSIA Knowledge Base","Fixes for common problems","RRBrdcPCyQ5Q7mgWoQk541"],
+ ["secureHSIA System Requirements","Servers and network","6masoqfmzDqcjXPtAUcypH"],
+ ["secureHSIA Installation Guide","Setup and connections","BpfHk5RwJTSSTiE6Xa9Cqa"],
+ ["secureHSIA Diagrams","Flows and architecture","PsrkJNTGpSBcU8Qg4Rhe4z"],
+ ["secureHSIA Change Log","Release history","QtyAkzxddk2sHGQGqWUSbL"],
+ ["secureHSIA Technical Design","Design and security","CBTEauqYugNom4s3wfQzai"],
+ ["secureHSIA Database Layout","Every table","WAAtVWzyLibj7oV6Ke6vef"],
+ ["secureHSIA API Reference","Every endpoint","V2gBeFDDyBJCDVs1hkAeBZ"],
+ ["secureHSIA Code Layout","Repository map","BX9JLeZ3yWBqzAwjm4bYHj"],
+ ["secureASSET Brochure","Brochure with real screens","Kuh5shmBJqB29S8kjoYtpR"],
+ ["secureASSET Sales Deck","16:9 presentation","7TxfgSzi8pfbQMYM49XwZ3"],
+ ["secureASSET Handout","One-page summary","RHwJ9pVvLGcGZ828Ygzfax"],
+ ["secureASSET User Guide","Step-by-step user guide","L8QXmMkeM4VrvLzHSdkWn1"],
+ ["secureASSET Functional Design","Requirements and rules","Svx7BtcA9AqMa7D7NkfDzZ"],
+ ["secureASSET Knowledge Base","Fixes for common problems","VxSg55rLWCiBHNbDi1ELgw"],
+ ["secureASSET System Requirements","Servers and network","8XpbbAawu9QDeqC5NbxTHe"],
+ ["secureASSET Installation Guide","Setup and connections","AvXVM2JLVTtNY9bgFKreYS"],
+ ["secureASSET Diagrams","Flows and architecture","YYv8AK1Hyb4Ez286GV6Mqo"],
+ ["secureASSET Change Log","Release history","Pd64gaS33CDhMxxnoqb1JR"],
+ ["secureASSET Technical Design","Design and security","LtFMDVGRGMNL8AY5vnp7HW"],
+ ["secureASSET Database Layout","49 tables","NqSemDmrKgswmSiAoJqCKC"],
+ ["secureASSET API Reference","159 routes","EQdqYa7uA542Fui6jYRxVt"],
+ ["secureASSET Code Layout","Repository map","7SZiT9VWgDBwjWW45tmbWu"],
+ ["secureSIGNAGE Brochure","Brochure with real screens","Pckau7D6tt3JBFu47D7Te8"],
+ ["secureSIGNAGE Sales Deck","16:9 presentation","XScFd5Zir1npqBEtcH8pUC"],
+ ["secureSIGNAGE Handout","One-page summary","RgEdVFK7D8V15MyLgy27NN"],
+ ["secureSIGNAGE User Guide","Step-by-step user guide","X3WAcLoXxkt15Ve9skrMkw"],
+ ["secureSIGNAGE Functional Design","Requirements and rules","QXvuxEXYvMPh6PLGTkypbS"],
+ ["secureSIGNAGE Knowledge Base","Fixes for common problems","S8b74uspUL8NY6BzcUE9q2"],
+ ["secureSIGNAGE System Requirements","Servers and network","MHwiy5P8iXQTW3u8js7urp"],
+ ["secureSIGNAGE Installation Guide","Setup and connections","8x8oH9S1Lo5QiRsVXsTsaq"],
+ ["secureSIGNAGE Diagrams","Flows and architecture","NeTVhHGH1wjEdAKktxm2eW"],
+ ["secureSIGNAGE Change Log","Release history","WTcSjj51FXS6d26WBpePrL"],
+ ["secureSIGNAGE Technical Design","Design and security","AqNACERwJrPwcy2h81DfGU"],
+ ["secureSIGNAGE Database Layout","17 tables","EA9DPBTcteYsJzxqeQsZWq"],
+ ["secureSIGNAGE API Reference","78 routes","QHSGU8jNQ9tVLdzk3S8Mzs"],
+ ["secureSIGNAGE Code Layout","Repository map","EwK1SGZ7HUPk7ZvXiYY7Eq"],
+ ["secureTV Brochure","Product brochure","Hbp2YH6SYs428KqW2AnUh4"],
+ ["secureTV Sales Deck","16:9 presentation","Jsf5sAMNjoYg99qjarsob1"],
+ ["secureTV Handout","One-page summary","WAs7T6LtaM3iPKM6Kr4a48"],
+ ["secureTV User Guide","Step-by-step user guide","L4vdXYNVaBwxALvTNxitKH"],
+ ["secureTV Functional Design","Requirements and rules","WTWFgRYBAW8JXSMdhXEi7R"],
+ ["secureTV Knowledge Base","Fixes for common problems","6nGzt3eWxiXpwZyuSMmDhJ"],
+ ["secureTV System Requirements","Servers and network","BgWzNn84uYAzCFSQ1BWYxY"],
+ ["secureTV Installation Guide","Setup and connections","NxJbvUPB7FW1LV5Axhbip2"],
+ ["secureTV Diagrams","Flows and architecture","9MNqoqjHeshXYoCnw5jvj6"],
+ ["secureTV Change Log","Release history","RnnwGABBFoA4G8D21BUJgT"],
+ ["secureTV Technical Design","Design and security","KtFZJGojRsLvPEAnSAGbPN"],
+ ["secureTV Database Layout","24 tables","N5N5paqJ3kJhCCypkQDsf9"],
+ ["secureTV API Reference","140 routes","YWPcBDCrwydn9uCcwPnMUN"],
+ ["secureTV Code Layout","Repository map","WsX2XkwqfcifZQS5NPUvdp"],
+ ["secureHR Brochure","Product brochure","KKFvd1WxaL2jPi3DmZBTpD"],
+ ["secureHR Sales Deck","16:9 presentation","66cZ7LWqsdDkSMTNgLJSxf"],
+ ["secureHR Handout","One-page summary","XnxDqxLBUo5kUd22gCmp4e"],
+ ["secureHR User Guide","Step-by-step user guide","93yftDWLJR6YgCeJyvxzep"],
+ ["secureHR Functional Design","Requirements and rules","DyvbGZoc4t4kqepKcBXtp3"],
+ ["secureHR Knowledge Base","Fixes for common problems","GbaP3EEQ4KTDmSbcGzExqY"],
+ ["secureHR System Requirements","Servers and network","FHnk8QLawxtkD9z16m5yQy"],
+ ["secureHR Installation Guide","Setup and connections","KvXbWoekWiWGUp7xX7fxQ5"],
+ ["secureHR Diagrams","Flows and architecture","CbZTu7AhBGYKkhnxvpYdXm"],
+ ["secureHR Change Log","Release history","7Y41XtjzmjGUSWHDXUzLgr"],
+ ["secureHR Technical Design","Design and security","1YrWK6pPfWFGE6Ff3ZL5uX"],
+ ["secureHR Database Layout","69 models","MB5rZQZBPwJYCwbnWrAi9z"],
+ ["secureHR API Reference","247 handlers","5M4U7WUxv3CPd4wWdSpVeQ"],
+ ["secureHR Code Layout","Repository map","2xkvoxF9Qk5X9WeCEuoeZX"],
+ ["secureSuite Sales Deck","Whole-suite presentation","MdhiZ5YszTL1LSFJn62EhC"],
+ ["secureSuite Training Programme","14 courses, 13 roles","3errPEauR4SPyqfzQRYqW3"],
+ ["secureSuite Acceptance Test Pack","UAT scripts with Pass/Fail","79XmM1mpctjKJJMmiJPHUu"],
+ ["securePMS Mobile","Staff mobile app","KAnxQ5t96nDjtTc9u89gvp"],
+ ["New-Hotel Deployment Guide","Estate operations","GKDUQKz5PNzRu29TyrmdTD"],
+ ["Operations Runbook","Estate operations","LeBQqiecFmr9xjD69y2w6x"],
+ ["Go-Live Checklist","Estate operations","WyeVQGPvvBzgv1acGWUSKG"]]
+ .map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><a href="${A+r[2]}">Open</a></td></tr>`).join("");
+document.getElementById("cov").innerHTML=[["securePOS",14],["secureDOC",14],["secureBizTalk",3],["securePMS",14],["secureFIN",14],["secureINSIGHT",14],["secureHK",14],["secureLOYALTY",14],["secureSPA",14],["secureREST",14],["secureTAP",14],["secureHSIA",14],["secureASSET",14],["secureSIGNAGE",14],["secureTV",14],["secureHR",14]]
+ .map(([n,c])=>`<div class="cv"><b>${n}</b><div class="meter"><i style="width:${c/14*100}%;background:${c==14?"#2ed6a8":c?"#e6a93e":"#f2706e"}"></i></div><span style="font:500 13px var(--m);color:var(--muted)">${c} of 14 documents</span></div>`).join("");
+}
+</script>
+</body>
+</html>

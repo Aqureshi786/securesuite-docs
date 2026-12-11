@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>secureSPA Code Layout</title>
+<meta name="claude:search" content="secureSPA code layout modules templates scripts">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, experienced hotel-systems writer
+   IDEA: a chaptered binder from the Pegasus documentation shelf
+   PICTURE: tables, drawn screens and diagrams beside the text
+   COLOUR and TYPE: Pegasus2 navy, teal and amber; Space Grotesk, Inter, JetBrains Mono
+   LAYOUT: sticky contents on the left, one reading column */
+
+:root{color-scheme:dark;--bg:#080d1a;--bg2:#0a1020;--card:#101a31;--card2:#13203b;--line:#1e2a46;--line2:#263455;--ink:#eef3fb;--ink2:#c6d2e6;--muted:#8193b2;--amber:#e6a93e;--teal:#2ed6a8;--blue:#5b9bff;--red:#f2706e;--d:"Space Grotesk",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--d);margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}h3{font-size:19px;margin:30px 0 8px}
+a{color:var(--blue)}
+.nav{position:sticky;top:0;z-index:5;background:rgba(8,13,26,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:16px;padding:10px max(4vw,16px)}
+.nav img{height:34px;width:auto;display:block;padding-right:14px;border-right:1px solid var(--line2)}
+.nav b{font:700 17px var(--d)}.nav b span{color:var(--teal)}
+.nav input{margin-left:auto;font:16px Inter,sans-serif;min-height:42px;width:min(260px,45vw);padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--ink)}
+.nav input:focus-visible,.toc a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.hero{padding:clamp(36px,5vw,64px) max(4vw,16px);background:radial-gradient(800px 420px at 85% 0%,rgba(46,214,168,.14),transparent 60%);border-bottom:1px solid var(--line)}
+.hero p{color:var(--ink2);font-size:18px;max-width:64ch;margin:14px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.meta span{font:500 13px var(--m);color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:4px 12px}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:36px max(4vw,16px) 60px}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow-y:auto;font-size:15px}
+.toc a{display:block;color:var(--ink2);text-decoration:none;padding:7px 10px;border-radius:8px;border-left:2px solid transparent}
+.toc a:hover{background:var(--card);color:var(--ink)}.toc a.on{border-left-color:var(--teal);color:var(--ink);background:var(--card)}
+.toc small{font:500 13px var(--m);color:var(--muted);margin-right:6px}
+main{max-width:780px}
+main section{padding-bottom:30px;margin-bottom:34px;border-bottom:1px solid var(--line)}
+.ch{font:500 13px var(--m);color:var(--amber);display:block;margin-bottom:6px}
+main p{color:var(--ink2);margin:10px 0}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:14px 0}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 12px 44px;color:var(--ink2)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:9px;background:var(--card2);border:1px solid var(--line2);display:grid;place-items:center;font:600 14px var(--m);color:var(--teal)}
+ol.steps b,main li b{color:var(--ink)}
+ul.dots{padding-left:20px;color:var(--ink2)}ul.dots li{margin:4px 0}
+.ui{font:500 14px var(--m);background:var(--card2);border:1px solid var(--line2);border-radius:6px;padding:1px 7px;color:var(--ink);white-space:nowrap}
+.tip,.warn{border-radius:12px;padding:14px 16px;margin:16px 0;font-size:15.5px;color:var(--ink2)}
+.tip{background:rgba(46,214,168,.08);border:1px solid rgba(46,214,168,.3)}.warn{background:rgba(230,169,62,.08);border:1px solid rgba(230,169,62,.35)}
+.tip b,.warn b{color:var(--ink)}
+figure{margin:20px 0;background:var(--card);border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:10px 14px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.mock{padding:14px}
+.chrome{display:flex;align-items:center;gap:7px;padding:9px 14px;background:var(--card2);border-bottom:1px solid var(--line)}
+.chrome i{width:9px;height:9px;border-radius:50%;background:var(--line2)}.chrome span{margin-left:8px;font:13px var(--m);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13.5px}
+tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+.pill{font:500 13px var(--m);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t{background:rgba(46,214,168,.14);color:var(--teal)}.a{background:rgba(230,169,62,.15);color:var(--amber)}.b{background:rgba(91,155,255,.15);color:var(--blue)}.r{background:rgba(242,112,110,.15);color:var(--red)}
+.layout{display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:220px;font-size:14px}
+.layout div{border:1px dashed var(--line2);margin:6px;border-radius:8px;padding:10px;color:var(--ink2)}
+.layout .top{grid-column:1/-1}.layout b{display:block;color:var(--teal);font:500 13px var(--m)}
+details.q{border-bottom:1px solid var(--line);padding:12px 0}details.q summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.hidden{display:none}
+.nores{color:var(--muted);padding:20px;border:1px dashed var(--line2);border-radius:12px}
+footer{padding:28px max(4vw,16px);color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+footer img{height:38px;width:auto;display:block;margin-bottom:10px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.toc{position:static;max-height:none;display:flex;gap:4px;overflow-x:auto}.toc a{flex:none;border-left:0}.toc small{display:none}}
+@media(max-width:600px){.nav img{display:none}.layout{grid-template-columns:1fr}.layout .top{grid-column:auto}}
+@media print{.nav,.toc{display:none}.wrap{display:block}figure,section{break-inside:avoid}}
+
+</style></head><body>
+<nav class="nav"><div class="in"><img src="logo.png" alt="Pegasus Hospitality"><b>secure<span>SPA</span> Code Layout</b><input type="search" id="q" placeholder="Search this document" aria-label="Search this document"></div></nav>
+<header class="hero"><h1>secureSPA Code Layout</h1><p>A map of the secureSPA repository and the rules for changing it.</p><div class="meta"><span>For developers</span><span>41 Python modules</span><span>Repository: securespa</span></div></header>
+<div class="wrap"><nav class="toc" id="toc" aria-label="Contents"></nav><main id="main">
+<section id="top"><span class="ch">Section 1</span><h2>The Repository</h2>
+<p>secureSPA is a Python service of about 29,331 lines in 41 modules, written against plain SQL, with server-rendered pages (53 templates) and a small amount of JavaScript.</p>
+<div class="scroll"><table><thead><tr><th>Folder</th><th>What is in it</th></tr></thead><tbody><tr><td><code>app/</code></td><td>The service: one module per subject</td></tr><tr><td><code>app/templates/</code></td><td>The console pages, the guest booking pages and sign-in</td></tr><tr><td><code>app/static/</code></td><td>CSS, the rail and the four-language dictionary</td></tr><tr><td><code>scripts/</code></td><td>Verification suites per stage, demo data, operator tools such as reset links</td></tr><tr><td><code>screenshots/</code></td><td>Screens from the running product</td></tr><tr><td><code>docs/</code></td><td>PostgreSQL migration notes</td></tr></tbody></table></div></section>
+<section id="mods"><span class="ch">Section 2</span><h2>Python Modules</h2>
+<div class="scroll"><table><thead><tr><th>Module</th><th>Lines</th><th>What it is for</th></tr></thead><tbody><tr><td><code>app/api.py</code></td><td>2,830</td><td>The JSON doors</td></tr><tr><td><code>app/auth.py</code></td><td>460</td><td>Who may come in</td></tr><tr><td><code>app/authority.py</code></td><td>406</td><td>The property&#x27;s written authorisation, recorded as a fact, and the write it opens</td></tr><tr><td><code>app/book.py</code></td><td>810</td><td>The book</td></tr><tr><td><code>app/books.py</code></td><td>983</td><td>The financial system&#x27;s door: all sales and all inventory, filed and proved</td></tr><tr><td><code>app/clients.py</code></td><td>161</td><td>The guest record</td></tr><tr><td><code>app/commission.py</code></td><td>272</td><td>What a hand earned, and how busy the roster was</td></tr><tr><td><code>app/consumables.py</code></td><td>458</td><td>Consumables, on the estate&#x27;s own stock model</td></tr><tr><td><code>app/cutover.py</code></td><td>666</td><td>The cut-over: the write this spa will send to a property&#x27;s own system, rehearsed</td></tr><tr><td><code>app/db.py</code></td><td>1,413</td><td>Data access</td></tr><tr><td><code>app/dbbackend.py</code></td><td>325</td><td>Pluggable database backend (SQLite | PostgreSQL)</td></tr><tr><td><code>app/deposits.py</code></td><td>405</td><td>The deposit: money taken before the treatment, and given back properly</td></tr><tr><td><code>app/drivers.py</code></td><td>1,317</td><td>The PMS interface: one registry, several flavours, and no pretending</td></tr><tr><td><code>app/endpoint.py</code></td><td>158</td><td>The reading of a property&#x27;s own system, kept as evidence</td></tr><tr><td><code>app/eod.py</code></td><td>612</td><td>The spa&#x27;s own day: the business date, the close, and the Z</td></tr><tr><td><code>app/equipment.py</code></td><td>506</td><td>Equipment: the third resource a treatment books</td></tr><tr><td><code>app/finance.py</code></td><td>1,242</td><td>The financial export: all sales and all inventory, in one journal</td></tr><tr><td><code>app/golive.py</code></td><td>423</td><td>The go-live pack: the four facts that are the property&#x27;s own, and the one action left</td></tr><tr><td><code>app/guestlink.py</code></td><td>466</td><td>The PMS door&#x27;s other half: recognising the guest, and handing the booking back</td></tr><tr><td><code>app/loyalty.py</code></td><td>1,216</td><td>The loyalty programme: members, points earned per line, points redeemed as a discount</td></tr><tr><td><code>app/main.py</code></td><td>464</td><td>The spa management system</td></tr><tr><td><code>app/mandate.py</code></td><td>666</td><td>The mandate: asked for as a paper a property can act on, and watched for its answer</td></tr><tr><td><code>app/notices.py</code></td><td>1,648</td><td>What the spa told the guest, and whether the guest answered</td></tr><tr><td><code>app/online.py</code></td><td>744</td><td>The guest&#x27;s own door</td></tr><tr><td><code>app/ows.py</code></td><td>1,309</td><td>The Opera half of the PMS door: OWS 5.1, spoken</td></tr><tr><td><code>app/packages.py</code></td><td>913</td><td>The package: one price, several treatments</td></tr><tr><td><code>app/partners.py</code></td><td>1,317</td><td>The partner channel: the spa&#x27;s diary, sold by somebody else&#x27;s front end</td></tr><tr><td><code>app/posting.py</code></td><td>676</td><td>The folio: a treatment posted to the guest&#x27;s room, and taken back off properly</td></tr><tr><td><code>app/pricing.py</code></td><td>114</td><td>Yield (dynamic) pricing</td></tr><tr><td><code>app/purses.py</code></td><td>720</td><td>The purse: a membership or a gift card, and the money on it</td></tr><tr><td><code>app/roomkit.py</code></td><td>421</td><td>The room and its kit</td></tr><tr><td><code>app/services.py</code></td><td>170</td><td>The treatment menu</td></tr><tr><td><code>app/settlement.py</code></td><td>477</td><td>The channel&#x27;s other half</td></tr><tr><td><code>app/suite_mail.py</code></td><td>63</td><td>SecureSUITE shared mailer — one SMTP account for the whole platform</td></tr><tr><td><code>app/suite_securesync.py</code></td><td>573</td><td>Suite_securesync — universal hybrid on-prem/cloud replication for the secureSUITE apps</td></tr><tr><td><code>app/suite_sync_adapter.py</code></td><td>30</td><td>Suite_sync adapter for secureSPA</td></tr><tr><td><code>app/tenancy.py</code></td><td>400</td><td>Multi-tenant base (database-per-tenant), the securePMS/secureMT pattern</td></tr><tr><td><code>app/therapists.py</code></td><td>183</td><td>The therapist roster</td></tr><tr><td><code>app/unavailable.py</code></td><td>465</td><td>The window a room or a hand is not there for</td></tr><tr><td><code>app/views.py</code></td><td>2,719</td><td>The console&#x27;s screens</td></tr><tr><td><code>app/waitlist.py</code></td><td>130</td><td>The waitlist: guests who wanted a slot the book could not give</td></tr></tbody></table></div></section>
+<section id="rules"><span class="ch">Section 3</span><h2>Rules for Changing It</h2>
+<ul class="dots"><li><b><code>book.vet()</code> is the one place a booking is judged.</b> The desk, packages, the guest page and partner channels all ask it.</li>
+<li><b><code>posting.py</code> is the one path to the folio.</b> Nothing else posts a charge.</li>
+<li><b>Never store a balance.</b> Add a signed movement.</li>
+<li><b>Never delete a flag, charge or deposit.</b> Write the opposing row.</li>
+<li><b>Write refusals as sentences</b> that name what is wrong and what to do.</li>
+<li><b>Every stage has a verification script</b> under <code>scripts/</code>; run the whole set before release.</li>
+<li><b>New screen words go into all four languages</b> at once.</li></ul></section>
+<div class="nores hidden" id="nores">Nothing here matches that. Try a simpler word.</div>
+</main></div>
+<footer><img src="logo.png" alt="Pegasus Hospitality">secureSPA Code Layout · December 2026 · Pegasus Hospitality. Names and figures in examples are sample data.</footer>
+<script>
+{
+const secs=[...document.querySelectorAll("main section")],toc=document.getElementById("toc");
+toc.innerHTML=secs.map((s,i)=>`<a href="#${s.id}"><small>${i+1}</small>${s.querySelector("h2").textContent}</a>`).join("");
+const links=[...toc.querySelectorAll("a")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id))}})},{rootMargin:"-30% 0px -60% 0px"});
+secs.forEach(s=>io.observe(s));
+document.getElementById("q").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();let n=0;
+ secs.forEach((s,i)=>{const hit=!q||s.textContent.toLowerCase().includes(q);s.classList.toggle("hidden",!hit);links[i].classList.toggle("hidden",!hit);if(hit)n++});
+ document.getElementById("nores").classList.toggle("hidden",n>0)});
+}
+</script></body></html>
