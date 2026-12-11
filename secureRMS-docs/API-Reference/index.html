@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>secureRMS Marhala API Reference</title>
+<meta name="claude:search" content="marhala api server actions routes accounting webhook opera ows">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, experienced hotel-systems writer
+   IDEA: a chaptered binder from the Pegasus documentation shelf
+   PICTURE: tables, drawn screens and diagrams beside the text
+   COLOUR and TYPE: Pegasus2 navy, teal and amber; Space Grotesk, Inter, JetBrains Mono
+   LAYOUT: sticky contents on the left, one reading column */
+
+:root{color-scheme:dark;--bg:#080d1a;--bg2:#0a1020;--card:#101a31;--card2:#13203b;--line:#1e2a46;--line2:#263455;--ink:#eef3fb;--ink2:#c6d2e6;--muted:#8193b2;--amber:#e6a93e;--teal:#2ed6a8;--blue:#5b9bff;--red:#f2706e;--d:"Space Grotesk",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--d);margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}h3{font-size:19px;margin:30px 0 8px}
+a{color:var(--blue)}
+.nav{position:sticky;top:0;z-index:5;background:rgba(8,13,26,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:16px;padding:10px max(4vw,16px)}
+.nav img{height:34px;width:auto;display:block;padding-right:14px;border-right:1px solid var(--line2)}
+.nav b{font:700 17px var(--d)}.nav b span{color:var(--teal)}
+.nav input{margin-left:auto;font:16px Inter,sans-serif;min-height:42px;width:min(260px,45vw);padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--ink)}
+.nav input:focus-visible,.toc a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.hero{padding:clamp(36px,5vw,64px) max(4vw,16px);background:radial-gradient(800px 420px at 85% 0%,rgba(46,214,168,.14),transparent 60%);border-bottom:1px solid var(--line)}
+.hero p{color:var(--ink2);font-size:18px;max-width:64ch;margin:14px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.meta span{font:500 13px var(--m);color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:4px 12px}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:36px max(4vw,16px) 60px}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow-y:auto;font-size:15px}
+.toc a{display:block;color:var(--ink2);text-decoration:none;padding:7px 10px;border-radius:8px;border-left:2px solid transparent}
+.toc a:hover{background:var(--card);color:var(--ink)}.toc a.on{border-left-color:var(--teal);color:var(--ink);background:var(--card)}
+.toc small{font:500 13px var(--m);color:var(--muted);margin-right:6px}
+main{max-width:780px}
+main section{padding-bottom:30px;margin-bottom:34px;border-bottom:1px solid var(--line)}
+.ch{font:500 13px var(--m);color:var(--amber);display:block;margin-bottom:6px}
+main p{color:var(--ink2);margin:10px 0}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:14px 0}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 12px 44px;color:var(--ink2)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:9px;background:var(--card2);border:1px solid var(--line2);display:grid;place-items:center;font:600 14px var(--m);color:var(--teal)}
+ol.steps b,main li b{color:var(--ink)}
+ul.dots{padding-left:20px;color:var(--ink2)}ul.dots li{margin:4px 0}
+.ui{font:500 14px var(--m);background:var(--card2);border:1px solid var(--line2);border-radius:6px;padding:1px 7px;color:var(--ink);white-space:nowrap}
+.tip,.warn{border-radius:12px;padding:14px 16px;margin:16px 0;font-size:15.5px;color:var(--ink2)}
+.tip{background:rgba(46,214,168,.08);border:1px solid rgba(46,214,168,.3)}.warn{background:rgba(230,169,62,.08);border:1px solid rgba(230,169,62,.35)}
+.tip b,.warn b{color:var(--ink)}
+figure{margin:20px 0;background:var(--card);border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:10px 14px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.mock{padding:14px}
+.chrome{display:flex;align-items:center;gap:7px;padding:9px 14px;background:var(--card2);border-bottom:1px solid var(--line)}
+.chrome i{width:9px;height:9px;border-radius:50%;background:var(--line2)}.chrome span{margin-left:8px;font:13px var(--m);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13.5px}
+tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+.pill{font:500 13px var(--m);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t{background:rgba(46,214,168,.14);color:var(--teal)}.a{background:rgba(230,169,62,.15);color:var(--amber)}.b{background:rgba(91,155,255,.15);color:var(--blue)}.r{background:rgba(242,112,110,.15);color:var(--red)}
+.layout{display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:220px;font-size:14px}
+.layout div{border:1px dashed var(--line2);margin:6px;border-radius:8px;padding:10px;color:var(--ink2)}
+.layout .top{grid-column:1/-1}.layout b{display:block;color:var(--teal);font:500 13px var(--m)}
+details.q{border-bottom:1px solid var(--line);padding:12px 0}details.q summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.hidden{display:none}
+.nores{color:var(--muted);padding:20px;border:1px dashed var(--line2);border-radius:12px}
+footer{padding:28px max(4vw,16px);color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+footer img{height:38px;width:auto;display:block;margin-bottom:10px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.toc{position:static;max-height:none;display:flex;gap:4px;overflow-x:auto}.toc a{flex:none;border-left:0}.toc small{display:none}}
+@media(max-width:600px){.nav img{display:none}.layout{grid-template-columns:1fr}.layout .top{grid-column:auto}}
+@media print{.nav,.toc{display:none}.wrap{display:block}figure,section{break-inside:avoid}}
+
+</style></head><body>
+<nav class="nav"><div class="in"><img src="logo.png" alt="Pegasus Hospitality"><b>secure<span>RMS</span> API Reference</b><input type="search" id="q" placeholder="Search this document" aria-label="Search this document"></div></nav>
+<header class="hero"><h1>secureRMS Marhala API Reference</h1><p>Every server action and route in Marhala, and the two outbound interfaces.</p><div class="meta"><span>For developers</span><span>58 server actions</span><span>3 routes</span></div></header>
+<div class="wrap"><nav class="toc" id="toc" aria-label="Contents"></nav><main id="main">
+<section id="how"><span class="ch">Section 1</span><h2>How the App Is Called</h2>
+<p>Marhala has no public REST API for other systems. Its screens call <b>Next.js server actions</b>: functions that run on the server, check the session, and then call SQL functions in the company’s database as the signed-in person, so row level security applies. There are 58 server actions in 11 files, and 3 plain HTTP routes for files.</p>
+<div class="scroll"><table><thead><tr><th>Caller</th><th>How</th><th>Notes</th></tr></thead><tbody><tr><td>Company staff</td><td>E-mail and password, signed session cookie</td><td>Role and hotel access decide what each action may do</td></tr><tr><td>Client logins</td><td>Same</td><td>Only their own bookings; create requests only</td></tr><tr><td>Pegasus operators</td><td>Same, on the console address</td><td>Console role capabilities</td></tr><tr><td>Outside systems</td><td>Outbound only</td><td>Marhala calls OPERA OWS and the accounting webhook; nothing calls in</td></tr></tbody></table></div></section><section id="a0"><span class="ch">Section 2</span><h2>Sign-In, Sign-Up and Activation</h2><p><code>app/(auth)/actions.ts</code></p><div class="scroll"><table><thead><tr><th>Action</th><th>Note</th></tr></thead><tbody><tr><td><code>setupServer</code></td><td>Activity log entries never block signing in or out</td></tr><tr><td><code>activateCompany</code></td><td>Activates a company Pegasus created: the person becomes its owner (new account, or an existing one with its password).</td></tr><tr><td><code>signIn</code></td><td>—</td></tr><tr><td><code>signOut</code></td><td>—</td></tr></tbody></table></div></section><section id="a1"><span class="ch">Section 3</span><h2>Bookings, Hotels, Rates, Allotments and Agents</h2><p><code>app/t/[slug]/actions.ts</code></p><div class="scroll"><table><thead><tr><th>Action</th><th>Note</th></tr></thead><tbody><tr><td><code>previewReservation</code></td><td>—</td></tr><tr><td><code>saveReservation</code></td><td>—</td></tr><tr><td><code>saveHotel</code></td><td>—</td></tr><tr><td><code>uploadHotelLogo</code></td><td>Add or replace a hotel&#x27;s logo (owners and admins)</td></tr><tr><td><code>removeHotelLogo</code></td><td>—</td></tr><tr><td><code>savePmsInterface</code></td><td>—</td></tr><tr><td><code>addAgent</code></td><td>—</td></tr></tbody></table></div></section><section id="a2"><span class="ch">Section 4</span><h2>Closures</h2><p><code>app/t/[slug]/inventory-actions.ts</code></p><div class="scroll"><table><thead><tr><th>Action</th><th>Note</th></tr></thead><tbody><tr><td><code>saveRateCode</code></td><td>—</td></tr><tr><td><code>saveAllotment</code></td><td>—</td></tr><tr><td><code>saveStopSell</code></td><td>—</td></tr><tr><td><code>deleteStopSell</code></td><td>—</td></tr></tbody></table></div></section><section id="a3"><span class="ch">Section 5</span><h2>Hotel PMS Interface</h2><p><code>app/t/[slug]/pms-actions.ts</code></p><div class="scroll"><table><thead><tr><th>Action</th><th>Note</th></tr></thead><tbody><tr><td><code>operaTest</code></td><td>Runs one test against the hotel&#x27;s Opera OWS</td></tr><tr><td><code>lookupAvailability</code></td><td>Asks the hotel&#x27;s PMS (Opera OWS/KIOSK) for live rooms and rates — used when a hotel gives no allotment</td></tr><tr><td><code>sendReservationToPms</code></td><td>Sends a reservation to the hotel&#x27;s Opera (create / modify / cancel per room line)</td></tr><tr><td><code>marhalaRef</code></td><td>—</td></tr></tbody></table></div></section><section id="a4"><span class="ch">Section 6</span><h2>Settings, E-Mail and Wording</h2><p><code>app/t/[slug]/settings-actions.ts</code></p><div class="scroll"><table><thead><tr><th>Action</th><th>Note</th></tr></thead><tbody><tr><td><code>saveEmailSettings</code></td><td>A person&#x27;s own look and language, kept in this browser</td></tr><tr><td><code>sendTestEmail</code></td><td>Saves, then sends a test message to the given address and reports exactly what the mail server said.</td></tr></tbody></table></div></section><section id="a5"><span class="ch">Section 7</span><h2>Team</h2><p><code>app/t/[slug]/team-actions.ts</code></p><div class="scroll"><table><thead><tr><th>Action</th><th>Note</th></tr></thead><tbody><tr><td><code>addMember</code></td><td>Adds a person</td></tr><tr><td><code>updateMember</code></td><td>—</td></tr><tr><td><code>removeMember</code></td><td>—</td></tr><tr><td><code>resetMemberPassword</code></td><td>New temporary password for someone who belongs only to this company</td></tr></tbody></table></div></section><section id="a6"><span class="ch">Section 8</span><h2>Platform Console</h2><p><code>app/platform/actions.ts</code></p><div class="scroll"><table><thead><tr><th>Action</th><th>Note</th></tr></thead><tbody><tr><td><code>saveCompany</code></td><td>—</td></tr><tr><td><code>setCompanyStatus</code></td><td>—</td></tr><tr><td><code>issueLicense</code></td><td>—</td></tr><tr><td><code>savePlan</code></td><td>—</td></tr><tr><td><code>addPlatformAdmin</code></td><td>—</td></tr><tr><td><code>setAdminRole</code></td><td>—</td></tr><tr><td><code>setConsoleRoleCaps</code></td><td>—</td></tr><tr><td><code>removePlatformAdmin</code></td><td>—</td></tr><tr><td><code>setSignupOpen</code></td><td>—</td></tr><tr><td><code>resetAdminPassword</code></td><td>Reset a console operator&#x27;s password</td></tr><tr><td><code>setWebHost</code></td><td>Changes a company&#x27;s web address (the name its SSL certificate must cover).</td></tr><tr><td><code>createCompany</code></td><td>Creates a company and issues its licence key; the client activates it with that key.</td></tr><tr><td><code>saveCompanyHotel</code></td><td>Adds or edits a company&#x27;s hotel from the console (details, location, number of rooms).</td></tr><tr><td><code>setWholesaleRooms</code></td><td>The wholesale contract&#x27;s total rooms (empty = no limit).</td></tr><tr><td><code>topUpRooms</code></td><td>Wholesalers only: adds rooms to the contract for an additional fee, and keeps the record.</td></tr><tr><td><code>platformAddMember</code></td><td>Add a person to a company from the console</td></tr><tr><td><code>platformUpdateMember</code></td><td>—</td></tr><tr><td><code>platformRemoveMember</code></td><td>—</td></tr><tr><td><code>platformResetMemberPassword</code></td><td>Reset a company user&#x27;s password from the console</td></tr><tr><td><code>platformSetMemberCaps</code></td><td>—</td></tr><tr><td><code>platformSetCompanyRoleCaps</code></td><td>—</td></tr><tr><td><code>platformResetCompanyRoleCaps</code></td><td>—</td></tr></tbody></table></div></section><section id="a7"><span class="ch">Section 9</span><h2>Own Account</h2><p><code>app/account/actions.ts</code></p><div class="scroll"><table><thead><tr><th>Action</th><th>Note</th></tr></thead><tbody><tr><td><code>changePassword</code></td><td>Changes the signed-in person&#x27;s password; other sessions are signed out.</td></tr></tbody></table></div></section><section id="a8"><span class="ch">Section 10</span><h2>External Accounting</h2><p><code>app/t/[slug]/finance/external-actions.ts</code></p><div class="scroll"><table><thead><tr><th>Action</th><th>Note</th></tr></thead><tbody><tr><td><code>saveAccountingConnection</code></td><td>Save the BYO connection (endpoint, status, which events to push)</td></tr><tr><td><code>setAccountingKey</code></td><td>Set or rotate the HMAC signing key</td></tr><tr><td><code>saveAccountMap</code></td><td>Add or update one account-code mapping (Marhala code -&gt; the client&#x27;s own code).</td></tr><tr><td><code>sendAccountingTestAction</code></td><td>Fire a signed test ping at the endpoint and report what it answered.</td></tr><tr><td><code>resyncAccounting</code></td><td>Queue every existing document to be (re)pushed to the client&#x27;s system.</td></tr></tbody></table></div></section><section id="a9"><span class="ch">Section 11</span><h2>app/platform/maintenance/actions.ts</h2><p><code>app/platform/maintenance/actions.ts</code></p><div class="scroll"><table><thead><tr><th>Action</th><th>Note</th></tr></thead><tbody><tr><td><code>requestBackup</code></td><td>—</td></tr><tr><td><code>requestVacuum</code></td><td>—</td></tr><tr><td><code>requestRestore</code></td><td>Restores a backup</td></tr><tr><td><code>saveSchedule</code></td><td>Saves the backup schedule; the server&#x27;s runner follows it from the next minute.</td></tr></tbody></table></div></section><section id="a10"><span class="ch">Section 12</span><h2>app/t/[slug]/finance/finance-actions.ts</h2><p><code>app/t/[slug]/finance/finance-actions.ts</code></p><div class="scroll"><table><thead><tr><th>Action</th><th>Note</th></tr></thead><tbody><tr><td><code>rebuildLedger</code></td><td>Re-post every confirmed reservation into the ledger (idempotent — reuses each journal&#x27;s number)</td></tr></tbody></table></div></section><section id="routes"><span class="ch">Section 13</span><h2>HTTP Routes</h2><div class="scroll"><table><thead><tr><th>Method</th><th>Path</th><th>What it returns</th></tr></thead><tbody><tr><td><span class="mth GET">GET</span></td><td><code>/logo/hotel/{id}</code></td><td>A hotel’s logo image</td></tr><tr><td><span class="mth GET">GET</span></td><td><code>/platform/maintenance/download/{file}</code></td><td>A backup file, for console operators</td></tr><tr><td><span class="mth GET">GET</span></td><td><code>/t/{slug}/finance/export</code></td><td>The journal as CSV</td></tr></tbody></table></div>
+<h3>Accounting Webhook (Outbound)</h3><p>When external accounting is on, Marhala POSTs JSON documents (journals, invoices, bills, payments) to the company’s HTTPS address. Each request carries a timestamp and an HMAC-SHA256 signature made with the company’s signing key, so the receiver can check where it came from and that it was not changed. Failed deliveries are retried with growing waits and listed under Delivery status.</p>
+<h3>OPERA OWS (Outbound)</h3><p>SOAP 1.1 messages to OPERA OWS 5.1: availability, create, modify, cancel and fetch a booking. Credentials travel in the OGHeader. Every booking carries the Marhala number as its external system number so a retry finds the booking instead of making a second one.</p></section>
+<div class="nores hidden" id="nores">Nothing here matches that. Try a simpler word.</div>
+</main></div>
+<footer><img src="logo.png" alt="Pegasus Hospitality">secureRMS Marhala API Reference · December 2026 · Pegasus Hospitality. Names and figures in examples are sample data.</footer>
+<script>
+{
+const secs=[...document.querySelectorAll("main section")],toc=document.getElementById("toc");
+toc.innerHTML=secs.map((s,i)=>`<a href="#${s.id}"><small>${i+1}</small>${s.querySelector("h2").textContent}</a>`).join("");
+const links=[...toc.querySelectorAll("a")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id))}})},{rootMargin:"-30% 0px -60% 0px"});
+secs.forEach(s=>io.observe(s));
+document.getElementById("q").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();let n=0;
+ secs.forEach((s,i)=>{const hit=!q||s.textContent.toLowerCase().includes(q);s.classList.toggle("hidden",!hit);links[i].classList.toggle("hidden",!hit);if(hit)n++});
+ document.getElementById("nores").classList.toggle("hidden",n>0)});
+}
+</script></body></html>

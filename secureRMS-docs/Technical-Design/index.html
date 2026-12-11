@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>secureRMS Marhala Technical Design</title>
+<meta name="claude:search" content="marhala technical design tenancy database per company booking ledger opera ows accounting security">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, experienced hotel-systems writer
+   IDEA: a chaptered binder from the Pegasus documentation shelf
+   PICTURE: tables, drawn screens and diagrams beside the text
+   COLOUR and TYPE: Pegasus2 navy, teal and amber; Space Grotesk, Inter, JetBrains Mono
+   LAYOUT: sticky contents on the left, one reading column */
+
+:root{color-scheme:dark;--bg:#080d1a;--bg2:#0a1020;--card:#101a31;--card2:#13203b;--line:#1e2a46;--line2:#263455;--ink:#eef3fb;--ink2:#c6d2e6;--muted:#8193b2;--amber:#e6a93e;--teal:#2ed6a8;--blue:#5b9bff;--red:#f2706e;--d:"Space Grotesk",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--d);margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}h3{font-size:19px;margin:30px 0 8px}
+a{color:var(--blue)}
+.nav{position:sticky;top:0;z-index:5;background:rgba(8,13,26,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:16px;padding:10px max(4vw,16px)}
+.nav img{height:34px;width:auto;display:block;padding-right:14px;border-right:1px solid var(--line2)}
+.nav b{font:700 17px var(--d)}.nav b span{color:var(--teal)}
+.nav input{margin-left:auto;font:16px Inter,sans-serif;min-height:42px;width:min(260px,45vw);padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--ink)}
+.nav input:focus-visible,.toc a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.hero{padding:clamp(36px,5vw,64px) max(4vw,16px);background:radial-gradient(800px 420px at 85% 0%,rgba(46,214,168,.14),transparent 60%);border-bottom:1px solid var(--line)}
+.hero p{color:var(--ink2);font-size:18px;max-width:64ch;margin:14px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.meta span{font:500 13px var(--m);color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:4px 12px}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:36px max(4vw,16px) 60px}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow-y:auto;font-size:15px}
+.toc a{display:block;color:var(--ink2);text-decoration:none;padding:7px 10px;border-radius:8px;border-left:2px solid transparent}
+.toc a:hover{background:var(--card);color:var(--ink)}.toc a.on{border-left-color:var(--teal);color:var(--ink);background:var(--card)}
+.toc small{font:500 13px var(--m);color:var(--muted);margin-right:6px}
+main{max-width:780px}
+main section{padding-bottom:30px;margin-bottom:34px;border-bottom:1px solid var(--line)}
+.ch{font:500 13px var(--m);color:var(--amber);display:block;margin-bottom:6px}
+main p{color:var(--ink2);margin:10px 0}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:14px 0}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 12px 44px;color:var(--ink2)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:9px;background:var(--card2);border:1px solid var(--line2);display:grid;place-items:center;font:600 14px var(--m);color:var(--teal)}
+ol.steps b,main li b{color:var(--ink)}
+ul.dots{padding-left:20px;color:var(--ink2)}ul.dots li{margin:4px 0}
+.ui{font:500 14px var(--m);background:var(--card2);border:1px solid var(--line2);border-radius:6px;padding:1px 7px;color:var(--ink);white-space:nowrap}
+.tip,.warn{border-radius:12px;padding:14px 16px;margin:16px 0;font-size:15.5px;color:var(--ink2)}
+.tip{background:rgba(46,214,168,.08);border:1px solid rgba(46,214,168,.3)}.warn{background:rgba(230,169,62,.08);border:1px solid rgba(230,169,62,.35)}
+.tip b,.warn b{color:var(--ink)}
+figure{margin:20px 0;background:var(--card);border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:10px 14px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.mock{padding:14px}
+.chrome{display:flex;align-items:center;gap:7px;padding:9px 14px;background:var(--card2);border-bottom:1px solid var(--line)}
+.chrome i{width:9px;height:9px;border-radius:50%;background:var(--line2)}.chrome span{margin-left:8px;font:13px var(--m);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13.5px}
+tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+.pill{font:500 13px var(--m);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t{background:rgba(46,214,168,.14);color:var(--teal)}.a{background:rgba(230,169,62,.15);color:var(--amber)}.b{background:rgba(91,155,255,.15);color:var(--blue)}.r{background:rgba(242,112,110,.15);color:var(--red)}
+.layout{display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:220px;font-size:14px}
+.layout div{border:1px dashed var(--line2);margin:6px;border-radius:8px;padding:10px;color:var(--ink2)}
+.layout .top{grid-column:1/-1}.layout b{display:block;color:var(--teal);font:500 13px var(--m)}
+details.q{border-bottom:1px solid var(--line);padding:12px 0}details.q summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.hidden{display:none}
+.nores{color:var(--muted);padding:20px;border:1px dashed var(--line2);border-radius:12px}
+footer{padding:28px max(4vw,16px);color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+footer img{height:38px;width:auto;display:block;margin-bottom:10px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.toc{position:static;max-height:none;display:flex;gap:4px;overflow-x:auto}.toc a{flex:none;border-left:0}.toc small{display:none}}
+@media(max-width:600px){.nav img{display:none}.layout{grid-template-columns:1fr}.layout .top{grid-column:auto}}
+@media print{.nav,.toc{display:none}.wrap{display:block}figure,section{break-inside:avoid}}
+
+</style></head><body>
+<nav class="nav"><div class="in"><img src="logo.png" alt="Pegasus Hospitality"><b>secure<span>RMS</span> Technical Design</b><input type="search" id="q" placeholder="Search this document" aria-label="Search this document"></div></nav>
+<header class="hero"><h1>secureRMS Marhala Technical Design</h1><p>How Marhala works: companies and isolation, saving a booking, the OPERA interface, the ledger, external accounting and security.</p><div class="meta"><span>For developers and Pegasus engineers</span><span>Next.js + PostgreSQL</span><span>Database per company</span></div></header>
+<div class="wrap"><nav class="toc" id="toc" aria-label="Contents"></nav><main id="main">
+<section id="shape"><span class="ch">Section 1</span><h2>Shape</h2>
+<p>Marhala is one Next.js application serving every company. The middleware reads the address: the console address opens the Platform Console, a company’s own address or <code>/t/&lt;company&gt;</code> opens that company. The data layer opens the company’s own PostgreSQL database and runs SQL functions as the signed-in person.</p>
+<figure style="padding:16px;background:#101a31"><svg viewBox="0 0 980 260" role="img" aria-label="Shape" style="display:block;width:100%;height:auto"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8193b2"/></marker></defs><path d="M190 128 C225.0 128 225.0 128 260 128" fill="none" stroke="#5e6f8f" stroke-width="1.6" marker-end="url(#ar)"/><path d="M440 128 C480.0 128 480.0 38 520 38" fill="none" stroke="#5e6f8f" stroke-width="1.6" marker-end="url(#ar)"/><path d="M440 128 C480.0 128 480.0 208 520 208" fill="none" stroke="#5e6f8f" stroke-width="1.6" marker-end="url(#ar)"/><path d="M440 128 C615.0 128 615.0 58 790 58" fill="none" stroke="#5e6f8f" stroke-width="1.6" marker-end="url(#ar)"/><path d="M440 128 C615.0 128 615.0 198 790 198" fill="none" stroke="#5e6f8f" stroke-width="1.6" marker-end="url(#ar)"/><rect x="20" y="100" width="170" height="56" rx="10" fill="#13203b" stroke="#5b9bff" stroke-width="1.6"/><text x="105.0" y="124" text-anchor="middle" fill="#eef3fb" style="font:600 15px Inter,sans-serif">Browser</text><text x="105.0" y="143" text-anchor="middle" fill="#8193b2" style="font:500 12px Inter,sans-serif">staff, clients</text><rect x="260" y="100" width="180" height="56" rx="10" fill="#13203b" stroke="#a78bfa" stroke-width="1.6"/><text x="350.0" y="124" text-anchor="middle" fill="#eef3fb" style="font:600 15px Inter,sans-serif">Next.js</text><text x="350.0" y="143" text-anchor="middle" fill="#8193b2" style="font:500 12px Inter,sans-serif">pages, actions</text><rect x="520" y="10" width="180" height="56" rx="10" fill="#13203b" stroke="#e6a93e" stroke-width="1.6"/><text x="610.0" y="34" text-anchor="middle" fill="#eef3fb" style="font:600 15px Inter,sans-serif">Control database</text><text x="610.0" y="53" text-anchor="middle" fill="#8193b2" style="font:500 12px Inter,sans-serif">sign-in, console</text><rect x="520" y="180" width="180" height="56" rx="10" fill="#13203b" stroke="#e6a93e" stroke-width="1.6"/><text x="610.0" y="204" text-anchor="middle" fill="#eef3fb" style="font:600 15px Inter,sans-serif">Company database</text><text x="610.0" y="223" text-anchor="middle" fill="#8193b2" style="font:500 12px Inter,sans-serif">one per company</text><rect x="790" y="30" width="170" height="56" rx="10" fill="#13203b" stroke="#2ed6a8" stroke-width="1.6"/><text x="875.0" y="54" text-anchor="middle" fill="#eef3fb" style="font:600 15px Inter,sans-serif">OPERA OWS</text><text x="875.0" y="73" text-anchor="middle" fill="#8193b2" style="font:500 12px Inter,sans-serif">hotels</text><rect x="790" y="170" width="170" height="56" rx="10" fill="#13203b" stroke="#2ed6a8" stroke-width="1.6"/><text x="875.0" y="194" text-anchor="middle" fill="#eef3fb" style="font:600 15px Inter,sans-serif">Accounting</text><text x="875.0" y="213" text-anchor="middle" fill="#8193b2" style="font:500 12px Inter,sans-serif">webhook</text></svg><figcaption>One application, a control database and one database per company.</figcaption></figure></section>
+<section id="tenancy"><span class="ch">Section 2</span><h2>Companies and Isolation</h2>
+<p>The control database holds sign-in, the company register, plans and the console. Each company has its own database with the full Marhala schema and a local copy of only its own company row and members (never password hashes). Row level security still checks <code>tenant_id</code> on every row inside each database. Companies set up before the move share one database, isolated by row level security alone, until they are moved.</p></section>
+<section id="booking"><span class="ch">Section 3</span><h2>Saving a Booking</h2>
+<p>The reservation form asks the server for a price and availability preview while it is typed. Saving calls one SQL function that, in one transaction, takes the next booking number, writes the booking, its room lines and a frozen price and VAT for every night, the chosen special requests, and the inventory used. A deferred trigger then posts the ledger journal if the booking is confirmed.</p>
+<div class="scroll"><table><thead><tr><th>Status</th><th>Meaning</th><th>Ledger</th></tr></thead><tbody><tr><td>tentative</td><td>Held, not firm</td><td>Not posted</td></tr><tr><td>confirmed</td><td>Firm</td><td>Posted</td></tr><tr><td>request</td><td>On request, or from a client login</td><td>Not posted</td></tr><tr><td>cancelled, rejected</td><td>Off</td><td>Journal removed</td></tr></tbody></table></div></section>
+<section id="pms"><span class="ch">Section 4</span><h2>OPERA Interface</h2>
+<p>Each hotel can have an OPERA OWS 5.1 connection with its own address, chain and hotel codes, origin and destination IDs, and an interface user whose password is kept encrypted. A confirmed booking is sent as one OPERA reservation per room line. The save sends at once. If that fails, the Reservations list marks the booking as an error with OPERA’s reason and a Send again button. A retry queue with a scheduler is in the code (<code>lib/pms-outbox.ts</code>), but its table is not created by the migrations in the repository, so it is not relied on here. OPERA’s confirmation number is stored on each room line. Live lookup asks OPERA for availability and nightly prices for on-request hotels.</p></section>
+<section id="ledger"><span class="ch">Section 5</span><h2>Ledger</h2>
+<p>A seeded chart of accounts, journals and journal lines, with a deferred trigger that refuses an unbalanced journal. Each confirmed booking posts revenue at the selling rate (debit A/R, credit room revenue and VAT output) and cost at the contracted rate (debit cost of rooms, credit A/P). Re-posting reuses the journal number, so nothing is ever posted twice. Reports (summary, profit by hotel, rate comparison, trial balance, statements, drill-down) are SQL functions that check the caller’s role.</p></section>
+<section id="acct"><span class="ch">Section 6</span><h2>External Accounting</h2>
+<p>An outbox of normalised documents (journals, invoices, bills, payments), each signed with HMAC-SHA256 and posted to the company’s endpoint, with retries and a delivery log. Account codes can be mapped to the company’s own. The same journal is available as CSV.</p></section>
+<section id="sec"><span class="ch">Section 7</span><h2>Security</h2>
+<ul class="dots"><li>Passwords hashed; sessions signed; every action checks the session and role.</li><li>Interface and SMTP passwords encrypted before they reach the database and never shown again.</li><li>Row level security inside every company database.</li><li>Activity log written by triggers, with secrets never copied in.</li><li>Security headers on every response; an internal company header is cleared at the edge so a caller cannot choose another company.</li><li>Scheduled backups with restore from the console.</li></ul></section>
+<div class="nores hidden" id="nores">Nothing here matches that. Try a simpler word.</div>
+</main></div>
+<footer><img src="logo.png" alt="Pegasus Hospitality">secureRMS Marhala Technical Design · December 2026 · Pegasus Hospitality. Names and figures in examples are sample data.</footer>
+<script>
+{
+const secs=[...document.querySelectorAll("main section")],toc=document.getElementById("toc");
+toc.innerHTML=secs.map((s,i)=>`<a href="#${s.id}"><small>${i+1}</small>${s.querySelector("h2").textContent}</a>`).join("");
+const links=[...toc.querySelectorAll("a")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id))}})},{rootMargin:"-30% 0px -60% 0px"});
+secs.forEach(s=>io.observe(s));
+document.getElementById("q").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();let n=0;
+ secs.forEach((s,i)=>{const hit=!q||s.textContent.toLowerCase().includes(q);s.classList.toggle("hidden",!hit);links[i].classList.toggle("hidden",!hit);if(hit)n++});
+ document.getElementById("nores").classList.toggle("hidden",n>0)});
+}
+</script></body></html>

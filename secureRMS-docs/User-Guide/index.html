@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>secureRMS Marhala User Guide</title>
+<meta name="claude:search" content="Dark user guide for secureRMS Marhala with chapters, numbered steps and tips.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, experienced hotel-systems writer
+   IDEA: a chaptered binder from the Pegasus documentation shelf
+   PICTURE: tables, drawn screens and diagrams beside the text
+   COLOUR and TYPE: Pegasus2 navy, teal and amber; Space Grotesk, Inter, JetBrains Mono
+   LAYOUT: sticky contents on the left, one reading column */
+
+:root{color-scheme:dark;--bg:#080d1a;--bg2:#0a1020;--card:#101a31;--card2:#13203b;--line:#1e2a46;--line2:#263455;--ink:#eef3fb;--ink2:#c6d2e6;--muted:#8193b2;--amber:#e6a93e;--teal:#2ed6a8;--blue:#5b9bff;--red:#f2706e;--d:"Space Grotesk",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--d);margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}h3{font-size:19px;margin:30px 0 8px}
+a{color:var(--blue)}
+.nav{position:sticky;top:0;z-index:5;background:rgba(8,13,26,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:16px;padding:10px max(4vw,16px)}
+.nav img{height:34px;width:auto;display:block;padding-right:14px;border-right:1px solid var(--line2)}
+.nav b{font:700 17px var(--d)}.nav b span{color:var(--teal)}
+.nav input{margin-left:auto;font:16px Inter,sans-serif;min-height:42px;width:min(260px,45vw);padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--ink)}
+.nav input:focus-visible,.toc a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.hero{padding:clamp(36px,5vw,64px) max(4vw,16px);background:radial-gradient(800px 420px at 85% 0%,rgba(46,214,168,.14),transparent 60%);border-bottom:1px solid var(--line)}
+.hero p{color:var(--ink2);font-size:18px;max-width:64ch;margin:14px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.meta span{font:500 13px var(--m);color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:4px 12px}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:36px max(4vw,16px) 60px}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow-y:auto;font-size:15px}
+.toc a{display:block;color:var(--ink2);text-decoration:none;padding:7px 10px;border-radius:8px;border-left:2px solid transparent}
+.toc a:hover{background:var(--card);color:var(--ink)}.toc a.on{border-left-color:var(--teal);color:var(--ink);background:var(--card)}
+.toc small{font:500 13px var(--m);color:var(--muted);margin-right:6px}
+main{max-width:780px}
+main section{padding-bottom:30px;margin-bottom:34px;border-bottom:1px solid var(--line)}
+.ch{font:500 13px var(--m);color:var(--amber);display:block;margin-bottom:6px}
+main p{color:var(--ink2);margin:10px 0}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:14px 0}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 12px 44px;color:var(--ink2)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:9px;background:var(--card2);border:1px solid var(--line2);display:grid;place-items:center;font:600 14px var(--m);color:var(--teal)}
+ol.steps b,main li b{color:var(--ink)}
+ul.dots{padding-left:20px;color:var(--ink2)}ul.dots li{margin:4px 0}
+.ui{font:500 14px var(--m);background:var(--card2);border:1px solid var(--line2);border-radius:6px;padding:1px 7px;color:var(--ink);white-space:nowrap}
+.tip,.warn{border-radius:12px;padding:14px 16px;margin:16px 0;font-size:15.5px;color:var(--ink2)}
+.tip{background:rgba(46,214,168,.08);border:1px solid rgba(46,214,168,.3)}.warn{background:rgba(230,169,62,.08);border:1px solid rgba(230,169,62,.35)}
+.tip b,.warn b{color:var(--ink)}
+figure{margin:20px 0;background:var(--card);border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:10px 14px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.mock{padding:14px}
+.chrome{display:flex;align-items:center;gap:7px;padding:9px 14px;background:var(--card2);border-bottom:1px solid var(--line)}
+.chrome i{width:9px;height:9px;border-radius:50%;background:var(--line2)}.chrome span{margin-left:8px;font:13px var(--m);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13.5px}
+tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+.pill{font:500 13px var(--m);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t{background:rgba(46,214,168,.14);color:var(--teal)}.a{background:rgba(230,169,62,.15);color:var(--amber)}.b{background:rgba(91,155,255,.15);color:var(--blue)}.r{background:rgba(242,112,110,.15);color:var(--red)}
+.layout{display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:220px;font-size:14px}
+.layout div{border:1px dashed var(--line2);margin:6px;border-radius:8px;padding:10px;color:var(--ink2)}
+.layout .top{grid-column:1/-1}.layout b{display:block;color:var(--teal);font:500 13px var(--m)}
+details.q{border-bottom:1px solid var(--line);padding:12px 0}details.q summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.hidden{display:none}
+.nores{color:var(--muted);padding:20px;border:1px dashed var(--line2);border-radius:12px}
+footer{padding:28px max(4vw,16px);color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+footer img{height:38px;width:auto;display:block;margin-bottom:10px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.toc{position:static;max-height:none;display:flex;gap:4px;overflow-x:auto}.toc a{flex:none;border-left:0}.toc small{display:none}}
+@media(max-width:600px){.nav img{display:none}.layout{grid-template-columns:1fr}.layout .top{grid-column:auto}}
+@media print{.nav,.toc{display:none}.wrap{display:block}figure,section{break-inside:avoid}}
+
+</style></head><body>
+<nav class="nav"><div class="in"><img src="logo.png" alt="Pegasus Hospitality"><b>secure<span>RMS</span> User Guide</b><input type="search" id="q" placeholder="Search this document" aria-label="Search this document"></div></nav>
+<header class="hero"><h1>secureRMS Marhala User Guide</h1><p>How to use Marhala day to day: bookings, hotels, rates, allotments, closures, clients, finance, team and settings.</p><div class="meta"><span>Version 1.0</span><span>December 2026</span><span>15 chapters</span></div></header>
+<div class="wrap"><nav class="toc" id="toc" aria-label="Contents"></nav><main id="main">
+<section id="g0"><span class="ch">Chapter 1</span><h2>Signing in and Moving Around</h2><p>Open your company’s Marhala address and sign in with your e-mail and password. The side menu shows only what your role allows. Everything has a keyboard shortcut: press <kbd>g</kbd> then a letter, such as <kbd>g</kbd> <kbd>r</kbd> for Reservations, or <kbd>n</kbd> for a new reservation. Change your own password from <span class="ui">Password</span> at the bottom of the menu.</p><div class="scroll"><table><thead><tr><th>Shortcut</th><th>Opens</th></tr></thead><tbody><tr><td>g d</td><td>Dashboard</td></tr><tr><td>g r</td><td>Reservations</td></tr><tr><td>g a</td><td>Availability</td></tr><tr><td>g h</td><td>Hotels</td></tr><tr><td>g p</td><td>Rates</td></tr><tr><td>g l</td><td>Allotments</td></tr><tr><td>g c</td><td>Closures</td></tr><tr><td>g g</td><td>Agents</td></tr><tr><td>g f</td><td>Finance</td></tr><tr><td>g t</td><td>Team</td></tr><tr><td>g s</td><td>Settings</td></tr><tr><td>n</td><td>New reservation</td></tr></tbody></table></div></section><section id="g1"><span class="ch">Chapter 2</span><h2>The Dashboard</h2><p>The top row shows today’s arrivals, guests in house and departures. People who can see finance also get this year’s revenue, gross profit, margin and money owed by clients; click any of them to open Finance. Below is <span class="ui">Next 7 Nights · Rooms Left</span> for every hotel. Click a hotel to open its availability.</p></section><section id="g2"><span class="ch">Chapter 3</span><h2>Making a Reservation</h2><ol class="steps"><li>Press <kbd>n</kbd> or click <span class="ui">New Reservation</span>.</li><li>Enter the arrival date and the number of nights. The departure fills itself.</li><li>Choose the client, the hotel and a rate code. Without a rate code, type a manual price on each room line.</li><li>Choose the status: tentative or confirmed. A contracted hotel with no block is booked <span class="ui">On request</span> automatically.</li><li>Enter the guest or group name, nationality and phone.</li><li>Add a room line for each room type: number of rooms, meal plan, adults and children. <kbd>Alt</kbd>+<kbd>N</kbd> adds another line.</li><li>Tick any special requests, such as an extra bed. Chargeable ones are added to the total.</li><li>Add guest names (one per line), remarks and the hotel’s confirmation number if you have it.</li><li>Check the total and the rooms-left message, then save with <kbd>Ctrl</kbd>+<kbd>Enter</kbd>.</li></ol><div class="tip">Untick <span class="ui">Prices exclude VAT</span> if your rate code already includes VAT. If a room line has more guests than the room type allows, Marhala warns you but still saves.</div><div class="warn">Saved bookings cannot be edited or cancelled from a screen in this version. Check the dates, client and rooms before you save.</div></section><section id="g3"><span class="ch">Chapter 4</span><h2>On-Request Hotels</h2><p>A contracted hotel with no allotment has no rooms of its own in Marhala. The booking is saved as <span class="ui">On request</span>, and the hotel confirms it after you send it. If the hotel is on OPERA with live lookup switched on, click <span class="ui">Check live availability</span> to see its rooms and nightly prices before you send.</p></section><section id="g4"><span class="ch">Chapter 5</span><h2>Finding Bookings</h2><p><span class="ui">Reservations</span> lists every booking with its number, guest, client, hotel, stay, rooms, status and total. Search by guest or reservation number. The <span class="ui">Hotel PMS</span> column shows whether the booking reached the hotel’s OPERA; if it did not, it shows <span class="ui">Error</span> and a <span class="ui">Send again</span> button, which also shows OPERA’s reason.</p></section><section id="g5"><span class="ch">Chapter 6</span><h2>Hotels and Room Types</h2><ol class="steps"><li>Open <span class="ui">Hotels</span> and click <span class="ui">Add Hotel</span>.</li><li>Choose <span class="ui">Managed hotel</span> (your own rooms) or <span class="ui">Contracted hotel</span> (rooms you buy).</li><li>Fill in the details, the time zone and the logo.</li><li>Add each room type with its code, physical rooms, maximum guests, maximum adults and children, and the age up to which a guest counts as a child.</li><li>Add the hotel’s special requests, such as extra bed or late check-out, and say which are chargeable.</li><li>If the hotel is on OPERA, fill in the interface section and save. Then map each room type to its OPERA code.</li></ol><div class="tip">A wholesaler’s contracted hotels must stay within the wholesale contract’s total rooms. Pegasus can top the contract up.</div></section><section id="g6"><span class="ch">Chapter 7</span><h2>Rate Codes</h2><ol class="steps"><li>Open <span class="ui">Rates</span> and click <span class="ui">New</span>.</li><li>Choose the hotel, give the code a name and choose the currency.</li><li>Choose who it is for: public (all clients), a market (guest nationality) or one client.</li><li>Add lines: room type, meal plan, first night, last night, room price per night and meals per person per night.</li><li>If the hotel is on OPERA, enter its rate codes for room only, breakfast, half board and full board.</li><li>Save.</li></ol><div class="tip">Both dates are nights stayed, and both are included. A line from 1 to 28 February covers the night of the 28th.</div></section><section id="g7"><span class="ch">Chapter 8</span><h2>Allotments</h2><ol class="steps"><li>Open <span class="ui">Allotments</span> and click <span class="ui">New Allotment</span>.</li><li>Choose the contracted hotel and the supplier (the hotel directly, or a supplier from Agents).</li><li>Enter the name or contract number, the first night and the check-out date.</li><li>Add each room type with rooms per night and cost per night.</li><li>Set the release date: unsold rooms go back to the hotel then.</li><li>Save.</li></ol><div class="tip">Cost per night is what the ledger uses as the cost of every booking sold from this block. Get it right before bookings arrive.</div></section><section id="g8"><span class="ch">Chapter 9</span><h2>Closures</h2><p><span class="ui">Closures</span> takes rooms out of sale for maintenance or owner use. Choose the hotel, the room type (or all types), the dates and the number of rooms, then press <kbd>Enter</kbd>. The rooms disappear from availability for those nights. Delete a closure to put them back.</p></section><section id="g9"><span class="ch">Chapter 10</span><h2>Clients and Suppliers</h2><p><span class="ui">Agents</span> holds the companies you sell to and buy from. Each is a client, a supplier or both, with a country and an e-mail address. Add one here before you choose it on a booking or an allotment, or give it its own login under Team.</p></section><section id="g10"><span class="ch">Chapter 11</span><h2>Finance</h2><ol class="steps"><li>Open <span class="ui">Finance</span> (owners, admins and accounts).</li><li>Choose the period: this year, last year or your own dates.</li><li>Read revenue, cost of rooms, gross profit, margin, money owed by clients and to suppliers, and cash.</li><li>Click any figure or row to see the postings behind it, and from there the booking.</li><li>Open <span class="ui">Statements</span> for the profit and loss and balance sheet, and <span class="ui">Ledger</span> for the trial balance and journal.</li></ol><div class="tip">If figures look wrong after rates or blocks were corrected, use <span class="ui">Re-post every confirmed reservation</span>. It rebuilds the ledger without posting anything twice.</div></section><section id="g11"><span class="ch">Chapter 12</span><h2>Sending Journals to Your Accounting System</h2><p><span class="ui">Finance → External</span> connects Marhala to your own accounting system. Enter the HTTPS address your developers give you and a signing key, map Marhala’s account codes to yours, then send a test event. Journals, invoices, bills and payments then go there automatically; failures are retried and listed under <span class="ui">Delivery status</span>. If you have no system to connect, download the journal as a CSV instead.</p></section><section id="g12"><span class="ch">Chapter 13</span><h2>Team and Rights</h2><ol class="steps"><li>Open <span class="ui">Team</span> (owners and admins) and click <span class="ui">Add a person</span>.</li><li>Enter their name and e-mail, choose a role and the hotels they may work on (all hotels, or a list).</li><li>For a client’s login, choose <span class="ui">Client / wholesaler login</span> and the client.</li><li>Tick <span class="ui">Email them the sign-in details</span> if your company’s e-mail is set up; otherwise pass the temporary password on in person or by phone.</li><li>To give or take away a single right, open the person and change it.</li></ol></section><section id="g13"><span class="ch">Chapter 14</span><h2>Activity Log</h2><p><span class="ui">Activity Log</span> shows who changed what and when, with each field’s old and new value. It is written inside the database, so changes from any screen or import are caught.</p></section><section id="g14"><span class="ch">Chapter 15</span><h2>Settings</h2><p><span class="ui">Settings</span> has three parts. <span class="ui">Appearance</span>: the colour scheme and light or dark mode, for you or as the company default. <span class="ui">Language</span>: English or Arabic, for you or the company. <span class="ui">Translations</span>: type your company’s own wording for any text in either language; empty boxes keep the built-in text. Owners and admins also set the company’s outgoing e-mail here.</p></section>
+<div class="nores hidden" id="nores">Nothing here matches that. Try a simpler word.</div>
+</main></div>
+<footer><img src="logo.png" alt="Pegasus Hospitality">secureRMS Marhala User Guide · December 2026 · Pegasus Hospitality. Names and figures in examples are sample data.</footer>
+<script>
+{
+const secs=[...document.querySelectorAll("main section")],toc=document.getElementById("toc");
+toc.innerHTML=secs.map((s,i)=>`<a href="#${s.id}"><small>${i+1}</small>${s.querySelector("h2").textContent}</a>`).join("");
+const links=[...toc.querySelectorAll("a")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id))}})},{rootMargin:"-30% 0px -60% 0px"});
+secs.forEach(s=>io.observe(s));
+document.getElementById("q").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();let n=0;
+ secs.forEach((s,i)=>{const hit=!q||s.textContent.toLowerCase().includes(q);s.classList.toggle("hidden",!hit);links[i].classList.toggle("hidden",!hit);if(hit)n++});
+ document.getElementById("nores").classList.toggle("hidden",n>0)});
+}
+</script></body></html>
