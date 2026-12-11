@@ -882,6 +882,69 @@
   ]
  },
  {
+  "n": "secureBizTalk",
+  "t": "Integration hub and Gulf e-invoicing",
+  "c": "#7fd1ff",
+  "docs": [
+   {
+    "d": "Brochure",
+    "folder": "Brochure"
+   },
+   {
+    "d": "Sales Deck",
+    "folder": "Sales-Deck"
+   },
+   {
+    "d": "Handout",
+    "folder": "Handout"
+   },
+   {
+    "d": "User Guide",
+    "folder": "User-Guide"
+   },
+   {
+    "d": "Knowledge Base",
+    "folder": "Knowledge-Base"
+   },
+   {
+    "d": "Functional Design",
+    "folder": "Functional-Design"
+   },
+   {
+    "d": "Change Log",
+    "folder": "Change-Log"
+   },
+   {
+    "d": "System Requirements",
+    "folder": "System-Requirements"
+   },
+   {
+    "d": "Installation Guide",
+    "folder": "Installation-Guide"
+   },
+   {
+    "d": "Diagrams",
+    "folder": "Diagrams"
+   },
+   {
+    "d": "Technical Design",
+    "folder": "Technical-Design"
+   },
+   {
+    "d": "Database Layout",
+    "folder": "Database-Layout"
+   },
+   {
+    "d": "API Reference",
+    "folder": "API-Reference"
+   },
+   {
+    "d": "Code Layout",
+    "folder": "Code-Layout"
+   }
+  ]
+ },
+ {
   "n": "secureSuite",
   "t": "Suite-wide packs: sales deck, training, acceptance tests and the capability showcase",
   "c": "#9fb3d6",

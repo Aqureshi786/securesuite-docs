@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>secureBizTalk Functional Design</title>
+<meta name="claude:search" content="Dark functional design for secureBizTalk: users, numbered functions, business rules, suite links and non-functional requirements.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, experienced hotel-systems writer
+   IDEA: a chaptered binder from the Pegasus documentation shelf
+   PICTURE: tables, drawn screens and diagrams beside the text
+   COLOUR and TYPE: Pegasus2 navy, teal and amber; Space Grotesk, Inter, JetBrains Mono
+   LAYOUT: sticky contents on the left, one reading column */
+
+:root{color-scheme:dark;--bg:#080d1a;--bg2:#0a1020;--card:#101a31;--card2:#13203b;--line:#1e2a46;--line2:#263455;--ink:#eef3fb;--ink2:#c6d2e6;--muted:#8193b2;--amber:#e6a93e;--teal:#2ed6a8;--blue:#5b9bff;--red:#f2706e;--d:"Space Grotesk",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--d);margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}h3{font-size:19px;margin:30px 0 8px}
+a{color:var(--blue)}
+.nav{position:sticky;top:0;z-index:5;background:rgba(8,13,26,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:16px;padding:10px max(4vw,16px)}
+.nav img{height:34px;width:auto;display:block;padding-right:14px;border-right:1px solid var(--line2)}
+.nav b{font:700 17px var(--d)}.nav b span{color:var(--teal)}
+.nav input{margin-left:auto;font:16px Inter,sans-serif;min-height:42px;width:min(260px,45vw);padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--ink)}
+.nav input:focus-visible,.toc a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.hero{padding:clamp(36px,5vw,64px) max(4vw,16px);background:radial-gradient(800px 420px at 85% 0%,rgba(46,214,168,.14),transparent 60%);border-bottom:1px solid var(--line)}
+.hero p{color:var(--ink2);font-size:18px;max-width:64ch;margin:14px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.meta span{font:500 13px var(--m);color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:4px 12px}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:36px max(4vw,16px) 60px}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow-y:auto;font-size:15px}
+.toc a{display:block;color:var(--ink2);text-decoration:none;padding:7px 10px;border-radius:8px;border-left:2px solid transparent}
+.toc a:hover{background:var(--card);color:var(--ink)}.toc a.on{border-left-color:var(--teal);color:var(--ink);background:var(--card)}
+.toc small{font:500 13px var(--m);color:var(--muted);margin-right:6px}
+main{max-width:780px}
+main section{padding-bottom:30px;margin-bottom:34px;border-bottom:1px solid var(--line)}
+.ch{font:500 13px var(--m);color:var(--amber);display:block;margin-bottom:6px}
+main p{color:var(--ink2);margin:10px 0}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:14px 0}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 12px 44px;color:var(--ink2)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:9px;background:var(--card2);border:1px solid var(--line2);display:grid;place-items:center;font:600 14px var(--m);color:var(--teal)}
+ol.steps b,main li b{color:var(--ink)}
+ul.dots{padding-left:20px;color:var(--ink2)}ul.dots li{margin:4px 0}
+.ui{font:500 14px var(--m);background:var(--card2);border:1px solid var(--line2);border-radius:6px;padding:1px 7px;color:var(--ink);white-space:nowrap}
+.tip,.warn{border-radius:12px;padding:14px 16px;margin:16px 0;font-size:15.5px;color:var(--ink2)}
+.tip{background:rgba(46,214,168,.08);border:1px solid rgba(46,214,168,.3)}.warn{background:rgba(230,169,62,.08);border:1px solid rgba(230,169,62,.35)}
+.tip b,.warn b{color:var(--ink)}
+figure{margin:20px 0;background:var(--card);border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:10px 14px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.mock{padding:14px}
+.chrome{display:flex;align-items:center;gap:7px;padding:9px 14px;background:var(--card2);border-bottom:1px solid var(--line)}
+.chrome i{width:9px;height:9px;border-radius:50%;background:var(--line2)}.chrome span{margin-left:8px;font:13px var(--m);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13.5px}
+tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+.pill{font:500 13px var(--m);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t{background:rgba(46,214,168,.14);color:var(--teal)}.a{background:rgba(230,169,62,.15);color:var(--amber)}.b{background:rgba(91,155,255,.15);color:var(--blue)}.r{background:rgba(242,112,110,.15);color:var(--red)}
+.layout{display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:220px;font-size:14px}
+.layout div{border:1px dashed var(--line2);margin:6px;border-radius:8px;padding:10px;color:var(--ink2)}
+.layout .top{grid-column:1/-1}.layout b{display:block;color:var(--teal);font:500 13px var(--m)}
+details.q{border-bottom:1px solid var(--line);padding:12px 0}details.q summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.hidden{display:none}
+.nores{color:var(--muted);padding:20px;border:1px dashed var(--line2);border-radius:12px}
+footer{padding:28px max(4vw,16px);color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+footer img{height:38px;width:auto;display:block;margin-bottom:10px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.toc{position:static;max-height:none;display:flex;gap:4px;overflow-x:auto}.toc a{flex:none;border-left:0}.toc small{display:none}}
+@media(max-width:600px){.nav img{display:none}.layout{grid-template-columns:1fr}.layout .top{grid-column:auto}}
+@media print{.nav,.toc{display:none}.wrap{display:block}figure,section{break-inside:avoid}}
+
+</style></head><body>
+<nav class="nav"><div class="in"><img src="logo.png" alt="Pegasus Hospitality"><b>secure<span>BizTalk</span> Functional Design</b><input type="search" id="q" placeholder="Search this document" aria-label="Search this document"></div></nav>
+<header class="hero"><h1>secureBizTalk Functional Design</h1><p>What secureBizTalk does and the rules it follows, with numbered functions for test cases and change requests.</p><div class="meta"><span>Version 1.0</span><span>December 2026</span><span>30 functions</span></div></header>
+<div class="wrap"><nav class="toc" id="toc" aria-label="Contents"></nav><main id="main">
+<section id="scope"><span class="ch">Section 1</span><h2>Scope</h2><p>secureBizTalk covers turning invoices from hotel systems into Gulf-compliant e-invoices (tax, document, hash chain, counter, QR, signing and submission through injected adapters), an audit ledger with reconciliation, a catalogue of hotel interfaces with sandbox and live profiles, a posting log for messages between systems, manual import of paper and PDF invoices, hotel and operator consoles, licences and API keys, and an MCP server for AI agents. It does not replace the source systems’ own folios, checks or accounts.</p></section><section id="users"><span class="ch">Section 2</span><h2>Users</h2><div class="scroll"><table class="tbl "><thead><tr><th>Role</th><th>Main tasks</th></tr></thead><tbody><tr><td>Hotel finance</td><td>Watches today’s documents, rejects and the reconciliation, and prints or reissues invoices.</td></tr><tr><td>Hotel IT</td><td>Chooses the interfaces the hotel runs, tests them in the sandbox and switches them to live.</td></tr><tr><td>Source systems</td><td>PMS, POS, spa, procurement and finance post invoices with their own API key.</td></tr><tr><td>Accounts payable</td><td>Brings in paper and PDF supplier invoices through Manual invoice.</td></tr><tr><td>Pegasus operator</td><td>Creates tenants, issues API keys and licences, sets each hotel’s web link and manages other operators.</td></tr><tr><td>AI agent</td><td>Previews and checks invoices through the MCP tools; records and submits only with a tenant key.</td></tr></tbody></table></div></section><section id="fr"><span class="ch">Section 3</span><h2>Functions</h2><h3>Invoice Intake</h3><div class="scroll"><table class="tbl "><thead><tr><th>ID</th><th>Function</th></tr></thead><tbody><tr><td><b>INV-01</b></td><td>Accept a normalized invoice from any source system with its API key.</td></tr><tr><td><b>INV-02</b></td><td>Make each invoice unique by source system, document type and source reference; a resend returns the existing document.</td></tr><tr><td><b>INV-03</b></td><td>Support invoices, credit notes and debit notes, B2B and B2C.</td></tr><tr><td><b>INV-04</b></td><td>Break package lines into their components before tax.</td></tr><tr><td><b>INV-05</b></td><td>Look up a document by source reference.</td></tr></tbody></table></div><h3>Tax and Documents</h3><div class="scroll"><table class="tbl "><thead><tr><th>ID</th><th>Function</th></tr></thead><tbody><tr><td><b>TAX-01</b></td><td>VAT by jurisdiction: SA 15, AE 5, BH 10, OM 5, QA and KW 0 until in force.</td></tr><tr><td><b>TAX-02</b></td><td>Tourism and municipality fees as separate lines, out of scope unless marked taxable.</td></tr><tr><td><b>TAX-03</b></td><td>Tax subtotals per category and rate; exact totals rounded half-up to two places.</td></tr><tr><td><b>DOC-01</b></td><td>ZATCA UBL 2.1 with SHA-256 hash, previous-hash chain and counter per seller unit.</td></tr><tr><td><b>DOC-02</b></td><td>ZATCA QR code with tags 1 to 8.</td></tr><tr><td><b>DOC-03</b></td><td>Peppol PINT-AE document for the UAE.</td></tr><tr><td><b>DOC-04</b></td><td>Generic Gulf VAT invoice with QR for Bahrain, Oman, Qatar and Kuwait.</td></tr><tr><td><b>DOC-05</b></td><td>Bilingual Arabic and English readable invoice for Saudi Arabia.</td></tr></tbody></table></div><h3>Signing and Submission</h3><div class="scroll"><table class="tbl "><thead><tr><th>ID</th><th>Function</th></tr></thead><tbody><tr><td><b>SUB-01</b></td><td>Signer and transport are plug-ins; only the null signer is wired today.</td></tr><tr><td><b>SUB-02</b></td><td>Unsigned documents are marked built and never reported as cleared.</td></tr><tr><td><b>SUB-03</b></td><td>Government simulator with ZATCA clearance, reporting and Peppol response shapes.</td></tr><tr><td><b>SUB-04</b></td><td>Submit pending documents and track each submission.</td></tr><tr><td><b>SUB-05</b></td><td>Rollout phases by country.</td></tr></tbody></table></div><h3>Ledger and Reconciliation</h3><div class="scroll"><table class="tbl "><thead><tr><th>ID</th><th>Function</th></tr></thead><tbody><tr><td><b>LED-01</b></td><td>Record every document with hash, previous hash, counter, status and gateway response.</td></tr><tr><td><b>LED-02</b></td><td>Verify the chain end to end.</td></tr><tr><td><b>LED-03</b></td><td>Reconcile sent against accepted, counter gaps and chain breaks.</td></tr><tr><td><b>LED-04</b></td><td>Source reporting: source documents without an e-invoice.</td></tr></tbody></table></div><h3>Interfaces and Consoles</h3><div class="scroll"><table class="tbl "><thead><tr><th>ID</th><th>Function</th></tr></thead><tbody><tr><td><b>INT-01</b></td><td>Catalogue of interfaces by category with set-up fields, secrets marked.</td></tr><tr><td><b>INT-02</b></td><td>Per-hotel interfaces: add, configure, remove and restore.</td></tr><tr><td><b>INT-03</b></td><td>Sandbox and live profiles per interface; sandbox runs a real transaction through the pipeline.</td></tr><tr><td><b>INT-04</b></td><td>Posting log of messages between any two systems.</td></tr><tr><td><b>INT-05</b></td><td>Manual invoice import with OCR in English and Arabic and a review form.</td></tr><tr><td><b>ADM-01</b></td><td>Operator console: tenants, API keys, rotation, licences, web links, operators with one-time passwords.</td></tr><tr><td><b>ADM-02</b></td><td>Hotel web links that accept only that hotel’s key.</td></tr><tr><td><b>ADM-03</b></td><td>MCP server with tools, resources and prompts for AI agents.</td></tr></tbody></table></div></section><section id="rules"><span class="ch">Section 4</span><h2>Business Rules</h2><div class="scroll"><table class="tbl "><thead><tr><th>Rule</th><th>Detail</th></tr></thead><tbody><tr><td>Money</td><td>Amounts are decimal strings in the invoice currency’s major unit; computed exactly and rounded half-up to two places.</td></tr><tr><td>Uniqueness</td><td>Source system + document type + source reference identify an invoice.</td></tr><tr><td>Jurisdiction</td><td>Taken from the invoice, else from the seller’s country.</td></tr><tr><td>B2B</td><td>A B2B invoice needs the buyer’s VAT number and goes for clearance in Saudi Arabia; B2C is reported.</td></tr><tr><td>Chain</td><td>The ZATCA counter and hash chain are kept per tenant and seller VAT number.</td></tr><tr><td>Honest status</td><td>A document is never shown as cleared or reported until the authority says so.</td></tr><tr><td>Secrets</td><td>Never logged or returned; a blank field on update keeps the stored value.</td></tr></tbody></table></div></section><section id="suite"><span class="ch">Section 5</span><h2>Links to Other Apps</h2><div class="scroll"><table class="tbl "><thead><tr><th>App</th><th>What passes between them</th></tr></thead><tbody><tr><td>securePMS and Oracle OPERA</td><td>Settled folios in as invoices; interface catalogue entries for both.</td></tr><tr><td>securePOS and MICROS Simphony</td><td>Closed checks in as simplified invoices.</td></tr><tr><td>secureSPA</td><td>Spa bills in as invoices.</td></tr><tr><td>secureFIN and other finance systems</td><td>Supplier and sales invoices; a set-up tool configures secureFIN to post to the hub.</td></tr><tr><td>secureRMS Marhala</td><td>Listed as a PMS, CRS and channel source in the catalogue.</td></tr><tr><td>Government</td><td>ZATCA, Peppol PINT-AE, NTMP, Shomoos and Nusuk, Muqeem, DTCM and Tourism Dirham entries, each with a sandbox.</td></tr></tbody></table></div></section><section id="nfr"><span class="ch">Section 6</span><h2>Non-Functional Requirements</h2><div class="scroll"><table class="tbl "><thead><tr><th>Area</th><th>Requirement</th></tr></thead><tbody><tr><td>Correctness</td><td>Deterministic core with its own test suite; no network needed to test.</td></tr><tr><td>Security</td><td>AES-256-GCM for secrets; API keys stored as salted SHA-256 hashes.</td></tr><tr><td>Isolation</td><td>Each hotel link accepts only that hotel’s key.</td></tr><tr><td>Audit</td><td>Append-only ledger with a verifiable chain.</td></tr><tr><td>Language</td><td>Arabic and English documents and OCR.</td></tr><tr><td>Dependencies</td><td>Runs on Python and the standard library plus FastAPI; OCR and the local AI model are optional.</td></tr></tbody></table></div></section><section id="open"><span class="ch">Section 7</span><h2>Open Points</h2><ul class="dots"><li>Signing with the seller’s ZATCA certificate is not wired yet; every document is built and unsigned until it is.</li><li>Live ZATCA and UAE service provider endpoints are configured per seller at go-live; until then submissions go to the built-in simulator.</li><li>Live connection adapters for catalogue interfaces are wired per site; every entry has a sandbox today.</li><li>The ledger is SQLite on the hub server; there is no move to PostgreSQL yet.</li><li>Reading scanned invoices needs the optional OCR packages and a local AI model on the server.</li></ul></section>
+<div class="nores hidden" id="nores">Nothing here matches that. Try a simpler word.</div>
+</main></div>
+<footer><img src="logo.png" alt="Pegasus Hospitality">secureBizTalk Functional Design · December 2026 · Pegasus Hospitality. Names and figures in examples are sample data.</footer>
+<script>
+{
+const secs=[...document.querySelectorAll("main section")],toc=document.getElementById("toc");
+toc.innerHTML=secs.map((s,i)=>`<a href="#${s.id}"><small>${i+1}</small>${s.querySelector("h2").textContent}</a>`).join("");
+const links=[...toc.querySelectorAll("a")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id))}})},{rootMargin:"-30% 0px -60% 0px"});
+secs.forEach(s=>io.observe(s));
+document.getElementById("q").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();let n=0;
+ secs.forEach((s,i)=>{const hit=!q||s.textContent.toLowerCase().includes(q);s.classList.toggle("hidden",!hit);links[i].classList.toggle("hidden",!hit);if(hit)n++});
+ document.getElementById("nores").classList.toggle("hidden",n>0)});
+}
+</script></body></html>
