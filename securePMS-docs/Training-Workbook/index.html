@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>securePMS Training Workbook</title>
+<meta name="claude:search" content="A dark hands-on securePMS training workbook: ten lessons from sign-in to night audit, each with a practice exercise in the training hotel, real screenshots, common mistakes, self-check questions and a printable trainer sign-off list.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm staff manual written by an experienced front office trainer
+   IDEA: the binder kept behind the front desk, chapter tabs down the side
+   PICTURE: real securePMS screenshots and small drawn screens beside numbered steps
+   COLOUR and TYPE: Pegasus2 navy with teal and amber; Space Grotesk headings, Inter body, JetBrains Mono for keys and fields
+   LAYOUT: sticky chapter list on the left, one reading column, figures breaking wider */
+:root{color-scheme:dark;--bg:#080d1a;--bg2:#0a1020;--card:#101a31;--card2:#13203b;--line:#1e2a46;--line2:#263455;--ink:#eef3fb;--ink2:#c6d2e6;--muted:#8193b2;--amber:#e6a93e;--teal:#2ed6a8;--blue:#5b9bff;--red:#f2706e;--d:"Space Grotesk",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--d);margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}h3{font-size:19px;margin:30px 0 8px}
+a{color:var(--blue)}
+.nav{position:sticky;top:0;z-index:5;background:rgba(8,13,26,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:16px;padding:10px max(4vw,16px)}
+.nav img{height:34px;width:auto;display:block;padding-right:14px;border-right:1px solid var(--line2)}
+.nav b{font:700 17px var(--d)}.nav b span{color:var(--teal)}
+.nav input{margin-left:auto;font:16px Inter,sans-serif;min-height:42px;width:min(260px,45vw);padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--ink)}
+.nav input:focus-visible,.toc a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.hero{padding:clamp(36px,5vw,64px) max(4vw,16px);background:radial-gradient(800px 420px at 85% 0%,rgba(46,214,168,.14),transparent 60%);border-bottom:1px solid var(--line)}
+.hero p{color:var(--ink2);font-size:18px;max-width:64ch;margin:14px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.meta span{font:500 13px var(--m);color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:4px 12px}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:36px max(4vw,16px) 60px}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow-y:auto;font-size:15px}
+.toc a{display:block;color:var(--ink2);text-decoration:none;padding:7px 10px;border-radius:8px;border-left:2px solid transparent}
+.toc a:hover{background:var(--card);color:var(--ink)}.toc a.on{border-left-color:var(--teal);color:var(--ink);background:var(--card)}
+.toc small{font:500 13px var(--m);color:var(--muted);margin-right:6px}
+main{max-width:780px}
+main section{padding-bottom:30px;margin-bottom:34px;border-bottom:1px solid var(--line)}
+.ch{font:500 13px var(--m);color:var(--amber);display:block;margin-bottom:6px}
+main p{color:var(--ink2);margin:10px 0}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:14px 0}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 12px 44px;color:var(--ink2)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:9px;background:var(--card2);border:1px solid var(--line2);display:grid;place-items:center;font:600 14px var(--m);color:var(--teal)}
+ol.steps b,main li b{color:var(--ink)}
+ul.dots{padding-left:20px;color:var(--ink2)}ul.dots li{margin:4px 0}
+.ui{font:500 14px var(--m);background:var(--card2);border:1px solid var(--line2);border-radius:6px;padding:1px 7px;color:var(--ink);white-space:nowrap}
+.tip,.warn{border-radius:12px;padding:14px 16px;margin:16px 0;font-size:15.5px;color:var(--ink2)}
+.tip{background:rgba(46,214,168,.08);border:1px solid rgba(46,214,168,.3)}.warn{background:rgba(230,169,62,.08);border:1px solid rgba(230,169,62,.35)}
+.tip b,.warn b{color:var(--ink)}
+figure{margin:20px 0;background:var(--card);border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:10px 14px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.mock{padding:14px}
+.chrome{display:flex;align-items:center;gap:7px;padding:9px 14px;background:var(--card2);border-bottom:1px solid var(--line)}
+.chrome i{width:9px;height:9px;border-radius:50%;background:var(--line2)}.chrome span{margin-left:8px;font:13px var(--m);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13.5px}
+tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+.pill{font:500 13px var(--m);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t{background:rgba(46,214,168,.14);color:var(--teal)}.a{background:rgba(230,169,62,.15);color:var(--amber)}.b{background:rgba(91,155,255,.15);color:var(--blue)}.r{background:rgba(242,112,110,.15);color:var(--red)}
+.layout{display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:220px;font-size:14px}
+.layout div{border:1px dashed var(--line2);margin:6px;border-radius:8px;padding:10px;color:var(--ink2)}
+.layout .top{grid-column:1/-1}.layout b{display:block;color:var(--teal);font:500 13px var(--m)}
+details.q{border-bottom:1px solid var(--line);padding:12px 0}details.q summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.hidden{display:none}
+.nores{color:var(--muted);padding:20px;border:1px dashed var(--line2);border-radius:12px}
+footer{padding:28px max(4vw,16px);color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+footer img{height:38px;width:auto;display:block;margin-bottom:10px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.toc{position:static;max-height:none;display:flex;gap:4px;overflow-x:auto}.toc a{flex:none;border-left:0}.toc small{display:none}}
+@media(max-width:600px){.nav img{display:none}.layout{grid-template-columns:1fr}.layout .top{grid-column:auto}}
+@media print{.nav,.toc{display:none}.wrap{display:block}figure,section{break-inside:avoid}}
+
+.card{background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:14px 16px;margin:16px 0}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.facts span{font:500 13px var(--m);border:1px solid var(--line2);border-radius:999px;padding:3px 10px;color:var(--ink2)}
+.facts span b{color:var(--amber);font-weight:500}
+.so label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);color:var(--ink2);cursor:pointer}
+.so label:last-child{border-bottom:0}.so input{width:18px;height:18px;margin-top:3px;accent-color:var(--teal)}
+details.q p{margin:6px 0 0}
+.trainee{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.trainee input{font:16px Inter,sans-serif;min-height:42px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--ink);width:min(320px,80vw)}
+.btn{font:600 15px Inter,sans-serif;min-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);cursor:pointer}
+.btn:focus-visible,.trainee input:focus-visible,.so input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+figure a{display:block}
+@media print{.trainee .btn{display:none}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="in"><img src="logo.png" alt="Pegasus Hospitality"><b>secure<span>PMS</span> Training Workbook</b><input type="search" id="q" placeholder="Search the lessons" aria-label="Search the lessons"></div></nav>
+<header class="hero">
+ <h1>securePMS Training Workbook</h1>
+ <p>Ten hands-on lessons for new staff, from the first sign-in to the night audit. You do every exercise yourself in the training hotel, check your understanding with short questions, and your trainer signs each lesson off.</p>
+ <div class="meta"><span>Version 1.0</span><span>12 December 2026</span><span>10 lessons</span><span>About 6 hours in total</span></div>
+</header>
+<div class="wrap">
+<nav class="toc" id="toc" aria-label="Lessons"></nav>
+<main id="main">
+<section id="plan" data-t="plan roles schedule course time trainer">
+ <span class="ch">Before You Start</span><h2>How To Use This Workbook</h2>
+ <p>This workbook turns the securePMS User Guide into hands-on lessons. Each lesson has a goal, an exercise to do yourself in the training hotel, the screens you'll see, the mistakes new staff make most often, questions to check yourself, and a sign-off list for your trainer.</p>
+ <p>Work in the <b>training hotel</b>, never in the live one. Use a made-up trainee guest for every exercise; lessons build on each other, so the guest you create in Lesson 2 is the one you check in, charge and check out later. The full steps and every field are explained in the <a href="https://claude.ai/artifact/NQWEQcPYJVhmFq776fhs4w" target="_blank" rel="noopener">securePMS User Guide</a>; each lesson links to its chapter.</p>
+ <h3>Which Lessons Each Role Takes</h3>
+ <div class="ftab"><table class="fld"><tr><th>Role</th><th>Lessons</th><th>Time</th></tr><tr><td>Front desk agent</td><td>1, 2, 3, 4, 5, 6, 7</td><td>4 h 15 min</td></tr><tr><td>Reservations agent</td><td>1, 2, 3</td><td>1 h 35 min</td></tr><tr><td>Cashier</td><td>1, 5, 6</td><td>1 h 45 min</td></tr><tr><td>Housekeeping supervisor</td><td>1, 8</td><td>0 h 50 min</td></tr><tr><td>Night auditor</td><td>1, 4, 5, 6, 9</td><td>3 h 10 min</td></tr><tr><td>Front office manager</td><td>1, 2, 3, 4, 5, 6, 7, 8, 9, 10</td><td>6 h 10 min</td></tr></table></div>
+ <div class="tip"><b>For trainers.</b> Give each trainee their own user, with the role they'll have on the job. Let them hit the Access Denied page; it teaches the permissions faster than any explanation. Tick the sign-off items only when the trainee does the step without help.</div>
+ <div class="trainee"><input id="who" placeholder="Trainee's name" aria-label="Trainee's name"><button class="btn" id="pr">Print sign-off sheet</button><button class="btn" id="clr">Clear ticks</button></div>
+</section>
+
+<section id="l1" data-t="signing in and finding your way everyone">
+ <span class="ch">Lesson 1</span><h2>Signing In And Finding Your Way</h2>
+ <div class="facts"><span>For <b>Everyone</b></span><span><b>20</b> minutes</span><span><a href="https://claude.ai/artifact/NQWEQcPYJVhmFq776fhs4w#start" target="_blank" rel="noopener">Read in the User Guide</a></span></div>
+ <p><b>Goal.</b> Sign in, change your password, read the dashboard and reach any screen with the menu or a shortcut.</p>
+ <p><b>You'll need.</b> Your own user name and first password from the trainer. Do not share a training login.</p>
+ <h3>Exercise</h3>
+ <ol class="steps"><li>Open the hotel's address and sign in. Choose your own password when asked.</li><li>Read the business date in the amber box and say it out loud to your trainer.</li><li>Find today's arrivals on the dashboard and open one confirmation number.</li><li>Press <span class='ui'>g</span> then <span class='ui'>a</span> to open Due In, then <span class='ui'>g c</span> for Cashiering.</li><li>Open User Administration from the address bar. Read the Access Denied page and click Dashboard.</li></ol>
+ <figure><a href="img/02-dashboard.jpg" target="_blank"><img src="img/02-dashboard.jpg" alt="The dashboard you&#x27;ll see after signing in." loading="lazy"></a><figcaption>The dashboard you'll see after signing in.</figcaption></figure><figure><a href="img/62-access-denied.jpg" target="_blank"><img src="img/62-access-denied.jpg" alt="What happens when you open a screen your user isn&#x27;t allowed to use." loading="lazy"></a><figcaption>What happens when you open a screen your user isn't allowed to use.</figcaption></figure>
+ <div class="tip"><b>You've got it right when</b> you can name the business date, the number of in-house guests and today's arrivals without help.</div>
+ <h3>Common Mistakes</h3>
+ <ul class="dots"><li>Reading the calendar date instead of the business date after midnight.</li><li>Writing your password down at the desk. Use the key button in the top bar to change it whenever you need to.</li></ul>
+ <h3>Check Yourself</h3>
+ <details class="q"><summary>It's 1:30 AM and the night audit hasn't run. Which date does securePMS use for postings?</summary><p>Yesterday's business date, until the audit moves it on.</p></details><details class="q"><summary>You get Access Denied on a screen you need for your job. What do you do?</summary><p>Note the missing right shown on the page and ask your manager to add it in User Administration.</p></details>
+ <h3>Trainer Sign-Off</h3>
+ <div class="card so"><label><input type="checkbox" data-k="l1-0"> Signs in and changes own password</label><label><input type="checkbox" data-k="l1-1"> Reads the business date and dashboard tiles</label><label><input type="checkbox" data-k="l1-2"> Uses at least two shortcuts</label></div>
+</section>
+
+<section id="l2" data-t="creating and finding guest profiles front desk, reservations">
+ <span class="ch">Lesson 2</span><h2>Creating And Finding Guest Profiles</h2>
+ <div class="facts"><span>For <b>Front desk, reservations</b></span><span><b>30</b> minutes</span><span><a href="https://claude.ai/artifact/NQWEQcPYJVhmFq776fhs4w#profile" target="_blank" rel="noopener">Read in the User Guide</a></span></div>
+ <p><b>Goal.</b> Search before creating, create a complete profile, and know which fields check-in will need.</p>
+ <p><b>You'll need.</b> A trainee guest of your own, for example yourself with a made-up passport number.</p>
+ <h3>Exercise</h3>
+ <ol class="steps"><li>Open Front Office › Guest Profiles and search for your trainee guest's last name.</li><li>Click New Profile and fill title, names, e-mail, phone and city.</li><li>Fill Nationality, Document Type, Number, Expiry and Country of Issue.</li><li>Pick two preferences, for example Quiet Room and High Floor.</li><li>Create the profile, then search for it again by e-mail.</li></ol>
+ <figure><a href="img/05-profile-new-filled.jpg" target="_blank"><img src="img/05-profile-new-filled.jpg" alt="A filled New Profile form." loading="lazy"></a><figcaption>A filled New Profile form.</figcaption></figure><figure><a href="img/06-profile-saved.jpg" target="_blank"><img src="img/06-profile-saved.jpg" alt="The saved profile." loading="lazy"></a><figcaption>The saved profile.</figcaption></figure>
+ <div class="tip"><b>You've got it right when</b> your profile opens from a search, with the passport details showing.</div>
+ <h3>Common Mistakes</h3>
+ <ul class="dots"><li>Creating a second profile for a returning guest. Always search first.</li><li>Leaving out the e-mail: the guest then gets no pre-check-in invite, e-folio or mobile key.</li></ul>
+ <h3>Check Yourself</h3>
+ <details class="q"><summary>Which profile fields must be filled before the guest can be checked in?</summary><p>Nationality, document type and document number (unless the rate is HOUSE).</p></details><details class="q"><summary>Which profile type needs the Company field?</summary><p>Company and Travel Agent profiles.</p></details>
+ <h3>Trainer Sign-Off</h3>
+ <div class="card so"><label><input type="checkbox" data-k="l2-0"> Searches before creating</label><label><input type="checkbox" data-k="l2-1"> Creates a complete guest profile with ID</label><label><input type="checkbox" data-k="l2-2"> Finds a profile by e-mail</label></div>
+</section>
+
+<section id="l3" data-t="taking, changing and cancelling a booking front desk, reservations">
+ <span class="ch">Lesson 3</span><h2>Taking, Changing And Cancelling A Booking</h2>
+ <div class="facts"><span>For <b>Front desk, reservations</b></span><span><b>45</b> minutes</span><span><a href="https://claude.ai/artifact/NQWEQcPYJVhmFq776fhs4w#res" target="_blank" rel="noopener">Read in the User Guide</a></span></div>
+ <p><b>Goal.</b> Book a stay, read the confirmation, change it, cancel it with a reason and reinstate it.</p>
+ <p><b>You'll need.</b> Your trainee guest from Lesson 2.</p>
+ <h3>Exercise</h3>
+ <ol class="steps"><li>Open New Reservation (<span class='ui'>g n</span>) and pick your trainee guest.</li><li>Choose a room type, rate code and market. All three start empty and are required.</li><li>Set arrival today and departure in two nights, two adults, source and origin.</li><li>Type a useful comment, such as the flight number, and click Create Reservation.</li><li>Write down the confirmation number. Find the booking again from Reservations.</li><li>Click Modify, change the adults to 1 and save.</li><li>Make a second booking for the same guest next week. Cancel it with a reason and write down the CX number.</li><li>Open the cancelled booking and click Reinstate.</li></ol>
+ <figure><a href="img/08-resv-new-filled.jpg" target="_blank"><img src="img/08-resv-new-filled.jpg" alt="Stay Details filled for a three-night stay." loading="lazy"></a><figcaption>Stay Details filled for a three-night stay.</figcaption></figure><figure><a href="img/09-resv-saved.jpg" target="_blank"><img src="img/09-resv-saved.jpg" alt="The saved booking with its confirmation number." loading="lazy"></a><figcaption>The saved booking with its confirmation number.</figcaption></figure><figure><a href="img/64-cancelled.jpg" target="_blank"><img src="img/64-cancelled.jpg" alt="The cancellation number CX followed by the confirmation number." loading="lazy"></a><figcaption>The cancellation number CX followed by the confirmation number.</figcaption></figure>
+ <div class="tip"><b>You've got it right when</b> two bookings for your trainee: one due today, one reinstated for next week.</div>
+ <h3>Common Mistakes</h3>
+ <ul class="dots"><li>Quoting the Rate field as the price of the stay. It's the first night; the booking shows the average per night.</li><li>Cancelling a guest who has already checked in. That's refused: check them out instead.</li></ul>
+ <h3>Check Yourself</h3>
+ <details class="q"><summary>Which fields on New Reservation start on select and must be chosen?</summary><p>Room type, rate code and market.</p></details><details class="q"><summary>A guest wants a COMP stay. Can you book it?</summary><p>Only with the RATE_MGMT right. Otherwise ask a manager.</p></details><details class="q"><summary>Can you reinstate a cancelled booking whose arrival date has passed?</summary><p>No. Make a new booking.</p></details>
+ <h3>Trainer Sign-Off</h3>
+ <div class="card so"><label><input type="checkbox" data-k="l3-0"> Creates a booking with all required fields</label><label><input type="checkbox" data-k="l3-1"> Modifies a booking</label><label><input type="checkbox" data-k="l3-2"> Cancels with a reason and gives the CX number</label><label><input type="checkbox" data-k="l3-3"> Reinstates a cancelled booking</label></div>
+</section>
+
+<section id="l4" data-t="checking a guest in front desk">
+ <span class="ch">Lesson 4</span><h2>Checking A Guest In</h2>
+ <div class="facts"><span>For <b>Front desk</b></span><span><b>40</b> minutes</span><span><a href="https://claude.ai/artifact/NQWEQcPYJVhmFq776fhs4w#in" target="_blank" rel="noopener">Read in the User Guide</a></span></div>
+ <p><b>Goal.</b> Check a guest in with the right room, payment and ID, and know what the system does at that moment.</p>
+ <p><b>You'll need.</b> Your booking due today from Lesson 3.</p>
+ <h3>Exercise</h3>
+ <ol class="steps"><li>Open Due In and click your guest, then Check In.</li><li>Confirm the rate code with the guest.</li><li>Pick a clean room from the list.</li><li>Choose Cash as the payment method. Read the deposit the system works out and post it with code 6000.</li><li>Check the passport details. Change one and see what the profile shows afterwards.</li><li>Click Check In.</li></ol>
+ <figure><a href="img/14-checkin-filled.jpg" target="_blank"><img src="img/14-checkin-filled.jpg" alt="The check-in screen, filled in." loading="lazy"></a><figcaption>The check-in screen, filled in.</figcaption></figure><figure><a href="img/15-checked-in.jpg" target="_blank"><img src="img/15-checked-in.jpg" alt="Checked in." loading="lazy"></a><figcaption>Checked in.</figcaption></figure>
+ <div class="tip"><b>You've got it right when</b> the guest shows on In-House Guests; the folio has the deposit, the first night's room charge and its tax.</div>
+ <h3>Common Mistakes</h3>
+ <ul class="dots"><li>Checking in a card guest with no card on file. securePMS refuses it: add the card first.</li><li>Giving a room that isn't on the list. Only clean, vacant rooms of the booked type are offered for a reason.</li></ul>
+ <h3>Check Yourself</h3>
+ <details class="q"><summary>What does securePMS post at check-in?</summary><p>The deposit for cash guests, and the first night's room charge with tax.</p></details><details class="q"><summary>For a credit card guest, is the hold posted to the folio?</summary><p>No. It's a pre-authorisation on the card only.</p></details><details class="q"><summary>What does No Post do?</summary><p>Stops outlets and the minibar charging to the room.</p></details>
+ <h3>Trainer Sign-Off</h3>
+ <div class="card so"><label><input type="checkbox" data-k="l4-0"> Checks in with a cash deposit</label><label><input type="checkbox" data-k="l4-1"> Checks the ID document</label><label><input type="checkbox" data-k="l4-2"> Explains what happens at check-in</label></div>
+</section>
+
+<section id="l5" data-t="posting, voiding and large amounts front desk, cashiers">
+ <span class="ch">Lesson 5</span><h2>Posting, Voiding And Large Amounts</h2>
+ <div class="facts"><span>For <b>Front desk, cashiers</b></span><span><b>40</b> minutes</span><span><a href="https://claude.ai/artifact/NQWEQcPYJVhmFq776fhs4w#folio" target="_blank" rel="noopener">Read in the User Guide</a></span></div>
+ <p><b>Goal.</b> Post charges correctly, reverse a mistake with a reason, and know the large-amount rule.</p>
+ <p><b>You'll need.</b> Your in-house trainee guest.</p>
+ <h3>Exercise</h3>
+ <ol class="steps"><li>Open the folio and post 3000 Restaurant for $86.50 with a description.</li><li>Open Posting (from the Cashiering screen) and post 3040 Laundry, $12 × 3, with a docket reference.</li><li>Back on the folio, void the laundry with the reason Posted in error.</li><li>Try to post a $6,500 dinner without ticking Confirm large amount. Read the message, then don't post it.</li></ol>
+ <figure><a href="img/18-folio-post-filled.jpg" target="_blank"><img src="img/18-folio-post-filled.jpg" alt="Posting a restaurant charge." loading="lazy"></a><figcaption>Posting a restaurant charge.</figcaption></figure><figure><a href="img/54-folio-voided.jpg" target="_blank"><img src="img/54-folio-voided.jpg" alt="A voided line: the original stays, marked VOIDED, and VOID lines reverse it with its tax." loading="lazy"></a><figcaption>A voided line: the original stays, marked VOIDED, and VOID lines reverse it with its tax.</figcaption></figure><figure><a href="img/56-large-refused.jpg" target="_blank"><img src="img/56-large-refused.jpg" alt="The large-amount message." loading="lazy"></a><figcaption>The large-amount message.</figcaption></figure>
+ <div class="tip"><b>You've got it right when</b> the folio shows the dinner with its tax, the laundry marked VOIDED with two VOID lines, and no $6,500 charge.</div>
+ <h3>Common Mistakes</h3>
+ <ul class="dots"><li>Posting the opposite charge by hand instead of using Void. The audit trail then has no reason.</li><li>Voiding a line from yesterday. It needs Correct and a manager with AR_MGMT.</li></ul>
+ <h3>Check Yourself</h3>
+ <details class="q"><summary>Do you post tax yourself?</summary><p>No. Tax is added as its own line for taxable codes.</p></details><details class="q"><summary>What's the difference between Void and Correct?</summary><p>Void is for lines posted today; Correct is for earlier days and needs AR_MGMT.</p></details><details class="q"><summary>What happens above $50,000?</summary><p>The posting is refused, even with the tick.</p></details>
+ <h3>Trainer Sign-Off</h3>
+ <div class="card so"><label><input type="checkbox" data-k="l5-0"> Posts a charge and a quantity posting</label><label><input type="checkbox" data-k="l5-1"> Voids a line with a reason</label><label><input type="checkbox" data-k="l5-2"> Explains the large-amount rule</label></div>
+</section>
+
+<section id="l6" data-t="checking out, settling and refunds front desk, cashiers">
+ <span class="ch">Lesson 6</span><h2>Checking Out, Settling And Refunds</h2>
+ <div class="facts"><span>For <b>Front desk, cashiers</b></span><span><b>45</b> minutes</span><span><a href="https://claude.ai/artifact/NQWEQcPYJVhmFq776fhs4w#out" target="_blank" rel="noopener">Read in the User Guide</a></span></div>
+ <p><b>Goal.</b> Check out both guests with a zero balance, by settling one and refunding the other.</p>
+ <p><b>You'll need.</b> Two in-house trainee guests: one who owes money, one in credit (a cash deposit bigger than the charges).</p>
+ <h3>Exercise</h3>
+ <ol class="steps"><li>Open Cashiering and open your shift with the float your trainer gives you.</li><li>For the guest who owes money, tick Settle, choose 6010 Credit Card and click Check Out.</li><li>For the guest in credit, click Check Out first and read the refusal message.</li><li>Open that guest's folio. Post 6090 Paid Out - Cash for the exact credit.</li><li>Check the balance is zero, then check the guest out from Cashiering.</li></ol>
+ <figure><a href="img/57-checkout-refused.jpg" target="_blank"><img src="img/57-checkout-refused.jpg" alt="Check-out refused while the guest is in credit." loading="lazy"></a><figcaption>Check-out refused while the guest is in credit.</figcaption></figure><figure><a href="img/58-refund-filled.jpg" target="_blank"><img src="img/58-refund-filled.jpg" alt="Posting the refund." loading="lazy"></a><figcaption>Posting the refund.</figcaption></figure><figure><a href="img/38-checked-out.jpg" target="_blank"><img src="img/38-checked-out.jpg" alt="Checked out with the folio settled." loading="lazy"></a><figcaption>Checked out with the folio settled.</figcaption></figure>
+ <div class="tip"><b>You've got it right when</b> both guests checked out, both folios at zero, both rooms now vacant dirty with a departure clean on the housekeeping board.</div>
+ <h3>Common Mistakes</h3>
+ <ul class="dots"><li>Giving cash back without posting 6090. The drawer and the folio won't agree.</li><li>Refunding more than the credit. securePMS stops you.</li></ul>
+ <h3>Check Yourself</h3>
+ <details class="q"><summary>Who can check a guest out with a balance left on the folio?</summary><p>A manager with AR_MGMT, for example for a company paying by invoice.</p></details><details class="q"><summary>Which code refunds to a card?</summary><p>6091 Refund - Card.</p></details><details class="q"><summary>What happens to the room at check-out?</summary><p>It becomes vacant dirty and a departure clean is created.</p></details>
+ <h3>Trainer Sign-Off</h3>
+ <div class="card so"><label><input type="checkbox" data-k="l6-0"> Opens a shift</label><label><input type="checkbox" data-k="l6-1"> Settles and checks out a guest who owes</label><label><input type="checkbox" data-k="l6-2"> Refunds a credit and checks out at zero</label></div>
+</section>
+
+<section id="l7" data-t="during the stay: moves, messages, wake-ups front desk, supervisors">
+ <span class="ch">Lesson 7</span><h2>During The Stay: Moves, Messages, Wake-Ups</h2>
+ <div class="facts"><span>For <b>Front desk, supervisors</b></span><span><b>35</b> minutes</span><span><a href="https://claude.ai/artifact/NQWEQcPYJVhmFq776fhs4w#backoffice" target="_blank" rel="noopener">Read in the User Guide</a></span></div>
+ <p><b>Goal.</b> Handle the everyday requests that come up while a guest is staying.</p>
+ <p><b>You'll need.</b> An in-house trainee guest. A supervisor login for the fixed rate step.</p>
+ <h3>Exercise</h3>
+ <ol class="steps"><li>Take a phone message for your guest and mark it delivered.</li><li>Book a 6:30 wake-up call for tomorrow.</li><li>Log a found item, then mark it returned.</li><li>Move your guest to another clean room of the same type.</li><li>Supervisors: move a guest to a different type with Change room type ticked and Charge the new rate left unticked (a free upgrade).</li><li>Supervisors: Modify an in-house booking and set a fixed rate with a reason. Find it on the Rate Changes report.</li></ol>
+ <figure><a href="img/70-move-filled.jpg" target="_blank"><img src="img/70-move-filled.jpg" alt="Moving a guest with a room type change." loading="lazy"></a><figcaption>Moving a guest with a room type change.</figcaption></figure><figure><a href="img/68-fixed-rate-filled.jpg" target="_blank"><img src="img/68-fixed-rate-filled.jpg" alt="A fixed rate with its reason." loading="lazy"></a><figcaption>A fixed rate with its reason.</figcaption></figure>
+ <div class="tip"><b>You've got it right when</b> the move shows under Recent Moves, and the fixed rate shows on the Rate Changes report with your name.</div>
+ <h3>Common Mistakes</h3>
+ <ul class="dots"><li>Moving into a room that looks free on paper but is occupied. securePMS refuses occupied rooms.</li><li>Changing arrival or room type on Modify for an in-house guest. Those are locked: use Room Moves.</li></ul>
+ <h3>Check Yourself</h3>
+ <details class="q"><summary>What happens to the room the guest leaves?</summary><p>It becomes vacant dirty, unless a sharer is still in it.</p></details><details class="q"><summary>Does a fixed rate change nights already charged?</summary><p>No. Only nights not yet charged.</p></details>
+ <h3>Trainer Sign-Off</h3>
+ <div class="card so"><label><input type="checkbox" data-k="l7-0"> Takes and delivers a message</label><label><input type="checkbox" data-k="l7-1"> Books a wake-up call</label><label><input type="checkbox" data-k="l7-2"> Moves a guest</label><label><input type="checkbox" data-k="l7-3"> Supervisors: free upgrade and fixed rate</label></div>
+</section>
+
+<section id="l8" data-t="rooms and housekeeping housekeeping supervisors, front desk">
+ <span class="ch">Lesson 8</span><h2>Rooms And Housekeeping</h2>
+ <div class="facts"><span>For <b>Housekeeping supervisors, front desk</b></span><span><b>30</b> minutes</span><span><a href="https://claude.ai/artifact/NQWEQcPYJVhmFq776fhs4w#hk" target="_blank" rel="noopener">Read in the User Guide</a></span></div>
+ <p><b>Goal.</b> Read room status, create and assign tasks, and keep the board up to date.</p>
+ <p><b>You'll need.</b> The housekeeping login from your trainer.</p>
+ <h3>Exercise</h3>
+ <ol class="steps"><li>Open Rooms Management and find every vacant dirty room with the Status filter.</li><li>Open the Housekeeping Dashboard and click Generate.</li><li>On the Task Board, assign two tasks to a housekeeper and start one.</li><li>Mark a room Do Not Disturb and see it on the DND-only filter.</li></ol>
+ <figure><a href="img/29-rooms.jpg" target="_blank"><img src="img/29-rooms.jpg" alt="Rooms Management." loading="lazy"></a><figcaption>Rooms Management.</figcaption></figure><figure><a href="img/31-hktasks.jpg" target="_blank"><img src="img/31-hktasks.jpg" alt="The Task Board." loading="lazy"></a><figcaption>The Task Board.</figcaption></figure>
+ <div class="tip"><b>You've got it right when</b> the departure clean from Lesson 6 is on the board, assigned and in progress.</div>
+ <h3>Common Mistakes</h3>
+ <ul class="dots"><li>Changing a room to clean before it's been inspected. Use VI (vacant inspected) when your hotel inspects.</li></ul>
+ <h3>Check Yourself</h3>
+ <details class="q"><summary>What do VC, VD, VI, OC and OD mean?</summary><p>Vacant clean, vacant dirty, vacant inspected, occupied clean, occupied dirty.</p></details><details class="q"><summary>Which task gets priority 1 automatically?</summary><p>A departure clean when the room type has arrivals today.</p></details>
+ <h3>Trainer Sign-Off</h3>
+ <div class="card so"><label><input type="checkbox" data-k="l8-0"> Filters rooms by status</label><label><input type="checkbox" data-k="l8-1"> Generates and assigns tasks</label><label><input type="checkbox" data-k="l8-2"> Uses DND</label></div>
+</section>
+
+<section id="l9" data-t="night audit night auditors, duty managers">
+ <span class="ch">Lesson 9</span><h2>Night Audit</h2>
+ <div class="facts"><span>For <b>Night auditors, duty managers</b></span><span><b>45</b> minutes</span><span><a href="https://claude.ai/artifact/NQWEQcPYJVhmFq776fhs4w#audit" target="_blank" rel="noopener">Read in the User Guide</a></span></div>
+ <p><b>Goal.</b> Clear no-shows and due-outs, run end of day, and check the result.</p>
+ <p><b>You'll need.</b> The night audit login, in the training hotel only.</p>
+ <h3>Exercise</h3>
+ <ol class="steps"><li>Open Night Audit and read the four tiles.</li><li>For each Due In not arrived: cancel it, or leave it to be charged as a no-show if it's guaranteed.</li><li>For each Due Out not checked out: check out or extend by the right number of nights.</li><li>Type your password and run End of Day.</li><li>Check the new business date and that every in-house guest has a new room charge.</li></ol>
+ <figure><a href="img/43-eod.jpg" target="_blank"><img src="img/43-eod.jpg" alt="Night Audit before running." loading="lazy"></a><figcaption>Night Audit before running.</figcaption></figure>
+ <div class="tip"><b>You've got it right when</b> the business date has moved on by one day, and the reports e-mail has gone to management if it's switched on.</div>
+ <h3>Common Mistakes</h3>
+ <ul class="dots"><li>Running the audit in the live hotel during training. Only use the training hotel.</li><li>Leaving due-outs to the audit. They are checked out automatically, so the guest's bill may not be settled.</li></ul>
+ <h3>Check Yourself</h3>
+ <details class="q"><summary>Which no-shows can be charged?</summary><p>Only bookings with an advance deposit and a payment marked as guarantee.</p></details><details class="q"><summary>What does the audit post?</summary><p>Room charge and tax for the new night, for every in-house guest.</p></details>
+ <h3>Trainer Sign-Off</h3>
+ <div class="card so"><label><input type="checkbox" data-k="l9-0"> Clears no-shows and due-outs</label><label><input type="checkbox" data-k="l9-1"> Runs end of day</label><label><input type="checkbox" data-k="l9-2"> Checks the result</label></div>
+</section>
+
+<section id="l10" data-t="reports and manager tasks managers">
+ <span class="ch">Lesson 10</span><h2>Reports And Manager Tasks</h2>
+ <div class="facts"><span>For <b>Managers</b></span><span><b>40</b> minutes</span><span><a href="https://claude.ai/artifact/NQWEQcPYJVhmFq776fhs4w#admin" target="_blank" rel="noopener">Read in the User Guide</a></span></div>
+ <p><b>Goal.</b> Find the right report, add a user with the right privileges, and check the audit log.</p>
+ <p><b>You'll need.</b> A manager login.</p>
+ <h3>Exercise</h3>
+ <ol class="steps"><li>Run the Arrivals, Occupancy and Revenue reports for this week.</li><li>Open the Rate Changes report and find the trainees' fixed rates.</li><li>Add a user for a new front desk agent, role Front Desk, with force change ticked.</li><li>Open the Audit Log and find the voids from Lesson 5.</li></ol>
+ <figure><a href="img/47-rpt-occupancy.jpg" target="_blank"><img src="img/47-rpt-occupancy.jpg" alt="The Occupancy report." loading="lazy"></a><figcaption>The Occupancy report.</figcaption></figure><figure><a href="img/44-users.jpg" target="_blank"><img src="img/44-users.jpg" alt="User Administration." loading="lazy"></a><figcaption>User Administration.</figcaption></figure>
+ <div class="tip"><b>You've got it right when</b> you can answer: how full are we this week, who changed which rate, and who voided what.</div>
+ <h3>Common Mistakes</h3>
+ <ul class="dots"><li>Giving new users the General Manager role to save time. Give the smallest set of privileges the job needs.</li></ul>
+ <h3>Check Yourself</h3>
+ <details class="q"><summary>Where do you see who voided a line and why?</summary><p>The Audit Log, as VOID or CORRECTION with the reason.</p></details><details class="q"><summary>Which right lets a user check out with a balance?</summary><p>AR_MGMT.</p></details>
+ <h3>Trainer Sign-Off</h3>
+ <div class="card so"><label><input type="checkbox" data-k="l10-0"> Runs and reads the core reports</label><label><input type="checkbox" data-k="l10-1"> Adds a user with the right privileges</label><label><input type="checkbox" data-k="l10-2"> Uses the audit log</label></div>
+</section>
+<div class="nores hidden" id="nores">No lesson matches that. Try a simpler word, such as refund, check-in or audit.</div>
+</main>
+</div>
+<footer><img src="logo.png" alt="Pegasus Hospitality">securePMS Training Workbook · Version 1.0 · 12 December 2026 · Pegasus Hospitality. Screens are from a test hotel with sample guests and figures.</footer>
+<script>
+{
+const secs=[...document.querySelectorAll("main section")],toc=document.getElementById("toc");
+toc.innerHTML=secs.map((s,i)=>`<a href="#${s.id}"><small>${i?i:"·"}</small>${s.querySelector("h2").textContent}</a>`).join("");
+const links=[...toc.querySelectorAll("a")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id))}})},{rootMargin:"-30% 0px -60% 0px"});
+secs.forEach(s=>io.observe(s));
+document.getElementById("q").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();let n=0;
+ secs.forEach((s,i)=>{const hit=!q||(s.dataset.t+" "+s.textContent).toLowerCase().includes(q);s.classList.toggle("hidden",!hit);links[i].classList.toggle("hidden",!hit);if(hit)n++});
+ document.getElementById("nores").classList.toggle("hidden",n>0)});
+let st={};try{st=JSON.parse(localStorage.getItem("spms-train")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("spms-train",JSON.stringify(st))}catch(e){}};
+const who=document.getElementById("who");who.value=st.who||"";who.addEventListener("input",()=>{st.who=who.value;save()});
+document.querySelectorAll(".so input").forEach(c=>{c.checked=!!st[c.dataset.k];c.addEventListener("change",()=>{st[c.dataset.k]=c.checked;save()})});
+document.getElementById("pr").addEventListener("click",()=>window.print());
+document.getElementById("clr").addEventListener("click",()=>{const w=st.who;st={who:w};save();document.querySelectorAll(".so input").forEach(c=>c.checked=false)});
+}
+</script>
+</body>
+</html>
