@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>securePMS User Guide</title>
-<meta name="claude:search" content="A dark, long-form user guide for securePMS hotel property-management software. Chapters cover signing in, reservations, pre-check-in, check-in, the stay, checkout, housekeeping, night audit, finance, reports, interfaces and troubleshooting, with numbered steps, tips and real screenshots. Reads like a printed staff manual.">
+<meta name="claude:search" content="A dark, long-form securePMS staff manual built from the running system: one guest followed from booking to check-out with a real screenshot of every screen and a table explaining every field, then housekeeping, night audit, reports and administration.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -73,6 +73,13 @@ footer img{height:38px;width:auto;display:block;margin-bottom:10px}
 @media(max-width:900px){.wrap{grid-template-columns:1fr}.toc{position:static;max-height:none;display:flex;gap:4px;overflow-x:auto}.toc a{flex:none;border-left:0}.toc small{display:none}}
 @media(max-width:600px){.nav img{display:none}.layout{grid-template-columns:1fr}.layout .top{grid-column:auto}}
 @media print{.nav,.toc{display:none}.wrap{display:block}figure,section{break-inside:avoid}}
+
+table.fld td:first-child{font-weight:600;color:var(--ink);width:24%}
+table.fld td:nth-child(3){font:500 13px var(--m);color:var(--amber);width:13%}
+table.fld td:nth-child(4){color:var(--muted);font-size:14px}
+.ftab{background:var(--card);border:1px solid var(--line2);border-radius:14px;overflow-x:auto;margin:16px 0}
+.ftab .cap{font:500 12.5px var(--m);color:var(--muted);padding:10px 12px 0}
+figure a{display:block}
 </style>
 </head>
 <body>
@@ -80,67 +87,201 @@ footer img{height:38px;width:auto;display:block;margin-bottom:10px}
 
 <header class="hero">
  <h1>securePMS User Guide</h1>
- <p>For front desk, reservations, housekeeping, night audit and finance staff. Each chapter covers one part of the job, in the order you'd normally do it, with the steps written out and the screens shown alongside.</p>
- <div class="meta"><span>Version 1.1</span><span>Updated 10 December 2026</span><span>15 chapters</span></div>
+ <p>A screen-by-screen manual for front desk, reservations, housekeeping, night audit and managers. We follow one guest from his phone call to his check-out, and for every screen you get the real screenshot, the steps, and a table that explains each field: what to type, whether it's required, and what the system does with it.</p>
+ <div class="meta"><span>Version 2.0</span><span>Updated 12 December 2026</span><span>22 chapters</span><span>43 screenshots</span></div>
 </header>
 
 <div class="wrap">
 <nav class="toc" id="toc" aria-label="Chapters"></nav>
 <main id="main">
-
-<section id="start" data-t="sign in password login reset two-factor lockout layout menu business date language mobile">
- <span class="ch">Chapter 1</span><h2>Getting Started</h2>
- <h3>Signing In</h3>
- <p>Each hotel has its own address, made up of the hotel's short name followed by <span class="ui">.securehotelsystems.com</span>. Your manager will give you the address and your user name. Bookmark it on the front desk PCs.</p>
- <ol class="steps">
-  <li>Open the hotel's address in Chrome, Edge or Safari.</li>
-  <li>Enter your <b>user name</b> and <b>password</b>.</li>
-  <li>If your account has two-factor sign-in turned on, enter the six-digit code from your authenticator app.</li>
-  <li>The first time you sign in you'll be asked to choose a new password.</li>
- </ol>
- <div class="warn"><b>Locked out?</b> After 10 wrong passwords in 30 minutes the account locks for 30 minutes. Wait it out, or ask a manager to help. Don't keep guessing.</div>
- <h3>Forgotten Password</h3>
- <p>Click <span class="ui">Forgot password</span> on the sign-in page and enter your user name. A reset link goes to the email address on your account. The link only works once.</p>
- <h3>Finding Your Way Around</h3>
- <figure><div class="layout"><div class="top"><b>Top bar</b>Hotel name, today's business date, who's signed in, language, and Logout</div><div><b>Left menu</b>Dashboard, Front Office, Operations, Back Office, In-Room Services, Sales &amp; Catering, Passport Scanning, and Administration for managers</div><div><b>Work area</b>The screen you're on. Most screens have filters at the top and a list underneath.</div></div><figcaption>The parts of every securePMS screen.</figcaption></figure>
- <div class="tip"><b>The business date matters.</b> It's shown in the top bar and only moves forward when the night audit runs. A posting made at 1 a.m. before the audit still belongs to yesterday's business date.</div>
- <h3>Fewer Pages to Scroll</h3>
- <p>On a desktop screen (1100 pixels wide or more) securePMS packs each page tighter: label-and-value panels sit in two or three columns, short cards sit side by side, and long lists scroll inside their own box with the column headings fixed. Phones and narrow windows keep the single-column layout.</p>
- <h3>The In-House Count</h3>
- <p>The dashboard, the In-House Guests list, the In-House report and the mobile app all count the same people: every guest who is checked in, including guests due out today and guests who have stayed past their departure date. A guest leaves the count only when they are checked out. The night audit keeps its own room-night count for the business date.</p>
- <h3>On Your Phone</h3>
- <p>Add <span class="ui">/m/</span> to the end of the hotel's address to open the securePMS mobile app. Sign in with the same account, then use your browser's <span class="ui">Add to Home Screen</span> option to install it.</p>
- <p>The app shows the same in-house guests as the web screens and lets you post to them. It refreshes itself every minute while open, when you switch tabs and when you come back to it. If a refresh fails it keeps the last list it had and tells you, rather than showing an empty screen.</p>
+<section id="start" data-t="sign in login password dashboard menu business date shortcut keys">
+ <span class="ch">Chapter 1</span><h2>Signing In And The Main Screen</h2>
+<p>Everything in this guide was done in a test copy of securePMS filled with sample guests, so the screens you see are the real ones. We follow one guest, <b>Mr. Daniel Weber</b>, from his first phone call to the moment he leaves, signed in as the front desk clerk. Where a step needs a manager, we say so.</p>
+<h3>The Sign-In Screen</h3>
+<figure><a href="img/01-login-filled.jpg" target="_blank"><img src="img/01-login-filled.jpg" alt="The sign-in page. Each hotel has its own address, so you always land on your own hotel." loading="lazy"></a><figcaption>The sign-in page. Each hotel has its own address, so you always land on your own hotel.</figcaption></figure>
+<div class="ftab"><div class="cap">Fields on this screen</div><table class="fld"><tr><th>Field</th><th>What to enter</th><th>Required</th><th>Notes and rules</th></tr><tr><td>User name</td><td>Your securePMS user, for example FDCLERK. Not case-sensitive.</td><td>Yes</td><td>Given to you by your manager.</td></tr><tr><td>Password</td><td>Your password.</td><td>Yes</td><td>10 wrong tries in 30 minutes locks the account for 30 minutes.</td></tr><tr><td>Authenticator code</td><td>Six-digit code from your phone app.</td><td>Only if two-factor is on</td><td>Asked on the next screen, not on this one.</td></tr></table></div>
+<ol class="steps"><li>Type your user name and password.</li><li>Press <b>Sign In</b> or Enter.</li><li>On your first sign-in, choose a new password when asked. It must be at least 6 characters.</li></ol>
+<h3>The Dashboard</h3>
+<figure><a href="img/02-dashboard.jpg" target="_blank"><img src="img/02-dashboard.jpg" alt="The dashboard is the first screen after sign-in. The five tiles at the top are live counts for today&#x27;s business date." loading="lazy"></a><figcaption>The dashboard is the first screen after sign-in. The five tiles at the top are live counts for today's business date.</figcaption></figure>
+<div class="ftab"><table class="fld"><tr><th>On screen</th><th>What it shows</th></tr><tr><td>Occupancy</td><td>Rooms occupied tonight as a share of all rooms.</td></tr><tr><td>In-House</td><td>Guests checked in right now, including anyone due out today who hasn't left yet.</td></tr><tr><td>Arrivals today / Departures today</td><td>Bookings due in and due out on the business date.</td></tr><tr><td>Revenue today</td><td>Everything posted to folios on the business date, including tax.</td></tr><tr><td>Today's Arrivals / Due Out Today</td><td>Click a confirmation number to open the booking. <span class='ui'>Report</span> prints the list.</td></tr><tr><td>Housekeeping Status</td><td>Room counts by status: VC vacant clean, VI vacant inspected, VD vacant dirty, OC occupied clean, OD occupied dirty, OOO out of order, OOS out of service.</td></tr><tr><td>Reservations by Status</td><td>How many bookings are in each state.</td></tr><tr><td>Nationality Mix</td><td>Where your in-house guests come from. <span class='ui'>Passports</span> opens the passport list.</td></tr></table></div>
+<h3>The Top Bar</h3>
+<p>The amber box shows the <b>business date</b>. This is the hotel's trading day, not the calendar date. It only moves forward when the night audit runs, so at 1 AM it still shows yesterday until the audit is done. Next to it you see who is signed in, a key button to change your own password, <span class='ui'>Logout</span>, the language and the colour theme.</p>
+<div class="tip"><b>Keyboard shortcuts.</b> The small grey letters in the menu are shortcuts. Press <span class='ui'>g</span> then the letter: <span class='ui'>g r</span> Reservations, <span class='ui'>g n</span> New Reservation, <span class='ui'>g a</span> Due In, <span class='ui'>g o</span> Due Out, <span class='ui'>g c</span> Cashiering. On any form, <span class='ui'>Ctrl + Enter</span> saves.</div>
+<p>The menu you see depends on your role. A front desk clerk sees Front Office, Operations, Back Office and Reports. A manager also sees Housekeeping, Sales &amp; Catering, Night Audit and Administration.</p>
 </section>
 
-<section id="res" data-t="reservation booking new search confirmation group block waitlist rate cancel">
- <span class="ch">Chapter 2</span><h2>Reservations</h2>
- <figure><img src="img/front-office.png" alt="securePMS Reservations screen with search filters and the reservations list" loading="lazy"><figcaption>The Reservations screen. Search by confirmation number or guest name, or filter by status, room type and arrival dates.</figcaption></figure>
- <h3>Finding a Booking</h3>
- <ol class="steps">
-  <li>Go to <span class="ui">Front Office</span> › <span class="ui">Reservations</span>.</li>
-  <li>Type a confirmation number or part of the guest's name, for example <span class="ui">25210</span> or <span class="ui">Mitchell</span>.</li>
-  <li>Narrow it down with <b>Status</b>, <b>Room Type</b> or the <b>Arrival from / to</b> dates if needed, then press <span class="ui">Search</span>.</li>
-  <li>Click a row to open the booking. <span class="ui">Reset</span> clears the filters.</li>
- </ol>
- <h3>Making a New Booking</h3>
- <ol class="steps">
-  <li>Press <span class="ui">+ New Reservation</span>.</li>
-  <li>Search for the guest first. If they've stayed before, pick their profile so their preferences and history come with them. Only create a new profile if there's no match.</li>
-  <li>Enter the arrival date, number of nights, adults and children.</li>
-  <li>Pick the room type and rate. Check what the rate includes (breakfast, for example) before you confirm it with the guest.</li>
-  <li>Set the source and market segment. Reports and secureINSIGHT depend on these, so don't leave them blank.</li>
-  <li>Add a guarantee: a card on file or a deposit.</li>
-  <li>Save. The confirmation number appears at the top of the booking.</li>
- </ol>
- <h3>Groups and Blocks</h3>
- <p>Use <span class="ui">Back Office</span> › <span class="ui">Groups &amp; Blocks</span> to hold a number of rooms for a group, then pick up names into the block as the rooming list comes in. Rooms not picked up go back into general inventory on the release date.</p>
- <h3>Waitlist</h3>
- <p>If a room type is full, add the request to <span class="ui">Waitlist</span>. Check it whenever there's a cancellation for the same dates.</p>
+<section id="profile" data-t="profile guest new name email phone passport document nationality vip preferences company agent">
+ <span class="ch">Chapter 2</span><h2>Creating A Guest Profile</h2>
+<p>A profile holds everything you know about a person or company: contact details, identity document, preferences and stay history. Create it once; every future booking reuses it. You can also create the profile from the New Reservation screen, but doing it here lets you fill in more.</p>
+<figure><a href="img/03-profiles.jpg" target="_blank"><img src="img/03-profiles.jpg" alt="Front Office › Guest Profiles. Search by name, e-mail or company. Tick Include archived to find old profiles." loading="lazy"></a><figcaption>Front Office › Guest Profiles. Search by name, e-mail or company. Tick Include archived to find old profiles.</figcaption></figure>
+<ol class="steps"><li>Open <b>Front Office › Guest Profiles</b> and search first, to avoid creating a duplicate.</li><li>If the guest isn't there, click <span class='ui'>New Profile</span>.</li><li>Fill in the fields below, then click <span class='ui'>Create Profile</span>.</li></ol>
+<figure><a href="img/05-profile-new-filled.jpg" target="_blank"><img src="img/05-profile-new-filled.jpg" alt="The New Profile form, filled in for Mr. Weber." loading="lazy"></a><figcaption>The New Profile form, filled in for Mr. Weber.</figcaption></figure>
+<div class="ftab"><div class="cap">Fields on this screen</div><table class="fld"><tr><th>Field</th><th>What to enter</th><th>Required</th><th>Notes and rules</th></tr><tr><td>Profile type</td><td>Guest, Company or Travel Agent.</td><td>Yes</td><td>Company and Travel Agent profiles need the Company field.</td></tr><tr><td>Title</td><td>Mr., Mrs., Ms., Dr. and so on.</td><td>No</td><td>Printed on the registration card and letters.</td></tr><tr><td>First name</td><td>Given name as on the passport.</td><td>No</td><td></td></tr><tr><td>Last name</td><td>Family name as on the passport.</td><td>Yes</td><td>Lists sort by last name.</td></tr><tr><td>Company</td><td>Employer or agency name.</td><td>For Company/Agent</td><td>Leave blank for private guests.</td></tr><tr><td>Email</td><td>Guest's e-mail.</td><td>No</td><td>Needed for pre-check-in invites, e-folios and mobile keys. Without it these can't be sent.</td></tr><tr><td>Phone / Mobile</td><td>Pick the country code, then the number.</td><td>No</td><td>Default country is the hotel's country.</td></tr><tr><td>City / Country</td><td>Home address city and country.</td><td>No</td><td>Used in reports and government returns.</td></tr><tr><td>Nationality</td><td>From the list.</td><td>Needed at check-in</td><td>Check-in is blocked until nationality, document type and number are on the profile.</td></tr><tr><td>Date of Birth</td><td>Date picker.</td><td>No</td><td>Drives the Birthdays report.</td></tr><tr><td>Document Type / Number / Expiry / Country of Issue</td><td>Passport, national ID or other document.</td><td>Needed at check-in</td><td>Fill it now, or at check-in, or with <span class='ui'>Scan Passport</span>.</td></tr><tr><td>VIP level</td><td>None, or 1 to 5.</td><td>No</td><td>VIP guests show on the VIP report and get an alert at check-in.</td></tr><tr><td>Membership no.</td><td>Loyalty number.</td><td>No</td><td>Links the profile to secureLOYALTY when it is connected.</td></tr><tr><td>Preferences</td><td>Pick from the list: high floor, quiet room, extra bed and so on.</td><td>No</td><td>Copied to each new booking so housekeeping sees them.</td></tr><tr><td>Comments</td><td>Free text notes about the guest.</td><td>No</td><td>Copied to new bookings when Copy Profile Notes is on in Configuration.</td></tr></table></div>
+<figure><a href="img/06-profile-saved.jpg" target="_blank"><img src="img/06-profile-saved.jpg" alt="After saving you land on the profile, with the message Profile created. Stays, revenue and documents fill in over time." loading="lazy"></a><figcaption>After saving you land on the profile, with the message Profile created. Stays, revenue and documents fill in over time.</figcaption></figure>
+<div class="warn"><b>Duplicates.</b> If the same e-mail already belongs to another profile, securePMS warns you on the booking screen. Merge duplicates rather than keeping two.</div>
+</section>
+
+<section id="res" data-t="new reservation booking room type rate code arrival departure nights adults market source origin package comments preferences waitlist">
+ <span class="ch">Chapter 3</span><h2>Making A Reservation</h2>
+<p>Mr. Weber phones to book three nights in a Deluxe room on his company's corporate rate. Open <b>Front Office › New Reservation</b> (<span class='ui'>g n</span>).</p>
+<figure><a href="img/07-resv-new-top.jpg" target="_blank"><img src="img/07-resv-new-top.jpg" alt="The top of the New Reservation form: pick an existing guest, or create one in the same step." loading="lazy"></a><figcaption>The top of the New Reservation form: pick an existing guest, or create one in the same step.</figcaption></figure>
+<h3>Guest Section</h3>
+<div class="ftab"><div class="cap">Fields on this screen</div><table class="fld"><tr><th>Field</th><th>What to enter</th><th>Required</th><th>Notes and rules</th></tr><tr><td>Existing guest</td><td>Start typing a name, then pick the profile.</td><td>One of the two</td><td>Use this whenever the guest already has a profile.</td></tr><tr><td>Notes</td><td>Internal notes about this booking.</td><td>No</td><td>Staff only. Not printed for the guest.</td></tr><tr><td>Title / First name / Last name / Email / Phone</td><td>Details for a brand-new guest.</td><td>Last name, if no existing guest</td><td>A profile is created for you when you save. If the name and e-mail match an existing profile, that profile is used instead.</td></tr></table></div>
+<figure><a href="img/08-resv-new-filled.jpg" target="_blank"><img src="img/08-resv-new-filled.jpg" alt="Stay Details for Mr. Weber: DLX room, CORP rate, 12 to 15 December, two adults, booked by phone." loading="lazy"></a><figcaption>Stay Details for Mr. Weber: DLX room, CORP rate, 12 to 15 December, two adults, booked by phone.</figcaption></figure>
+<h3>Stay Details</h3>
+<div class="ftab"><div class="cap">Fields on this screen</div><table class="fld"><tr><th>Field</th><th>What to enter</th><th>Required</th><th>Notes and rules</th></tr><tr><td>Room type</td><td>The kind of room sold, for example DLX Deluxe Room.</td><td>Yes</td><td>Availability is checked against this type.</td></tr><tr><td>Rate code</td><td>The price plan, for example CORP Corporate Rate.</td><td>Yes</td><td>The rate fills in from the rate code. COMP and HOUSE are free stays and skip some checks at check-in.</td></tr><tr><td>Rate</td><td>Nightly room price.</td><td>Filled for you</td><td>You can change it, but the booking keeps the rate code's price as the reference. Check the Rate Changes report for overrides.</td></tr><tr><td>Reservation Type</td><td>Guaranteed, deposit required, 6 PM hold and so on.</td><td>No</td><td>Drives no-show charging at night audit.</td></tr><tr><td>Package</td><td>Breakfast, half board and other add-ons.</td><td>No</td><td>Room only if left blank.</td></tr><tr><td>Origin</td><td>How the booking reached you: PHONE, WALKIN, OTA, GDS and others.</td><td>No</td><td>Used in production reports.</td></tr><tr><td>Arrival / Departure</td><td>Dates of the stay.</td><td>Yes</td><td>Departure must be after arrival, or you see Invalid arrival/departure dates.</td></tr><tr><td>Number of Nights</td><td>Nights in the stay.</td><td>Filled for you</td><td>Typing a number changes the departure date.</td></tr><tr><td>VIP</td><td>None or 1 to 5.</td><td>No</td><td>Overrides the profile's VIP level for this stay.</td></tr><tr><td>Adults / Children</td><td>Number of guests.</td><td>Adults yes</td><td>Over the room's maximum, booking rules stop the save.</td></tr><tr><td>Market / Source</td><td>Market segment (CORPORATE, LEISURE...) and channel (DIRECT, OTA...).</td><td>No</td><td>Both feed the revenue and statistics reports.</td></tr><tr><td>Comments</td><td>Anything the front desk should know.</td><td>No</td><td>Shown on the folio and the check-in screen.</td></tr><tr><td>Room Preference</td><td>Preferences for this stay.</td><td>No</td><td>Adds to the profile's own preferences.</td></tr></table></div>
+<p>Further down the form there are fields most bookings leave empty: <b>ETA</b> and <b>Checkout Time</b>, <b>Purpose of Stay</b>, <b>Arrival</b> and <b>Departure Comments</b>, <b>Suite With</b> for a connecting room, <b>Do Not Move</b> (blocks room moves), <b>Turndown</b>, <b>Video Checkout</b>, <b>Print Rate</b> (show the rate on the folio and registration card), <b>Room Instructions</b> for housekeeping, <b>Custom Ref</b> and <b>TA Record Locator</b> for agent references, and <b>Folio Text 1 and 2</b> printed on the guest's bill.</p>
+<ol class="steps"><li>Pick the guest, or type a new guest's name.</li><li>Choose room type and rate code, then the dates.</li><li>Set adults and children, market, source and origin.</li><li>Add comments the front desk needs, such as flight and arrival time.</li><li>Click <span class='ui'>Create Reservation</span>.</li></ol>
+<figure><a href="img/09-resv-saved.jpg" target="_blank"><img src="img/09-resv-saved.jpg" alt="The saved booking. Write the confirmation number (here 147417) in your reply to the guest." loading="lazy"></a><figcaption>The saved booking. Write the confirmation number (here 147417) in your reply to the guest.</figcaption></figure>
+<p>The booking screen shows everything about the stay in boxes: <b>Pre-Check-In</b> (send the guest the online check-in link), <b>E-Doc Card</b> (send the registration card to a lobby tablet), <b>Reservation Details</b>, <b>Messages</b> and <b>Alerts</b>. Alerts are pop-ups staff must acknowledge, for example VIP or Confirm membership card on arrival. Tick the ones that apply and click <span class='ui'>Save Alerts</span>.</p>
+<div class="warn"><b>Booking rules.</b> If the room type is sold out, or the stay breaks a minimum-stay or closed-to-arrival rule, the save is refused with Booking rules: and the reason. Use the Waitlist (chapter 9) if the guest wants to wait.</div>
+<h3>Finding And Changing A Booking</h3>
+<figure><a href="img/10-resv-search.jpg" target="_blank"><img src="img/10-resv-search.jpg" alt="Front Office › Reservations. Filter by confirmation or name, status, room type and arrival dates." loading="lazy"></a><figcaption>Front Office › Reservations. Filter by confirmation or name, status, room type and arrival dates.</figcaption></figure>
+<div class="ftab"><div class="cap">Fields on this screen</div><table class="fld"><tr><th>Field</th><th>What to enter</th><th>Required</th><th>Notes and rules</th></tr><tr><td>Search</td><td>Confirmation number or guest name.</td><td>No</td><td>Part of a name is enough.</td></tr><tr><td>Status</td><td>RESERVED, CHECKED IN, CHECKED OUT, CANCELLED, NO SHOW, WAITLIST.</td><td>No</td><td></td></tr><tr><td>Room Type</td><td>Limit to one type.</td><td>No</td><td></td></tr><tr><td>Arrival from / to</td><td>Date range for arrival.</td><td>No</td><td>Leave empty for all dates.</td></tr></table></div>
+<p>Click a confirmation number to open the booking, then <span class='ui'>Edit</span>. The edit form has the same fields as New Reservation. Changing the room type, rate code or dates re-prices every night of the stay.</p>
+<figure><a href="img/11-resv-edit-full.jpg" target="_blank"><img src="img/11-resv-edit-full.jpg" alt="Editing a reservation." loading="lazy"></a><figcaption>Editing a reservation.</figcaption></figure>
+</section>
+
+<section id="in" data-t="check in due in arrival room assignment payment deposit cash card passport id document no post rate">
+ <span class="ch">Chapter 4</span><h2>Checking A Guest In</h2>
+<p>On the day, Mr. Weber arrives. Open <b>Front Office › Due In</b> (<span class='ui'>g a</span>). Everyone due today is listed; the clerk clicks his name, then <span class='ui'>Check In</span>.</p>
+<figure><a href="img/12-duein.jpg" target="_blank"><img src="img/12-duein.jpg" alt="Due In lists today&#x27;s expected arrivals. Change the date to look ahead." loading="lazy"></a><figcaption>Due In lists today's expected arrivals. Change the date to look ahead.</figcaption></figure>
+<div class="ftab"><div class="cap">Fields on this screen</div><table class="fld"><tr><th>Field</th><th>What to enter</th><th>Required</th><th>Notes and rules</th></tr><tr><td>Date</td><td>The arrival date to list.</td><td>No</td><td>Defaults to the business date.</td></tr><tr><td>Search</td><td>Confirmation or guest name.</td><td>No</td><td></td></tr></table></div>
+<figure><a href="img/14-checkin-filled.jpg" target="_blank"><img src="img/14-checkin-filled.jpg" alt="The check-in screen, filled in for Mr. Weber: room 204, paying cash, passport on file." loading="lazy"></a><figcaption>The check-in screen, filled in for Mr. Weber: room 204, paying cash, passport on file.</figcaption></figure>
+<h3>Check-In Fields</h3>
+<div class="ftab"><div class="cap">Fields on this screen</div><table class="fld"><tr><th>Field</th><th>What to enter</th><th>Required</th><th>Notes and rules</th></tr><tr><td>Rate code / Rate</td><td>Confirm the rate. You can change it here.</td><td>Yes</td><td>The rate is re-read from the rate code. Our booking said $546.00; the CORP code priced it at $527.33 on check-in, so always check this box.</td></tr><tr><td>Resv type / Market / Source / Origin</td><td>Correct anything that changed.</td><td>No</td><td>Same lists as on the booking.</td></tr><tr><td>Room</td><td>Pick from clean, vacant rooms of the booked type. The status is shown in brackets: VC vacant clean, VI inspected.</td><td>Yes</td><td>Dirty or occupied rooms are not offered. A sharer automatically takes the main guest's room.</td></tr><tr><td>Payment Method</td><td>Credit card, Cash, Debit card, or another method.</td><td>Yes</td><td>This decides what the hotel holds for the stay. See below.</td></tr><tr><td>Amount</td><td>The amount taken now.</td><td>Depends on method</td><td>For cash, the deposit worked out by the Pre-Auth Rules (room, tax and an allowance for extras).</td></tr><tr><td>Payment Code</td><td>The transaction code the deposit posts to.</td><td>For cash/other</td><td>6000 Cash, 6010 Credit Card, 6020 Bank Transfer.</td></tr><tr><td>Reference</td><td>Card slip or receipt number.</td><td>No</td><td>Printed on the folio line.</td></tr><tr><td>Capture card at POS terminal / Create payment link</td><td>Take the card on a terminal, or send the guest a link to pay.</td><td>No</td><td>Only when a payment gateway is connected.</td></tr><tr><td>Document Type / Number / Nationality / Expiry</td><td>The guest's ID.</td><td>Yes, except COMP and HOUSE rates</td><td>Filled from the profile. If missing, fill it or click <span class='ui'>Scan Passport</span>.</td></tr><tr><td>No Post</td><td>Tick to stop outlets and the minibar charging to the room.</td><td>No</td><td>Use for cash guests with no card on file.</td></tr></table></div>
+<h3>How Payment Works At Check-In</h3>
+<ul class="dots"><li><b>Credit card.</b> The card must be on file. securePMS places a hold (pre-authorisation) for the stay. Nothing is posted to the folio until the guest pays.</li><li><b>Cash.</b> The deposit is posted straight to the folio as code 6000 Cash. In our example that was $1,740.20 for three nights plus allowance.</li><li><b>Debit card.</b> One night's room rate is taken and posted as 6010.</li><li><b>Other.</b> Choose a payment code and amount yourself, or rely on a deposit already posted before arrival.</li></ul>
+<ol class="steps"><li>Check the rate and rate code.</li><li>Pick a room from the list.</li><li>Choose how the guest is paying and take the deposit.</li><li>Check the passport details, or scan the passport.</li><li>Tick <b>No Post</b> if the guest shouldn't charge to the room.</li><li>Click <span class='ui'>Check In</span> or press <span class='ui'>Ctrl + Enter</span>.</li></ol>
+<figure><a href="img/15-checked-in.jpg" target="_blank"><img src="img/15-checked-in.jpg" alt="Checked in. The status turns green and the room shows on the booking." loading="lazy"></a><figcaption>Checked in. The status turns green and the room shows on the booking.</figcaption></figure>
+<p>At check-in securePMS also posts the <b>first night's room charge and tax</b>, sets the room to occupied, cuts a key if a lock system is connected, and switches on TV and internet for the room.</p>
+<div class="warn"><b>Messages that stop check-in.</b> A missing ID document stops check-in with a request to add it. A credit card guest with no card on file is refused until a card is added. A room that is no longer clean and vacant drops off the list.</div>
+<figure><a href="img/16-inhouse.jpg" target="_blank"><img src="img/16-inhouse.jpg" alt="Front Office › In-House Guests. Every guest checked in, including those due out today who haven&#x27;t left yet." loading="lazy"></a><figcaption>Front Office › In-House Guests. Every guest checked in, including those due out today who haven't left yet.</figcaption></figure>
+</section>
+
+<section id="folio" data-t="folio post charge restaurant transaction code amount description tax transfer billing window no post print">
+ <span class="ch">Chapter 5</span><h2>The Guest Folio And Posting Charges</h2>
+<p>The folio is the guest's bill. Open it from the booking with <span class='ui'>Folio</span>, or from In-House Guests. It lists every charge and payment, with a running balance at the bottom. A minus balance means the hotel owes the guest money.</p>
+<figure><a href="img/17-folio.jpg" target="_blank"><img src="img/17-folio.jpg" alt="Mr. Weber&#x27;s folio after check-in: the cash deposit, the first night&#x27;s room charge and its 10% tax." loading="lazy"></a><figcaption>Mr. Weber's folio after check-in: the cash deposit, the first night's room charge and its 10% tax.</figcaption></figure>
+<h3>Posting A Charge</h3>
+<p>Mr. Weber has dinner in the restaurant and signs the bill to his room. The restaurant isn't connected, so the front desk posts it by hand.</p>
+<figure><a href="img/18-folio-post-filled.jpg" target="_blank"><img src="img/18-folio-post-filled.jpg" alt="The Post Transaction form at the bottom of the folio." loading="lazy"></a><figcaption>The Post Transaction form at the bottom of the folio.</figcaption></figure>
+<div class="ftab"><div class="cap">Fields on this screen</div><table class="fld"><tr><th>Field</th><th>What to enter</th><th>Required</th><th>Notes and rules</th></tr><tr><td>Transaction code</td><td>What the charge is: 3000 Restaurant, 3010 Bar, 3020 Room Service, 3030 Mini Bar, 3040 Laundry, 3050 Spa and so on. Payment codes are 6000 to 6020.</td><td>Yes</td><td>Charge codes need the Posting permission; payment codes need Cashiering.</td></tr><tr><td>Amount</td><td>Amount before tax.</td><td>Yes</td><td>Must be more than zero. Tax is added as a separate line automatically.</td></tr><tr><td>Description</td><td>What the guest sees on the bill.</td><td>No</td><td>For example Dinner, Al Bahar restaurant.</td></tr></table></div>
+<ol class="steps"><li>Choose the transaction code.</li><li>Type the amount and a description.</li><li>Click <span class='ui'>Post</span>.</li></ol>
+<figure><a href="img/19-folio-after-post.jpg" target="_blank"><img src="img/19-folio-after-post.jpg" alt="Back on the booking: Posted RESTAURANT USD 86.50. The 10% tax line ($8.65) was added for you." loading="lazy"></a><figcaption>Back on the booking: Posted RESTAURANT USD 86.50. The 10% tax line ($8.65) was added for you.</figcaption></figure>
+<h3>Other Things On The Folio</h3>
+<ul class="dots"><li><b>Billing windows.</b> Split the bill, for example room and tax to the company, extras to the guest. Type a window name, pick Company or Guest, and click <span class='ui'>New Window</span>.</li><li><b>Set No Post.</b> Stops outlets posting to this room from now on.</li><li><b>Transfer Transaction.</b> Move a line to another guest's folio: pick the line, pick the reservation, click <span class='ui'>Transfer</span>.</li><li><b>Print Folio</b> and <b>Send to Tablet</b> show the bill to the guest on paper or on a lobby tablet.</li></ul>
+<div class="warn"><b>Mistakes.</b> You can't delete a posted line. Post the opposite with code 5000 Adjustment and a clear description, so the audit trail stays complete.</div>
+</section>
+
+<section id="posting" data-t="posting cashier quantity reference laundry charge payment in-house">
+ <span class="ch">Chapter 6</span><h2>Posting From The Cashier Screen</h2>
+<p>When you have several charges to post, <b>Front Office › Posting</b> is quicker than opening each folio. Here the laundry posts three pressed shirts for Mr. Weber.</p>
+<figure><a href="img/20-posting-filled.jpg" target="_blank"><img src="img/20-posting-filled.jpg" alt="The New Posting form, with quantity." loading="lazy"></a><figcaption>The New Posting form, with quantity.</figcaption></figure>
+<div class="ftab"><div class="cap">Fields on this screen</div><table class="fld"><tr><th>Field</th><th>What to enter</th><th>Required</th><th>Notes and rules</th></tr><tr><td>Guest / Room</td><td>Pick an in-house guest. The list shows room, name, confirmation and balance.</td><td>Yes</td><td>Only checked-in guests appear.</td></tr><tr><td>Transaction code</td><td>Charge or payment code.</td><td>Yes</td><td>Same codes as on the folio.</td></tr><tr><td>Amount</td><td>Price of one item.</td><td>Yes</td><td></td></tr><tr><td>Quantity</td><td>How many.</td><td>Yes</td><td>Amount × quantity is posted.</td></tr><tr><td>Reference</td><td>Docket or voucher number.</td><td>No</td><td>Here LDY-2291, the laundry slip.</td></tr><tr><td>Description</td><td>What the guest sees.</td><td>No</td><td></td></tr></table></div>
+<figure><a href="img/21-posting-done.jpg" target="_blank"><img src="img/21-posting-done.jpg" alt="Today&#x27;s Postings lists everything posted from this screen, newest first." loading="lazy"></a><figcaption>Today's Postings lists everything posted from this screen, newest first.</figcaption></figure>
+</section>
+
+<section id="out" data-t="check out cashier settle balance credit refund due out shift float">
+ <span class="ch">Chapter 7</span><h2>Checking A Guest Out</h2>
+<p>On departure day, Mr. Weber comes to the desk. Open <b>Front Office › Cashiering</b> (<span class='ui'>g c</span>), or Due Out.</p>
+<figure><a href="img/22-cashier.jpg" target="_blank"><img src="img/22-cashier.jpg" alt="Cashiering: open your shift, then check guests out from the In-House list." loading="lazy"></a><figcaption>Cashiering: open your shift, then check guests out from the In-House list.</figcaption></figure>
+<h3>Opening Your Shift</h3>
+<div class="ftab"><div class="cap">Fields on this screen</div><table class="fld"><tr><th>Field</th><th>What to enter</th><th>Required</th><th>Notes and rules</th></tr><tr><td>Opening float</td><td>Cash in your drawer at the start of the shift.</td><td>Yes</td><td>Counted again when you close the shift.</td></tr></table></div>
+<h3>Checking Out</h3>
+<div class="ftab"><div class="cap">Fields on this screen</div><table class="fld"><tr><th>Field</th><th>What to enter</th><th>Required</th><th>Notes and rules</th></tr><tr><td>Post</td><td>Opens the folio to add a last charge, for example the minibar.</td><td>No</td><td></td></tr><tr><td>Settle</td><td>Tick to pay the balance in full as part of check-out.</td><td>Only shown when the guest owes money</td><td>Posts one payment for the whole balance.</td></tr><tr><td>Payment code</td><td>How the guest settles: 6000 Cash, 6010 Credit Card, 6020 Bank Transfer.</td><td>With Settle</td><td>Defaults to 6010 if left blank.</td></tr><tr><td>Check Out</td><td>Checks the guest out. You are asked to confirm.</td><td>No</td><td></td></tr></table></div>
+<ol class="steps"><li>Find the guest in the In-House list.</li><li>Ask about last-minute charges and click <span class='ui'>Post</span> if needed.</li><li>Print or send the folio so the guest can check it.</li><li>If the guest owes money, tick <b>Settle</b> and pick the payment code.</li><li>Click <span class='ui'>Check Out</span> and confirm.</li></ol>
+<figure><a href="img/36-cashier-row.jpg" target="_blank"><img src="img/36-cashier-row.jpg" alt="Mr. Weber&#x27;s row: a balance of USD -1,004.85. His cash deposit was more than he spent, so there is no Settle box." loading="lazy"></a><figcaption>Mr. Weber's row: a balance of USD -1,004.85. His cash deposit was more than he spent, so there is no Settle box.</figcaption></figure>
+<div class="warn"><b>Guest in credit.</b> securePMS lets you check out a guest whose balance is in credit and doesn't prompt for a refund. There is no refund button yet: payment and adjustment codes can only reduce what the guest owes. Until one is added, hand back the money the way your hotel's cash policy says, have a manager record it, and check the folio balance is zero before you click Check Out. Otherwise the folio stays open with money owed to the guest.</div>
+<figure><a href="img/38-checked-out.jpg" target="_blank"><img src="img/38-checked-out.jpg" alt="Checked out 147417. The folio is closed only when the balance is zero; otherwise it stays open and shows on the folio reports." loading="lazy"></a><figcaption>Checked out 147417. The folio is closed only when the balance is zero; otherwise it stays open and shows on the folio reports.</figcaption></figure>
+<p>At check-out securePMS sets the room to vacant dirty, creates a departure clean for housekeeping, cancels the room keys, says goodbye on the TV, and switches the room's internet off.</p>
+<figure><a href="img/39-folio-closed-full.jpg" target="_blank"><img src="img/39-folio-closed-full.jpg" alt="The folio after check-out." loading="lazy"></a><figcaption>The folio after check-out.</figcaption></figure>
+<figure><a href="img/41-profile.jpg" target="_blank"><img src="img/41-profile.jpg" alt="The guest profile now shows the stay in his history, ready for his next booking." loading="lazy"></a><figcaption>The guest profile now shows the stay in his history, ready for his next booking.</figcaption></figure>
+</section>
+
+<section id="rooms" data-t="rooms management room status vacant clean dirty inspected out of order dnd availability">
+ <span class="ch">Chapter 8</span><h2>Rooms And Availability</h2>
+<figure><a href="img/29-rooms.jpg" target="_blank"><img src="img/29-rooms.jpg" alt="Operations › Rooms Management. One card per room, with its status, open housekeeping work and guest requests." loading="lazy"></a><figcaption>Operations › Rooms Management. One card per room, with its status, open housekeeping work and guest requests.</figcaption></figure>
+<div class="ftab"><div class="cap">Fields on this screen</div><table class="fld"><tr><th>Field</th><th>What to enter</th><th>Required</th><th>Notes and rules</th></tr><tr><td>Search</td><td>Room number, type or housekeeper.</td><td>No</td><td></td></tr><tr><td>Status</td><td>OC, OD, VC, VD, VI, OO.</td><td>No</td><td>OC occupied clean · OD occupied dirty · VC vacant clean · VD vacant dirty · VI vacant inspected · OO out of order.</td></tr><tr><td>Type / Floor / Housekeeper</td><td>Narrow the cards.</td><td>No</td><td></td></tr><tr><td>DND only</td><td>Show only rooms on Do Not Disturb.</td><td>No</td><td></td></tr></table></div>
+<p>Click <span class='ui'>Open</span> on a card to change its status or housekeeper. <span class='ui'>Set DND</span> marks the room Do Not Disturb so housekeeping skips it. The tiles at the top count rooms in each state.</p>
+<figure><a href="img/32-availability.jpg" target="_blank"><img src="img/32-availability.jpg" alt="Operations › Availability: free rooms per night for one room type, with an occupancy trend." loading="lazy"></a><figcaption>Operations › Availability: free rooms per night for one room type, with an occupancy trend.</figcaption></figure>
+<div class="ftab"><div class="cap">Fields on this screen</div><table class="fld"><tr><th>Field</th><th>What to enter</th><th>Required</th><th>Notes and rules</th></tr><tr><td>Room type</td><td>The type to check.</td><td>Yes</td><td></td></tr><tr><td>Start date</td><td>First night.</td><td>Yes</td><td></td></tr><tr><td>Nights</td><td>1, 2, 3, 7, 14 or 30 nights.</td><td>Yes</td><td></td></tr></table></div>
+</section>
+
+<section id="hk" data-t="housekeeping dashboard tasks assign start housekeepers clean departure stayover priority">
+ <span class="ch">Chapter 9</span><h2>Housekeeping</h2>
+<p>Housekeeping supervisors work from the Housekeeping menu. Front desk staff can see room status but not assign work.</p>
+<figure><a href="img/30-hk.jpg" target="_blank"><img src="img/30-hk.jpg" alt="Housekeeping Dashboard: progress, today&#x27;s tasks in priority order, and each housekeeper&#x27;s workload." loading="lazy"></a><figcaption>Housekeeping Dashboard: progress, today's tasks in priority order, and each housekeeper's workload.</figcaption></figure>
+<h3>Creating A Task By Hand</h3>
+<div class="ftab"><div class="cap">Fields on this screen</div><table class="fld"><tr><th>Field</th><th>What to enter</th><th>Required</th><th>Notes and rules</th></tr><tr><td>Room</td><td>Room number.</td><td>Yes</td><td></td></tr><tr><td>Type</td><td>Vacant Clean, Departure Clean, Stayover Clean, Turndown, Inspection and others.</td><td>Yes</td><td>Departure cleans are created automatically at check-out.</td></tr><tr><td>Priority</td><td>1 (most urgent) to 5.</td><td>Yes</td><td>Departure cleans get priority 1 when the room type has arrivals today.</td></tr><tr><td>Notes</td><td>Instructions for the housekeeper.</td><td>No</td><td></td></tr></table></div>
+<p><span class='ui'>Generate</span> creates the day's stayover and departure tasks for every occupied and due-out room in one go.</p>
+<figure><a href="img/31-hktasks.jpg" target="_blank"><img src="img/31-hktasks.jpg" alt="The Task Board. Filter by status, type, housekeeper and due date; assign, start or cancel each task." loading="lazy"></a><figcaption>The Task Board. Filter by status, type, housekeeper and due date; assign, start or cancel each task.</figcaption></figure>
+<div class="ftab"><div class="cap">Fields on this screen</div><table class="fld"><tr><th>Field</th><th>What to enter</th><th>Required</th><th>Notes and rules</th></tr><tr><td>Status</td><td>OPEN, ASSIGNED, IN_PROGRESS, DONE, CANCELLED.</td><td>No</td><td></td></tr><tr><td>Housekeeper</td><td>Assign a task, or filter by person.</td><td>To assign</td><td></td></tr></table></div>
+</section>
+
+<section id="backoffice" data-t="room move message wake-up call lost found waitlist group block pickup">
+ <span class="ch">Chapter 10</span><h2>Room Moves, Messages, Wake-Ups, Lost And Found, Waitlist And Groups</h2>
+<h3>Moving A Guest To Another Room</h3>
+<figure><a href="img/23-moves.jpg" target="_blank"><img src="img/23-moves.jpg" alt="Back Office › Room Moves." loading="lazy"></a><figcaption>Back Office › Room Moves.</figcaption></figure>
+<div class="ftab"><div class="cap">Fields on this screen</div><table class="fld"><tr><th>Field</th><th>What to enter</th><th>Required</th><th>Notes and rules</th></tr><tr><td>Guest (in-house)</td><td>The guest to move.</td><td>Yes</td><td>Bookings marked Do Not Move are refused.</td></tr><tr><td>Destination room</td><td>The new room.</td><td>Yes</td><td>Pick a vacant, clean room. Check the Rooms screen first.</td></tr></table></div>
+<p>The old room becomes vacant dirty and the move appears under Recent Moves with who did it.</p>
+<h3>Taking A Message</h3>
+<figure><a href="img/24-messages.jpg" target="_blank"><img src="img/24-messages.jpg" alt="Back Office › Messages." loading="lazy"></a><figcaption>Back Office › Messages.</figcaption></figure>
+<div class="ftab"><div class="cap">Fields on this screen</div><table class="fld"><tr><th>Field</th><th>What to enter</th><th>Required</th><th>Notes and rules</th></tr><tr><td>Type</td><td>PHONE, FAX, PACKAGE or OTHER.</td><td>Yes</td><td></td></tr><tr><td>Reservation</td><td>The guest it's for.</td><td>Yes</td><td></td></tr><tr><td>Message</td><td>The message text.</td><td>Yes</td><td>Click Deliver once the guest has it; undelivered messages show on the booking.</td></tr></table></div>
+<h3>Booking A Wake-Up Call</h3>
+<figure><a href="img/25-wakeups.jpg" target="_blank"><img src="img/25-wakeups.jpg" alt="Back Office › Wake-Up Calls." loading="lazy"></a><figcaption>Back Office › Wake-Up Calls.</figcaption></figure>
+<div class="ftab"><div class="cap">Fields on this screen</div><table class="fld"><tr><th>Field</th><th>What to enter</th><th>Required</th><th>Notes and rules</th></tr><tr><td>Reservation</td><td>The guest.</td><td>Yes</td><td></td></tr><tr><td>Date / Time</td><td>When to call.</td><td>Yes</td><td>Mark each call done or missed from the Calls list.</td></tr></table></div>
+<h3>Logging Lost Property</h3>
+<figure><a href="img/26-lostfound.jpg" target="_blank"><img src="img/26-lostfound.jpg" alt="Back Office › Lost &amp; Found." loading="lazy"></a><figcaption>Back Office › Lost & Found.</figcaption></figure>
+<div class="ftab"><div class="cap">Fields on this screen</div><table class="fld"><tr><th>Field</th><th>What to enter</th><th>Required</th><th>Notes and rules</th></tr><tr><td>Item / Description</td><td>What was found.</td><td>Item yes</td><td></td></tr><tr><td>Found date / Found by</td><td>When and by whom.</td><td>No</td><td></td></tr><tr><td>Guest name / Room / Location</td><td>Where it was found and whose it may be.</td><td>No</td><td></td></tr><tr><td>Status</td><td>STORED, RETURNED, MAILED, DISPOSED.</td><td>Yes</td><td>Update it when the item leaves the store.</td></tr></table></div>
+<h3>Waitlist</h3>
+<figure><a href="img/27-waitlist.jpg" target="_blank"><img src="img/27-waitlist.jpg" alt="Back Office › Waitlist. Requests for sold-out dates; Fill turns a request into a booking when a room opens." loading="lazy"></a><figcaption>Back Office › Waitlist. Requests for sold-out dates; Fill turns a request into a booking when a room opens.</figcaption></figure>
+<h3>Groups And Blocks</h3>
+<figure><a href="img/28-groups.jpg" target="_blank"><img src="img/28-groups.jpg" alt="Back Office › Groups &amp; Blocks: rooms held for a group, how many are picked up, and how many remain." loading="lazy"></a><figcaption>Back Office › Groups & Blocks: rooms held for a group, how many are picked up, and how many remain.</figcaption></figure>
+</section>
+
+<section id="rates" data-t="rates matrix rate code room type confidential weekday weekend rate administration">
+ <span class="ch">Chapter 11</span><h2>Rates</h2>
+<figure><a href="img/33-rates.jpg" target="_blank"><img src="img/33-rates.jpg" alt="Operations › Rates Management: every rate code against every room type, for today." loading="lazy"></a><figcaption>Operations › Rates Management: every rate code against every room type, for today.</figcaption></figure>
+<div class="ftab"><div class="cap">Fields on this screen</div><table class="fld"><tr><th>Field</th><th>What to enter</th><th>Required</th><th>Notes and rules</th></tr><tr><td>Confidential</td><td>Hide a rate's amount from staff without the rate permission.</td><td>No</td><td>Use for negotiated company rates.</td></tr><tr><td>Update Rate Amount</td><td>Change a rate code's weekday and weekend price for a room type.</td><td>Managers</td><td>Applies to new bookings. Existing bookings keep their price.</td></tr></table></div>
+<figure><a href="img/50-rateadmin.jpg" target="_blank"><img src="img/50-rateadmin.jpg" alt="Back Office › Rate Administration (managers): rate codes, seasons and rules." loading="lazy"></a><figcaption>Back Office › Rate Administration (managers): rate codes, seasons and rules.</figcaption></figure>
+</section>
+
+<section id="audit" data-t="night audit end of day eod business date no show due out room charge reports">
+ <span class="ch">Chapter 12</span><h2>Night Audit</h2>
+<p>The night audit closes the hotel's day. Only users with the Night Audit permission see it, under <b>Night Audit</b> (<span class='ui'>g e</span>).</p>
+<figure><a href="img/43-eod.jpg" target="_blank"><img src="img/43-eod.jpg" alt="Night Audit, before running: today&#x27;s business date, in-house count, and the guests who need a decision." loading="lazy"></a><figcaption>Night Audit, before running: today's business date, in-house count, and the guests who need a decision.</figcaption></figure>
+<h3>Before You Run It</h3>
+<ul class="dots"><li><b>Due In, not arrived.</b> Guests who didn't come. Charge the no-show or <span class='ui'>Cancel</span> the booking. Only bookings with a deposit and a guarantee can be charged; others show Cannot charge.</li><li><b>Due Out, not checked out.</b> Guests who should have left. <span class='ui'>Check Out</span>, or type nights and <span class='ui'>Extend</span>.</li></ul>
+<h3>Running End Of Day</h3>
+<div class="ftab"><div class="cap">Fields on this screen</div><table class="fld"><tr><th>Field</th><th>What to enter</th><th>Required</th><th>Notes and rules</th></tr><tr><td>Password</td><td>Your own password, to confirm.</td><td>Yes</td><td>Stops the audit being run by accident.</td></tr></table></div>
+<p>Running it moves the business date on by one day, posts room and tax for the new night to every in-house guest, turns unarrived guests into NO SHOW (charging one night where the policy allows), and checks out remaining due-outs automatically.</p>
+<h3>Night Audit Settings</h3>
+<div class="ftab"><div class="cap">Fields on this screen</div><table class="fld"><tr><th>Field</th><th>What to enter</th><th>Required</th><th>Notes and rules</th></tr><tr><td>Management e-mail recipients</td><td>Who gets the night audit reports.</td><td>No</td><td>Separate addresses with commas.</td></tr><tr><td>Auto-send after Night Audit</td><td>E-mail the reports when the audit finishes.</td><td>No</td><td></td></tr><tr><td>Credit limit</td><td>Balance that flags a guest on the high-balance list.</td><td>No</td><td></td></tr><tr><td>No-show charge</td><td>One night room + tax, or none.</td><td>No</td><td></td></tr><tr><td>Run Night Audit automatically / at</td><td>Run without anyone pressing the button, at a set time (HH:MM, server time).</td><td>No</td><td>Leave off unless someone checks the result each morning.</td></tr></table></div>
+</section>
+
+<section id="reports" data-t="reports arrivals occupancy revenue folio cashiering tax print export">
+ <span class="ch">Chapter 13</span><h2>Reports</h2>
+<p>Reports are under <b>Reports</b>. Every report has date filters at the top, can be printed, and opens the booking when you click a confirmation number. There are about thirty, in five groups:</p>
+<ul class="dots"><li><b>Front office:</b> Arrivals, Departures, In-House, Checked Out, No Shows, Cancellations, Reservations, Groups.</li><li><b>Rooms:</b> Room Status, Room Assignment, Room Moves.</li><li><b>Guests:</b> VIP, Birthdays, Preferences, Messages, Wake-Ups, Profiles, Guest History, Nationality.</li><li><b>Money:</b> Folios, Credit Card Payments, Refunds, Rate Changes, Cashiering, Tax.</li><li><b>Management:</b> Occupancy, Revenue, Statistics, Forecast, Discrepancy, User Activity.</li></ul>
+<figure><a href="img/46-rpt-arrivals.jpg" target="_blank"><img src="img/46-rpt-arrivals.jpg" alt="The Arrivals report." loading="lazy"></a><figcaption>The Arrivals report.</figcaption></figure>
+<figure><a href="img/47-rpt-occupancy.jpg" target="_blank"><img src="img/47-rpt-occupancy.jpg" alt="The Occupancy report: rooms sold, occupancy and average rate per night." loading="lazy"></a><figcaption>The Occupancy report: rooms sold, occupancy and average rate per night.</figcaption></figure>
+<figure><a href="img/48-rpt-revenue.jpg" target="_blank"><img src="img/48-rpt-revenue.jpg" alt="The Revenue report, by transaction code." loading="lazy"></a><figcaption>The Revenue report, by transaction code.</figcaption></figure>
+<figure><a href="img/49-audit.jpg" target="_blank"><img src="img/49-audit.jpg" alt="Administration › Audit Log: every change, by whom and when. Use it to answer who changed this?" loading="lazy"></a><figcaption>Administration › Audit Log: every change, by whom and when. Use it to answer who changed this?</figcaption></figure>
+</section>
+
+<section id="admin" data-t="users privileges role password configuration hotel currency tax appearance">
+ <span class="ch">Chapter 14</span><h2>Users And Configuration (Managers)</h2>
+<h3>Adding A User</h3>
+<figure><a href="img/44-users.jpg" target="_blank"><img src="img/44-users.jpg" alt="Administration › Users." loading="lazy"></a><figcaption>Administration › Users.</figcaption></figure>
+<div class="ftab"><div class="cap">Fields on this screen</div><table class="fld"><tr><th>Field</th><th>What to enter</th><th>Required</th><th>Notes and rules</th></tr><tr><td>User</td><td>Sign-in name, for example AGENT01.</td><td>Yes</td><td>Capital letters and numbers. Can't be changed later.</td></tr><tr><td>Name</td><td>The person's full name.</td><td>Yes</td><td>Shown in the top bar and on every posting.</td></tr><tr><td>Password</td><td>First password.</td><td>Yes</td><td>At least 6 characters. Tick force change so they choose their own.</td></tr><tr><td>Role</td><td>Front Desk, Housekeeping, Night Audit, Sales, General Manager and others.</td><td>Yes</td><td>Sets the starting privileges.</td></tr><tr><td>Privileges</td><td>Tick what this person may do: CHECKIN, CHECKOUT, POSTING, CASHIERING, RESV_CREATE, RESV_CANCEL, HOUSEKEEPING, SETTINGS and more.</td><td>Yes</td><td>Screens and buttons a user lacks the privilege for are hidden or refused.</td></tr></table></div>
+<h3>Hotel Configuration</h3>
+<figure><a href="img/45-settings.jpg" target="_blank"><img src="img/45-settings.jpg" alt="Administration › Configuration: hotel details, appearance, and tiles for every interface and device." loading="lazy"></a><figcaption>Administration › Configuration: hotel details, appearance, and tiles for every interface and device.</figcaption></figure>
+<div class="ftab"><div class="cap">Fields on this screen</div><table class="fld"><tr><th>Field</th><th>What to enter</th><th>Required</th><th>Notes and rules</th></tr><tr><td>Hotel name / Address / City / Phone / Email</td><td>Printed on folios, letters and the registration card.</td><td>Name yes</td><td></td></tr><tr><td>Currency</td><td>The hotel's currency code.</td><td>Yes</td><td>Every amount on screen and on folios uses it.</td></tr><tr><td>Tax % (on room charge)</td><td>Tax added to each room charge.</td><td>Yes</td><td>10% in these examples.</td></tr><tr><td>Copy Profile Notes To Reservation</td><td>Copy profile comments into each new booking.</td><td>No</td><td></td></tr><tr><td>Theme / Date format / Time format</td><td>How screens look for everyone at the hotel.</td><td>No</td><td>Each user can still switch theme from the top bar.</td></tr></table></div>
 </section>
 
 <section id="pre" data-t="pre-check-in portal invite sweep pre-authorize card documents requests upgrades">
- <span class="ch">Chapter 3</span><h2>Pre-Check-In</h2>
+ <span class="ch">Chapter 15</span><h2>Pre-Check-In</h2>
  <p>The pre-check-in portal lets guests send their details, documents and requests before they arrive, so the desk has less to do at check-in.</p>
  <figure><img src="img/guest-experience.png" alt="securePMS Pre-Check-In screen showing pending documents, pending requests, invite sweep and pre-check-in authorisation" loading="lazy"><figcaption>Pre-Check-In: documents to verify, requests to review, the invite sweep and card pre-authorisation.</figcaption></figure>
  <ul class="dots">
@@ -152,90 +293,8 @@ footer img{height:38px;width:auto;display:block;margin-bottom:10px}
  <div class="tip"><b>Portal settings</b> (top right) controls the wording and branding guests see. Ask your front office manager before changing it.</div>
 </section>
 
-<section id="in" data-t="check in arrival room assign key registration card passport scan secureDOC">
- <span class="ch">Chapter 4</span><h2>Checking a Guest In</h2>
- <ol class="steps">
-  <li>Find the arrival on the front-desk board or in Reservations.</li>
-  <li>Check the stay dates, rate and number of guests with the guest.</li>
-  <li>Assign a room if one isn't assigned yet. Only clean or inspected rooms can be given out.</li>
-  <li>Scan the passport or ID under <span class="ui">Passport Scanning</span>, or with secureDOC if the hotel has it. The details are saved to the guest's profile.</li>
-  <li>Have the guest sign the registration card, on paper or on the tablet with secureDOC.</li>
-  <li>Take a card or deposit if there isn't a guarantee already.</li>
-  <li>Check in, then cut the keys.</li>
- </ol>
- <div class="warn"><b>Room not ready?</b> Don't check the guest in to a dirty room. Housekeeping's task board shows how close it is. Offer the lounge, or a different room of the same type.</div>
-</section>
-
-<section id="stay" data-t="stay folio posting charge room move message wake-up call routing window">
- <span class="ch">Chapter 5</span><h2>During the Stay</h2>
- <h3>Posting a Charge</h3>
- <p>Charges from securePOS, secureSPA and the other suite apps post to the folio by themselves. Only post by hand for things that don't come through an app, such as laundry or a damage charge, and always pick the right transaction code.</p>
- <h3>Posting from Cashiering</h3>
- <p>To post to several guests without opening each booking, use <span class="ui">Front Office</span> › <span class="ui">Posting</span>, or the <span class="ui">Posting</span> button on Cashiering.</p>
- <ol class="steps">
-  <li>Select an in-house guest. Only checked-in guests are listed.</li>
-  <li>Choose the transaction code. Charges and adjustments need the Posting privilege; payments need Cashiering.</li>
-  <li>Enter the amount, quantity, reference and a description.</li>
-  <li>Press <span class="ui">Post</span>. Tax is added by itself for taxable codes, exactly as on the folio.</li>
- </ol>
- <p>Today's postings are listed underneath with the time, room, guest, code, amount and who posted it.</p>
- <h3>Folio Windows and Routing</h3>
- <p>A folio can have several windows, each billed to someone different. A typical set-up: room and tax to the company in window 2, extras to the guest in window 1. If a charge lands in the wrong window, move it rather than correcting and re-posting it.</p>
- <figure><div class="chrome"><i></i><i></i><i></i><span>Folio · Suite 1204 · Rahman</span></div><div class="mock scroll"><table><thead><tr><th>Window</th><th>Bill to</th><th>Holds</th><th>Balance</th></tr></thead><tbody><tr><td>1</td><td>Mr Rahman</td><td>Restaurant, spa, minibar</td><td>$734.00</td></tr><tr><td>2</td><td>Nexa Ltd</td><td>Room and tax</td><td>$3,450.00</td></tr></tbody></table></div><figcaption>A folio split between the guest and his company. Sample data.</figcaption></figure>
- <h3>Room Moves</h3>
- <p><span class="ui">Back Office</span> › <span class="ui">Room Moves</span>. Pick the booking, choose the new room and enter a reason. The old room goes back to housekeeping as dirty.</p>
- <h3>Messages and Wake-Up Calls</h3>
- <p>Take guest messages under <span class="ui">Messages</span> and book wake-up calls under <span class="ui">Wake-Up Calls</span>. Read wake-up times back to the guest; most complaints come from a.m. and p.m. mix-ups.</p>
-</section>
-
-<section id="out" data-t="check out departure settle payment split bill email folio late checkout">
- <span class="ch">Chapter 6</span><h2>Checking a Guest Out</h2>
- <figure><img src="img/cashier-posting.png" alt="Cashiering screen with the Posting button and the in-house guests check-out list, one line per guest with Settle, Post and Check Out" loading="lazy"><figcaption>Cashiering: one line per guest, with Post and Check Out side by side. Guests due out today are on the list. Sample data.</figcaption></figure>
- <ol class="steps">
-  <li>Open the departure and go through the folio with the guest. Ask if they used the minibar.</li>
-  <li>Settle each window: card, cash or transfer to the company's city ledger account.</li>
-  <li>Make sure every window shows a zero balance.</li>
-  <li>Check out. Print or email the folio.</li>
- </ol>
- <p>From <span class="ui">Cashiering</span> or <span class="ui">Due Out</span> each guest is one line. <span class="ui">Post</span> opens the Posting screen with that guest already chosen, for a last-minute charge; <span class="ui">Check Out</span> settles with the chosen payment code and checks out.</p>
- <div class="tip"><b>Late checkout</b> is set on the booking, so housekeeping can see it and doesn't knock at 11.</div>
-</section>
-
-<section id="hk" data-t="housekeeping schedule task board clean dirty inspected priority attendant defects">
- <span class="ch">Chapter 7</span><h2>Housekeeping</h2>
- <p>The Housekeeping Dashboard shows rooms to clean, today's arrivals and departures, task progress and each housekeeper's workload.</p>
- <ol class="steps">
-  <li>Each morning, press <span class="ui">Generate Today's Schedule</span>.</li>
-  <li>Departures create cleaning tasks by themselves. A task is <b>priority 1</b> when that room type has an arrival today.</li>
-  <li>Open the <span class="ui">Task Board</span> to assign tasks to housekeepers by section.</li>
-  <li>As rooms are finished, mark them clean. The supervisor inspects and marks them inspected, and the front desk sees it straight away.</li>
-  <li>Report anything broken as a defect. Open defects show on the dashboard.</li>
- </ol>
- <div class="scroll"><table><thead><tr><th>Status</th><th>Meaning</th><th>Can be sold?</th></tr></thead><tbody>
- <tr><td><span class="pill r">Vacant dirty</span></td><td>Guest has left, not cleaned yet</td><td>No</td></tr>
- <tr><td><span class="pill t">Vacant clean</span></td><td>Cleaned, not yet inspected</td><td>Hotel's choice</td></tr>
- <tr><td><span class="pill b">Inspected</span></td><td>Checked by a supervisor</td><td>Yes</td></tr>
- <tr><td><span class="pill a">Out of order</span></td><td>Needs repair, taken out of inventory</td><td>No</td></tr></tbody></table></div>
- <h3>Lost and Found</h3>
- <p>Log every item under <span class="ui">Lost &amp; Found</span> with where it was found, a description and who found it. Link it to the guest if you know whose it is.</p>
-</section>
-
-<section id="audit" data-t="night audit end of day business date roll no-show close shift">
- <span class="ch">Chapter 8</span><h2>Night Audit</h2>
- <p>The night audit closes the business day. Run it once a night, after midnight and after the last arrivals have been dealt with.</p>
- <ol class="steps">
-  <li>Deal with any arrivals not yet checked in: check them in, or mark them as no-shows.</li>
-  <li>Check out or extend any departures still showing in house.</li>
-  <li>Make sure all cashiers have closed their shifts.</li>
-  <li>Run the end of day. securePMS posts room and tax to every in-house folio and rolls the business date.</li>
-  <li>The end of day also builds the GL batch for finance (see Chapter 9).</li>
-  <li>Print or save the end-of-day reports for the morning meeting.</li>
- </ol>
- <div class="warn"><b>Don't run the audit twice.</b> If it stops part-way, note the message on screen and call the duty manager before trying again.</div>
-</section>
-
 <section id="fin" data-t="finance GL batch post accounting period chart of accounts mapping guest ledger city ledger">
- <span class="ch">Chapter 9</span><h2>Finance</h2>
+ <span class="ch">Chapter 16</span><h2>Finance</h2>
  <p>The Finance screen links securePMS to the general ledger. It shows the business date, any unposted GL batches, the guest ledger balance (in-house and on-books) and the open city ledger balance.</p>
  <ul class="dots">
   <li><b>Post to G/L</b> sends the day's batch to the general ledger. Normally the end of day does this for you.</li>
@@ -246,20 +305,13 @@ footer img{height:38px;width:auto;display:block;margin-bottom:10px}
  <div class="tip"><b>Debits must equal credits.</b> If a batch doesn't balance, check the GL mapping for any transaction code added recently.</div>
 </section>
 
-<section id="stats" data-t="statistics reports occupancy ADR RevPAR revenue">
- <span class="ch">Chapter 10</span><h2>Statistics and Reports</h2>
- <p>The Statistics screen gives occupancy, ADR and RevPAR for any run of dates. Pick a <b>From</b> date and a number of <b>Nights</b>, then press <span class="ui">Run</span>.</p>
- <figure><div class="chrome"><i></i><i></i><i></i><span>Statistics · Occupancy · ADR · RevPAR</span></div><div class="mock scroll"><table><thead><tr><th>Date</th><th>In-house</th><th>Occ %</th><th>Room revenue</th><th>ADR</th><th>RevPAR</th></tr></thead><tbody><tr><td>10 Dec</td><td>156</td><td>86.7</td><td>115,752</td><td>742</td><td>643</td></tr><tr><td>11 Dec</td><td>162</td><td>90.0</td><td>121,500</td><td>750</td><td>675</td></tr><tr><td>12 Dec</td><td>171</td><td>95.0</td><td>133,380</td><td>780</td><td>741</td></tr></tbody></table></div><figcaption>Statistics for three nights, in US dollars. Sample data.</figcaption></figure>
- <table><tbody><tr><td><b>Occupancy</b></td><td>Rooms sold ÷ rooms available</td></tr><tr><td><b>ADR</b></td><td>Room revenue ÷ rooms sold</td></tr><tr><td><b>RevPAR</b></td><td>Room revenue ÷ rooms available</td></tr></tbody></table>
-</section>
-
 <section id="svc" data-t="in-room services sales catering events function">
- <span class="ch">Chapter 11</span><h2>In-Room Services, Sales and Catering</h2>
+ <span class="ch">Chapter 17</span><h2>In-Room Services, Sales and Catering</h2>
  <p><span class="ui">In-Room Services</span> holds guest service requests for the room. <span class="ui">Sales &amp; Catering</span> is where the sales team manages events and function bookings alongside the rooms they bring in. Your hotel will decide who has access to each.</p>
 </section>
 
 <section id="int" data-t="configuration settings hub interfaces devices payment gateway third party message log admin secureMIGRATE cloud sync failover connect your systems">
- <span class="ch">Chapter 12</span><h2>Configuration and Interfaces (Administrators)</h2>
+ <span class="ch">Chapter 18</span><h2>Configuration and Interfaces (Administrators)</h2>
  <p>Every setting lives on one page: <span class="ui">Administration</span> › <span class="ui">Configuration</span>. The tiles are grouped, with <b>Interfaces &amp; Devices</b> first, then General, Guest experience, Distribution, API &amp; AI, Licence &amp; access, and System &amp; maintenance. A module the hotel has switched off shows greyed out with a note to turn it on under <span class="ui">Editions &amp; Features</span>.</p>
  <figure><img src="img/config-hub.png" alt="securePMS Configuration hub with Interfaces and Devices first, then General, Guest experience, Distribution API and AI, Licence and access, System and maintenance" loading="lazy"><figcaption>The Configuration hub. Sample hotel.</figcaption></figure>
  <ul class="dots">
@@ -278,7 +330,7 @@ footer img{height:38px;width:auto;display:block;margin-bottom:10px}
 </section>
 
 <section id="roles" data-t="roles permissions access users">
- <span class="ch">Chapter 13</span><h2>Who Can Do What</h2>
+ <span class="ch">Chapter 19</span><h2>Who Can Do What</h2>
  <div class="scroll"><table><thead><tr><th>Role</th><th>Usually allowed</th><th>Usually not</th></tr></thead><tbody>
  <tr><td>Front desk agent</td><td>Check-in, checkout, payments, messages, room moves</td><td>Rate changes, adjustments over limit</td></tr>
  <tr><td>Reservations</td><td>Bookings, groups, waitlist</td><td>Postings and payments</td></tr>
@@ -296,8 +348,9 @@ footer img{height:38px;width:auto;display:block;margin-bottom:10px}
   <li><b>New user</b> opens a panel with the account details and a privilege grid, with <span class="ui">Select all</span> and <span class="ui">Clear</span>.</li>
  </ul>
 </section>
+
 <section id="mkey" data-t="mobile key digital key lock vendor send email simulated revoke">
- <span class="ch">Chapter 14</span><h2>Mobile Keys</h2>
+ <span class="ch">Chapter 20</span><h2>Mobile Keys</h2>
  <p>A mobile key is issued against a checked-in booking, from the web <span class="ui">Mobile Keys</span> screen or from the mobile app. Both work on the same key records.</p>
  <ol class="steps">
   <li>Open the booking's key screen and press issue.</li>
@@ -308,8 +361,20 @@ footer img{height:38px;width:auto;display:block;margin-bottom:10px}
  <p>Until the hotel's door-lock vendor is connected, lock operations are shown as <b>simulated, not sent</b>. The guest cannot open a door with a simulated key.</p>
 </section>
 
+<section id="licdocs" data-t="licence letter invoice billing codes renewal bank payment pegasus operator">
+ <span class="ch">Chapter 21</span><h2>Your Licence Letter and Invoice</h2>
+ <p>When Pegasus sets up or renews your hotel, the general manager receives an email from <b>support@securehotelsystems.com</b> with two PDF files attached: a licence letter and an invoice. The email also shows both documents, so you can read them without opening the attachments.</p>
+ <h3>The Licence Letter</h3>
+ <p>This is a formal letter on Pegasus Hospitality letterhead. It confirms which securePMS edition and add-on modules your hotel is licensed for, and the dates each one runs from and to. It also lists the licence code for each module and sets out the licence terms: the licence covers your property only, the codes must be kept confidential, and the software may not be copied or resold.</p>
+ <div class="tip"><b>Keep the codes safe.</b> Codes are tied to your property and won't work anywhere else. Pegasus support usually applies them for you. If you're asked to enter one yourself, use Settings › Licence.</div>
+ <p>securePMS starts reminding administrators 30 days before a licence ends. A licence that isn't renewed has a grace period of up to 30 days.</p>
+ <h3>The Invoice</h3>
+ <p>The invoice shows an invoice number (for example INV-2026-0001), the invoice date, the due date and the billing period. Underneath are one line for the securePMS edition and one line for each add-on, then the total due in $. Payment details and terms are at the bottom. Quote the invoice number as the reference when you pay.</p>
+ <p>There is one invoice per billing period. If Pegasus sends the same month's invoice again, it keeps the same number. If anything on the letter or invoice doesn't match what you ordered, reply to the email.</p>
+</section>
+
 <section id="help" data-t="troubleshooting problems help support faq">
- <span class="ch">Chapter 15</span><h2>When Something Goes Wrong</h2>
+ <span class="ch">Chapter 22</span><h2>When Something Goes Wrong</h2>
  <details class="q"><summary>I press Sign in and nothing happens</summary><p>Refresh the page with Ctrl+F5. On the mobile app, close it fully and open it again so it loads the latest version.</p></details>
  <details class="q"><summary>The page says the security certificate isn't valid</summary><p>Use the full hotel address your manager gave you, including any port number. Don't click through the warning; tell IT.</p></details>
  <details class="q"><summary>I can't see a menu my colleague can see</summary><p>Menus follow your role. Ask a manager to check your permissions.</p></details>
@@ -322,7 +387,7 @@ footer img{height:38px;width:auto;display:block;margin-bottom:10px}
 <div class="nores hidden" id="nores">Nothing in the guide matches that. Try a simpler word, such as folio, audit or password.</div>
 </main>
 </div>
-<footer><img src="logo.png" alt="Pegasus Hospitality">securePMS User Guide · Version 1.1 · 10 December 2026 · Pegasus Hospitality. Guest names and figures in examples are sample data.</footer>
+<footer><img src="logo.png" alt="Pegasus Hospitality">securePMS User Guide · Version 2.0 · 12 December 2026 · Pegasus Hospitality. Screens are from a test hotel with sample guests and figures.</footer>
 <script>
 {
 const secs=[...document.querySelectorAll("main section")],toc=document.getElementById("toc");
