@@ -88,7 +88,7 @@ figure a{display:block}
 <header class="hero">
  <h1>securePMS User Guide</h1>
  <p>A screen-by-screen manual for front desk, reservations, housekeeping, night audit and managers. We follow one guest from his phone call to his check-out, and for every screen you get the real screenshot, the steps, and a table that explains each field: what to type, whether it's required, and what the system does with it.</p>
- <div class="meta"><span>Version 2.1</span><span>Updated 12 December 2026</span><span>22 chapters</span><span>57 screenshots</span></div>
+ <div class="meta"><span>Version 2.2</span><span>Updated 30 December 2026</span><span>23 chapters</span><span>59 screenshots</span></div>
 </header>
 
 <div class="wrap">
@@ -106,6 +106,7 @@ figure a{display:block}
 <div class="ftab"><table class="fld"><tr><th>On screen</th><th>What it shows</th></tr><tr><td>Occupancy</td><td>Rooms occupied tonight as a share of all rooms.</td></tr><tr><td>In-House</td><td>Guests checked in right now, including anyone due out today who hasn't left yet.</td></tr><tr><td>Arrivals today / Departures today</td><td>Bookings due in and due out on the business date.</td></tr><tr><td>Revenue today</td><td>Everything posted to folios on the business date, including tax.</td></tr><tr><td>Today's Arrivals / Due Out Today</td><td>Click a confirmation number to open the booking. <span class='ui'>Report</span> prints the list.</td></tr><tr><td>Housekeeping Status</td><td>Room counts by status: VC vacant clean, VI vacant inspected, VD vacant dirty, OC occupied clean, OD occupied dirty, OOO out of order, OOS out of service.</td></tr><tr><td>Reservations by Status</td><td>How many bookings are in each state.</td></tr><tr><td>Nationality Mix</td><td>Where your in-house guests come from. <span class='ui'>Passports</span> opens the passport list.</td></tr></table></div>
 <h3>The Top Bar</h3>
 <p>The amber box shows the <b>business date</b>. This is the hotel's trading day, not the calendar date. It only moves forward when the night audit runs, so at 1 AM it still shows yesterday until the audit is done. Next to it you see who is signed in, a key button to change your own password, <span class='ui'>Logout</span>, the language and the colour theme.</p>
+<div class="tip"><b>Always use the full hotel address.</b> Your hotel's address includes the port, for example <span class='ui'>https://yourhotel.securehotelsystems.com:9090/</span>. If the browser shows a certificate warning, check that <b>:9090</b> is at the end of the address. The temporary password e-mail and the links in the console already include it.</div>
 <div class="tip"><b>Keyboard shortcuts.</b> The small grey letters in the menu are shortcuts. Press <span class='ui'>g</span> then the letter: <span class='ui'>g r</span> Reservations, <span class='ui'>g n</span> New Reservation, <span class='ui'>g a</span> Due In, <span class='ui'>g o</span> Due Out, <span class='ui'>g c</span> Cashiering. On any form, <span class='ui'>Ctrl + Enter</span> saves.</div>
 <p>The menu you see depends on your role. A front desk clerk sees Front Office, Operations, Back Office and Reports. A manager also sees Housekeeping, Sales &amp; Catering, Night Audit and Administration.</p>
 <h3>When You Don't Have The Right</h3>
@@ -225,8 +226,29 @@ figure a{display:block}
 <figure><a href="img/41-profile.jpg" target="_blank"><img src="img/41-profile.jpg" alt="The guest profile now shows the stay in his history, ready for his next booking." loading="lazy"></a><figcaption>The guest profile now shows the stay in his history, ready for his next booking.</figcaption></figure>
 </section>
 
+<section id="marhala" data-t="marhala rms wholesaler travel agency payment advance deposit ar account on account pay at hotel prepaid meal plan transfer balance a/r group master folio">
+ <span class="ch">Chapter 8</span><h2>Bookings From secureRMS Marhala</h2>
+<p>Travel agencies and wholesalers book many hotels through <b>secureRMS Marhala</b>. Each booking arrives in securePMS by itself, with the origin <b>MARHALA</b> and the market and source the agency was set up with. You don't need to type anything in. What you do need to know is how the stay is paid, because the agency usually settles it, not the guest.</p>
+<figure><a href="img/74-marhala-reservation.jpg" target="_blank"><img src="img/74-marhala-reservation.jpg" alt="A Marhala booking on the reservation screen. Created by API:Marhala, with the agency, meal plan and payment in the comments." loading="lazy"></a><figcaption>A Marhala booking on the reservation screen. Created by API:Marhala, with the agency, meal plan and payment in the comments.</figcaption></figure>
+<h3>The Payment Banner</h3>
+<p>Every Marhala booking shows a banner at the top of the <b>Reservation</b>, <b>Folio</b> and <b>Check In</b> screens. It tells you, before you speak to the guest, whether the stay is already paid and who the bill goes to.</p>
+<figure><a href="img/73-marhala-payment.jpg" target="_blank"><img src="img/73-marhala-payment.jpg" alt="The banner for a booking the agency prepaid in cash. The deposit is already on the folio." loading="lazy"></a><figcaption>The banner for a booking the agency prepaid in cash. The deposit is already on the folio.</figcaption></figure>
+<div class="ftab"><div class="cap">Fields on this screen</div><table class="fld"><tr><th>Field</th><th>What to enter</th><th>Required</th><th>Notes and rules</th></tr><tr><td>Payment: Cash / Card</td><td>The agency prepaid the stay. The banner shows the <b>advance deposit</b> and the agency's receipt number.</td><td>No</td><td>The deposit is posted once per booking, on the guest's folio. If the rooms are billed to a group, it sits on the group master folio, and the banner links to it.</td></tr><tr><td>Payment: AR (On Account)</td><td>The agency pays by invoice. The banner shows <b>Billed to A/R account</b> with the account number and company.</td><td>No</td><td>If the agency had no A/R account yet, one was opened. With the AR_MGMT right the number is a link to the account.</td></tr><tr><td>Payment: Pay at the Hotel</td><td>The guest pays you. No deposit was taken.</td><td>No</td><td>Treat it like any walk-in or direct booking.</td></tr><tr><td>Reference</td><td>The Marhala booking reference, shown in grey at the end of the banner.</td><td>No</td><td>Quote it when you speak to the agency.</td></tr></table></div>
+<h3>Checking In A Marhala Guest</h3>
+<p>When the stay is on an A/R account, or prepaid on the group master folio, check-in doesn't ask for a payment. The payment method on the Check In screen stays on <b>none</b>, and the <span class='ui'>Check In</span> button is ready straight away. For a cash or card prepayment the deposit is already on the folio, so check-in is unlocked too. Only <b>Pay at the Hotel</b> bookings go through the usual card or cash step.</p>
+<div class="warn">The hotel charges its own rate code. If the agency's total in Marhala is different from your bill, Marhala shows the difference to the agency. Don't change the rate in securePMS to match unless your revenue manager says so.</div>
+<h3>Billing The Agency At Check-Out</h3>
+<p>For an AR booking, the guest's extras (minibar, restaurant) are still the guest's to pay, unless the agency agreed otherwise. Whatever is left for the agency goes to its A/R account in one click.</p>
+<div class="ftab"><div class="cap">Fields on this screen</div><table class="fld"><tr><th>Field</th><th>What to enter</th><th>Required</th><th>Notes and rules</th></tr><tr><td>Transfer Balance To A/R</td><td>Moves the folio balance to the agency's A/R account as an invoice. The button shows the amount, for example <b>Transfer balance to A/R ($920.00)</b>.</td><td>Needs the AR_MGMT right</td><td>Shown only for AR bookings that are checked in or checked out, have a balance, and are not billed to a group master folio.</td></tr></table></div>
+<ol class="steps"><li>Open the folio and post any last charges.</li><li>Ask the guest to settle their own extras.</li><li>Click <span class='ui'>Transfer balance to A/R</span> in the banner.</li><li>The folio balance is now zero, so you can check the guest out on Cashiering.</li></ol>
+<h3>The A/R Account Page</h3>
+<p>Open <b>Finance › Accounts Receivable</b> and pick the agency. Below the invoices there is now a <b>Bookings On This Account</b> list, so the accounts team can see every stay the agency booked, not only the ones already invoiced.</p>
+<div class="ftab"><div class="cap">Fields on this screen</div><table class="fld"><tr><th>Field</th><th>What to enter</th><th>Required</th><th>Notes and rules</th></tr><tr><td>Reservation</td><td>Confirmation number. Click it to open the folio.</td><td>No</td><td></td></tr><tr><td>Guest</td><td>Last name, first name.</td><td>No</td><td></td></tr><tr><td>Arrival / Departure</td><td>Stay dates.</td><td>No</td><td></td></tr><tr><td>Status</td><td>RESERVED, CHECKED IN, CHECKED OUT or CANCELLED.</td><td>No</td><td></td></tr><tr><td>Reference</td><td>The Marhala booking reference.</td><td>No</td><td></td></tr><tr><td>Balance</td><td>What is still open on the folio.</td><td>No</td><td>Transfer it with the banner button, or with <b>Invoice A Reservation Balance To This Account</b> lower down.</td></tr></table></div>
+<div class="tip">A deposit the hotel holds can't be lowered from Marhala, and cancelling a booking in Marhala doesn't refund it. If the agency asks for money back, refund it here on the folio (6090 or 6091), as described in Checking A Guest Out.</div>
+</section>
+
 <section id="rooms" data-t="rooms management room status vacant clean dirty inspected out of order dnd availability">
- <span class="ch">Chapter 8</span><h2>Rooms And Availability</h2>
+ <span class="ch">Chapter 9</span><h2>Rooms And Availability</h2>
 <figure><a href="img/29-rooms.jpg" target="_blank"><img src="img/29-rooms.jpg" alt="Operations › Rooms Management. One card per room, with its status, open housekeeping work and guest requests." loading="lazy"></a><figcaption>Operations › Rooms Management. One card per room, with its status, open housekeeping work and guest requests.</figcaption></figure>
 <div class="ftab"><div class="cap">Fields on this screen</div><table class="fld"><tr><th>Field</th><th>What to enter</th><th>Required</th><th>Notes and rules</th></tr><tr><td>Search</td><td>Room number, type or housekeeper.</td><td>No</td><td></td></tr><tr><td>Status</td><td>OC, OD, VC, VD, VI, OO.</td><td>No</td><td>OC occupied clean · OD occupied dirty · VC vacant clean · VD vacant dirty · VI vacant inspected · OO out of order.</td></tr><tr><td>Type / Floor / Housekeeper</td><td>Narrow the cards.</td><td>No</td><td></td></tr><tr><td>DND only</td><td>Show only rooms on Do Not Disturb.</td><td>No</td><td></td></tr></table></div>
 <p>Click <span class='ui'>Open</span> on a card to change its status or housekeeper. <span class='ui'>Set DND</span> marks the room Do Not Disturb so housekeeping skips it. The tiles at the top count rooms in each state.</p>
@@ -235,7 +257,7 @@ figure a{display:block}
 </section>
 
 <section id="hk" data-t="housekeeping dashboard tasks assign start housekeepers clean departure stayover priority">
- <span class="ch">Chapter 9</span><h2>Housekeeping</h2>
+ <span class="ch">Chapter 10</span><h2>Housekeeping</h2>
 <p>Housekeeping supervisors work from the Housekeeping menu. Front desk staff can see room status but not assign work.</p>
 <figure><a href="img/30-hk.jpg" target="_blank"><img src="img/30-hk.jpg" alt="Housekeeping Dashboard: progress, today&#x27;s tasks in priority order, and each housekeeper&#x27;s workload." loading="lazy"></a><figcaption>Housekeeping Dashboard: progress, today's tasks in priority order, and each housekeeper's workload.</figcaption></figure>
 <h3>Creating A Task By Hand</h3>
@@ -246,7 +268,7 @@ figure a{display:block}
 </section>
 
 <section id="backoffice" data-t="room move message wake-up call lost found waitlist group block pickup">
- <span class="ch">Chapter 10</span><h2>Room Moves, Messages, Wake-Ups, Lost And Found, Waitlist And Groups</h2>
+ <span class="ch">Chapter 11</span><h2>Room Moves, Messages, Wake-Ups, Lost And Found, Waitlist And Groups</h2>
 <h3>Changing A Stay That Has Started</h3>
 <p><span class='ui'>Modify</span> works for checked-in guests too. Arrival date and room type are locked once the guest is in house; use Room Moves to change the room. Nights already charged keep their price.</p>
 <figure><a href="img/68-fixed-rate-filled.jpg" target="_blank"><img src="img/68-fixed-rate-filled.jpg" alt="Modifying an in-house booking as a manager, with a fixed rate of $450.00 a night." loading="lazy"></a><figcaption>Modifying an in-house booking as a manager, with a fixed rate of $450.00 a night.</figcaption></figure>
@@ -271,14 +293,14 @@ figure a{display:block}
 </section>
 
 <section id="rates" data-t="rates matrix rate code room type confidential weekday weekend rate administration">
- <span class="ch">Chapter 11</span><h2>Rates</h2>
+ <span class="ch">Chapter 12</span><h2>Rates</h2>
 <figure><a href="img/33-rates.jpg" target="_blank"><img src="img/33-rates.jpg" alt="Operations › Rates Management: every rate code against every room type, for today." loading="lazy"></a><figcaption>Operations › Rates Management: every rate code against every room type, for today.</figcaption></figure>
 <div class="ftab"><div class="cap">Fields on this screen</div><table class="fld"><tr><th>Field</th><th>What to enter</th><th>Required</th><th>Notes and rules</th></tr><tr><td>Confidential</td><td>Hide a rate's amount from staff without the rate permission.</td><td>No</td><td>Use for negotiated company rates.</td></tr><tr><td>Update Rate Amount</td><td>Change a rate code's weekday and weekend price for a room type.</td><td>Managers</td><td>Applies to new bookings. Existing bookings keep their price.</td></tr></table></div>
 <figure><a href="img/50-rateadmin.jpg" target="_blank"><img src="img/50-rateadmin.jpg" alt="Back Office › Rate Administration (managers): rate codes, seasons and rules." loading="lazy"></a><figcaption>Back Office › Rate Administration (managers): rate codes, seasons and rules.</figcaption></figure>
 </section>
 
 <section id="audit" data-t="night audit end of day eod business date no show due out room charge reports">
- <span class="ch">Chapter 12</span><h2>Night Audit</h2>
+ <span class="ch">Chapter 13</span><h2>Night Audit</h2>
 <p>The night audit closes the hotel's day. Only users with the Night Audit permission see it, under <b>Night Audit</b> (<span class='ui'>g e</span>).</p>
 <figure><a href="img/43-eod.jpg" target="_blank"><img src="img/43-eod.jpg" alt="Night Audit, before running: today&#x27;s business date, in-house count, and the guests who need a decision." loading="lazy"></a><figcaption>Night Audit, before running: today's business date, in-house count, and the guests who need a decision.</figcaption></figure>
 <h3>Before You Run It</h3>
@@ -291,7 +313,7 @@ figure a{display:block}
 </section>
 
 <section id="reports" data-t="reports arrivals occupancy revenue folio cashiering tax print export">
- <span class="ch">Chapter 13</span><h2>Reports</h2>
+ <span class="ch">Chapter 14</span><h2>Reports</h2>
 <p>Reports are under <b>Reports</b>. Every report has date filters at the top, can be printed, and opens the booking when you click a confirmation number. There are about thirty, in five groups:</p>
 <ul class="dots"><li><b>Front office:</b> Arrivals, Departures, In-House, Checked Out, No Shows, Cancellations, Reservations, Groups.</li><li><b>Rooms:</b> Room Status, Room Assignment, Room Moves.</li><li><b>Guests:</b> VIP, Birthdays, Preferences, Messages, Wake-Ups, Profiles, Guest History, Nationality.</li><li><b>Money:</b> Folios, Credit Card Payments, Refunds, Rate Changes, Cashiering, Tax.</li><li><b>Management:</b> Occupancy, Revenue, Statistics, Forecast, Discrepancy, User Activity.</li></ul>
 <figure><a href="img/46-rpt-arrivals.jpg" target="_blank"><img src="img/46-rpt-arrivals.jpg" alt="The Arrivals report." loading="lazy"></a><figcaption>The Arrivals report.</figcaption></figure>
@@ -302,7 +324,7 @@ figure a{display:block}
 </section>
 
 <section id="admin" data-t="users privileges role password configuration hotel currency tax appearance">
- <span class="ch">Chapter 14</span><h2>Users And Configuration (Managers)</h2>
+ <span class="ch">Chapter 15</span><h2>Users And Configuration (Managers)</h2>
 <h3>Adding A User</h3>
 <figure><a href="img/44-users.jpg" target="_blank"><img src="img/44-users.jpg" alt="Administration › Users." loading="lazy"></a><figcaption>Administration › Users.</figcaption></figure>
 <div class="ftab"><div class="cap">Fields on this screen</div><table class="fld"><tr><th>Field</th><th>What to enter</th><th>Required</th><th>Notes and rules</th></tr><tr><td>User</td><td>Sign-in name, for example AGENT01.</td><td>Yes</td><td>Capital letters and numbers. Can't be changed later.</td></tr><tr><td>Name</td><td>The person's full name.</td><td>Yes</td><td>Shown in the top bar and on every posting.</td></tr><tr><td>Password</td><td>First password.</td><td>Yes</td><td>At least 6 characters. Tick force change so they choose their own.</td></tr><tr><td>Role</td><td>Front Desk, Housekeeping, Night Audit, Sales, General Manager and others.</td><td>Yes</td><td>Sets the starting privileges.</td></tr><tr><td>Privileges</td><td>Tick what this person may do: CHECKIN, CHECKOUT, POSTING, CASHIERING, RESV_CREATE, RESV_CANCEL, HOUSEKEEPING, SETTINGS and more.</td><td>Yes</td><td>Screens and buttons a user lacks the privilege for are hidden or refused.</td></tr></table></div>
@@ -312,7 +334,7 @@ figure a{display:block}
 </section>
 
 <section id="pre" data-t="pre-check-in portal invite sweep pre-authorize card documents requests upgrades">
- <span class="ch">Chapter 15</span><h2>Pre-Check-In</h2>
+ <span class="ch">Chapter 16</span><h2>Pre-Check-In</h2>
  <p>The pre-check-in portal lets guests send their details, documents and requests before they arrive, so the desk has less to do at check-in.</p>
  <figure><img src="img/guest-experience.png" alt="securePMS Pre-Check-In screen showing pending documents, pending requests, invite sweep and pre-check-in authorisation" loading="lazy"><figcaption>Pre-Check-In: documents to verify, requests to review, the invite sweep and card pre-authorisation.</figcaption></figure>
  <ul class="dots">
@@ -325,7 +347,7 @@ figure a{display:block}
 </section>
 
 <section id="fin" data-t="finance GL batch post accounting period chart of accounts mapping guest ledger city ledger">
- <span class="ch">Chapter 16</span><h2>Finance</h2>
+ <span class="ch">Chapter 17</span><h2>Finance</h2>
  <p>The Finance screen links securePMS to the general ledger. It shows the business date, any unposted GL batches, the guest ledger balance (in-house and on-books) and the open city ledger balance.</p>
  <ul class="dots">
   <li><b>Post to G/L</b> sends the day's batch to the general ledger. Normally the end of day does this for you.</li>
@@ -337,12 +359,12 @@ figure a{display:block}
 </section>
 
 <section id="svc" data-t="in-room services sales catering events function">
- <span class="ch">Chapter 17</span><h2>In-Room Services, Sales and Catering</h2>
+ <span class="ch">Chapter 18</span><h2>In-Room Services, Sales and Catering</h2>
  <p><span class="ui">In-Room Services</span> holds guest service requests for the room. <span class="ui">Sales &amp; Catering</span> is where the sales team manages events and function bookings alongside the rooms they bring in. Your hotel will decide who has access to each.</p>
 </section>
 
 <section id="int" data-t="configuration settings hub interfaces devices payment gateway third party message log admin secureMIGRATE cloud sync failover connect your systems">
- <span class="ch">Chapter 18</span><h2>Configuration and Interfaces (Administrators)</h2>
+ <span class="ch">Chapter 19</span><h2>Configuration and Interfaces (Administrators)</h2>
  <p>Every setting lives on one page: <span class="ui">Administration</span> › <span class="ui">Configuration</span>. The tiles are grouped, with <b>Interfaces &amp; Devices</b> first, then General, Guest experience, Distribution, API &amp; AI, Licence &amp; access, and System &amp; maintenance. A module the hotel has switched off shows greyed out with a note to turn it on under <span class="ui">Editions &amp; Features</span>.</p>
  <figure><img src="img/config-hub.png" alt="securePMS Configuration hub with Interfaces and Devices first, then General, Guest experience, Distribution API and AI, Licence and access, System and maintenance" loading="lazy"><figcaption>The Configuration hub. Sample hotel.</figcaption></figure>
  <ul class="dots">
@@ -361,7 +383,7 @@ figure a{display:block}
 </section>
 
 <section id="roles" data-t="roles permissions access users">
- <span class="ch">Chapter 19</span><h2>Who Can Do What</h2>
+ <span class="ch">Chapter 20</span><h2>Who Can Do What</h2>
  <div class="scroll"><table><thead><tr><th>Role</th><th>Usually allowed</th><th>Usually not</th></tr></thead><tbody>
  <tr><td>Front desk agent</td><td>Check-in, checkout, payments, messages, room moves</td><td>Rate changes, adjustments over limit</td></tr>
  <tr><td>Reservations</td><td>Bookings, groups, waitlist</td><td>Postings and payments</td></tr>
@@ -381,7 +403,7 @@ figure a{display:block}
 </section>
 
 <section id="mkey" data-t="mobile key digital key lock vendor send email simulated revoke">
- <span class="ch">Chapter 20</span><h2>Mobile Keys</h2>
+ <span class="ch">Chapter 21</span><h2>Mobile Keys</h2>
  <p>A mobile key is issued against a checked-in booking, from the web <span class="ui">Mobile Keys</span> screen or from the mobile app. Both work on the same key records.</p>
  <ol class="steps">
   <li>Open the booking's key screen and press issue.</li>
@@ -393,7 +415,7 @@ figure a{display:block}
 </section>
 
 <section id="licdocs" data-t="licence letter invoice billing codes renewal bank payment pegasus operator">
- <span class="ch">Chapter 21</span><h2>Your Licence Letter and Invoice</h2>
+ <span class="ch">Chapter 22</span><h2>Your Licence Letter and Invoice</h2>
  <p>When Pegasus sets up or renews your hotel, the general manager receives an email from <b>support@securehotelsystems.com</b> with two PDF files attached: a licence letter and an invoice. The email also shows both documents, so you can read them without opening the attachments.</p>
  <h3>The Licence Letter</h3>
  <p>This is a formal letter on Pegasus Hospitality letterhead. It confirms which securePMS edition and add-on modules your hotel is licensed for, and the dates each one runs from and to. It also lists the licence code for each module and sets out the licence terms: the licence covers your property only, the codes must be kept confidential, and the software may not be copied or resold.</p>
@@ -405,7 +427,7 @@ figure a{display:block}
 </section>
 
 <section id="help" data-t="troubleshooting problems help support faq">
- <span class="ch">Chapter 22</span><h2>When Something Goes Wrong</h2>
+ <span class="ch">Chapter 23</span><h2>When Something Goes Wrong</h2>
  <details class="q"><summary>I press Sign in and nothing happens</summary><p>Refresh the page with Ctrl+F5. On the mobile app, close it fully and open it again so it loads the latest version.</p></details>
  <details class="q"><summary>The page says the security certificate isn't valid</summary><p>Use the full hotel address your manager gave you, including any port number. Don't click through the warning; tell IT.</p></details>
  <details class="q"><summary>I can't see a menu my colleague can see</summary><p>Menus follow your role. Ask a manager to check your permissions.</p></details>
@@ -418,7 +440,7 @@ figure a{display:block}
 <div class="nores hidden" id="nores">Nothing in the guide matches that. Try a simpler word, such as folio, audit or password.</div>
 </main>
 </div>
-<footer><img src="logo.png" alt="Pegasus Hospitality">securePMS User Guide · Version 2.1 · 12 December 2026 · Pegasus Hospitality. Screens are from a test hotel with sample guests and figures.</footer>
+<footer><img src="logo.png" alt="Pegasus Hospitality">securePMS User Guide · Version 2.2 · 30 December 2026 · Pegasus Hospitality. Screens are from a test hotel with sample guests and figures.</footer>
 <script>
 {
 const secs=[...document.querySelectorAll("main section")],toc=document.getElementById("toc");
