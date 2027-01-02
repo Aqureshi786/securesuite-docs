@@ -75,7 +75,7 @@ footer img{height:38px;width:auto;display:block;margin-bottom:10px}
 </style></head><body>
 <nav class="nav"><div class="in"><img src="logo.png" alt="Pegasus Hospitality"><b>secure<span>FIN</span> Change Log</b><input type="search" id="q" placeholder="Search this document" aria-label="Search this document"></div></nav>
 <header class="hero"><h1>secureFIN Change Log</h1><p>What changed in secureFIN and when, newest first, written for the people who use and support it.</p><div class="meta"><span>Newest first</span><span>From the secureFIN repository history</span></div></header>
-<div class="wrap"><nav class="toc" id="toc" aria-label="Contents"></nav><main id="main">
+<div class="wrap"><nav class="toc" id="toc" aria-label="Contents"></nav><main id="main"><section id="look0127"><span class="ch">2 January 2027</span><h2>One Look Across secureSuite</h2><ul class="dots"><li>secureFIN has the same look as the other secureSuite applications: a navy menu, light grey pages, navy buttons and the Inter font.</li><li>The sign-in page matches the other applications, with the Pegasus Hospitality logo.</li></ul></section>
 <section id="r3"><span class="ch">3 December 2026</span><h2>PostgreSQL Only, in Production</h2>
 <ul class="dots"><li>secureFIN now refuses to start in production without a PostgreSQL connection. It used to fall back quietly to a local SQLite file, which could hide a misconfigured install. SQLite needs an explicit setting and is for tests only.</li>
 <li>Connections are pinned to UTF-8. Found in live testing: on a database created with the SQL_ASCII default, text came back as bytes. Checked on PostgreSQL 16 with both encodings.</li>
