@@ -88,7 +88,7 @@ figure a{display:block}
 <header class="hero">
  <h1>securePMS User Guide</h1>
  <p>A screen-by-screen manual for front desk, reservations, housekeeping, night audit and managers. We follow one guest from his phone call to his check-out, and for every screen you get the real screenshot, the steps, and a table that explains each field: what to type, whether it's required, and what the system does with it.</p>
- <div class="meta"><span>Version 2.2</span><span>Updated 30 December 2026</span><span>23 chapters</span><span>59 screenshots</span></div>
+ <div class="meta"><span>Version 2.3</span><span>Updated 2 January 2027</span><span>23 chapters</span><span>60 screenshots</span></div>
 </header>
 
 <div class="wrap">
@@ -363,7 +363,7 @@ figure a{display:block}
  <p><span class="ui">In-Room Services</span> holds guest service requests for the room. <span class="ui">Sales &amp; Catering</span> is where the sales team manages events and function bookings alongside the rooms they bring in. Your hotel will decide who has access to each.</p>
 </section>
 
-<section id="int" data-t="configuration settings hub interfaces devices payment gateway third party message log admin secureMIGRATE cloud sync failover connect your systems">
+<section id="int" data-t="room types and rooms add rooms renumber licence configuration settings hub interfaces devices payment gateway third party message log admin secureMIGRATE cloud sync failover connect your systems">
  <span class="ch">Chapter 19</span><h2>Configuration and Interfaces (Administrators)</h2>
  <p>Every setting lives on one page: <span class="ui">Administration</span> › <span class="ui">Configuration</span>. The tiles are grouped, with <b>Interfaces &amp; Devices</b> first, then General, Guest experience, Distribution, API &amp; AI, Licence &amp; access, and System &amp; maintenance. A module the hotel has switched off shows greyed out with a note to turn it on under <span class="ui">Editions &amp; Features</span>.</p>
  <figure><img src="img/config-hub.png" alt="securePMS Configuration hub with Interfaces and Devices first, then General, Guest experience, Distribution API and AI, Licence and access, System and maintenance" loading="lazy"><figcaption>The Configuration hub. Sample hotel.</figcaption></figure>
@@ -372,6 +372,12 @@ figure a{display:block}
   <li><b>secureMIGRATE, Cloud Sync &amp; Failover and Connect Your Systems</b> used to be in the Administration menu. They are now tiles in the hub. The secureSuite apps open from the <span class="ui">secureSuite</span> menu.</li>
   <li><b>Hotel Configuration and Reservation Comments</b> are at the top of the Configuration page.</li>
  </ul>
+ <h3>Room Types And Rooms</h3>
+ <p>The hotel sets up its own room types and room numbers under <span class="ui">Administration</span> › <span class="ui">Configuration</span> › <span class="ui">Room Types And Rooms</span>, in the General group. You need the SETTINGS right.</p>
+ <figure><a href="img/75-rooms-setup.jpg" target="_blank"><img src="img/75-rooms-setup.jpg" alt="Adding rooms, with the list of the hotel's rooms underneath." loading="lazy"></a><figcaption>Adding rooms, with the list of the hotel's rooms underneath. The room types are at the top of the same page.</figcaption></figure>
+ <div class="ftab"><div class="cap">Fields on this screen</div><table class="fld"><tr><th>Field</th><th>What to enter</th><th>Required</th><th>Notes and rules</th></tr><tr><td>Code / Name</td><td>A short code and a name for a room type, for example DLX, Deluxe Room.</td><td>Yes</td><td>A type can't be removed while it is in use.</td></tr><tr><td>Adults / Children / Most guests</td><td>How many people the room type takes.</td><td>Filled for you</td><td>Change the numbers to suit the room.</td></tr><tr><td>Standard rate</td><td>The usual price of one night.</td><td>No</td><td></td></tr><tr><td>Overbooking</td><td>How many rooms of this type may be sold above the real number.</td><td>No</td><td>0 means none.</td></tr><tr><td>Room numbers</td><td>One number, a list or a range, for example 101-120, 201, 305A.</td><td>Yes</td><td>All of them get the room type you pick.</td></tr><tr><td>Floor / Class</td><td>The floor and the room class.</td><td>No</td><td>Leave Floor empty and it is worked out from the room number.</td></tr></table></div>
+ <ol class="steps"><li>Add the room types first and press <span class="ui">Add Type</span>.</li><li>Type the room numbers, pick the room type and press <span class="ui">Add Rooms</span>.</li><li>To change rooms later, tick them in the list. Then change their type, floor or class, give one a new number, or remove them.</li></ol>
+ <div class="warn"><b>When a change is refused.</b> A room with a guest or a booking can't be removed, renumbered or moved to another type. The same goes for a change that leaves a night with more bookings than rooms. If the message says the licence covers a certain number of rooms, ask Pegasus to change the licence. The rooms you already have keep working.</div>
  <h3>System Interfaces</h3>
  <p>System Interfaces opens at the top of the page, with one tile per kind of interface (POS, PBX, door locks, TV, Wi-Fi, GL, channel manager) and a <span class="ui">Set up</span> link on each.</p>
  <figure><img src="img/integrations.png" alt="securePMS System Interfaces screen with payment gateways, add interface form and message log" loading="lazy"><figcaption>Payment gateways, custom interfaces and the message log.</figcaption></figure>
@@ -418,11 +424,11 @@ figure a{display:block}
  <span class="ch">Chapter 22</span><h2>Your Licence Letter and Invoice</h2>
  <p>When Pegasus sets up or renews your hotel, the general manager receives an email from <b>support@securehotelsystems.com</b> with two PDF files attached: a licence letter and an invoice. The email also shows both documents, so you can read them without opening the attachments.</p>
  <h3>The Licence Letter</h3>
- <p>This is a formal letter on Pegasus Hospitality letterhead. It confirms which securePMS edition and add-on modules your hotel is licensed for, and the dates each one runs from and to. It also lists the licence code for each module and sets out the licence terms: the licence covers your property only, the codes must be kept confidential, and the software may not be copied or resold.</p>
+ <p>This is a formal letter on Pegasus Hospitality letterhead. It confirms which securePMS edition and add-on modules your hotel is licensed for, and the dates each one runs from and to. If the securePMS licence goes by rooms, the letter shows how many rooms it covers. It also lists the licence code for each module and sets out the licence terms: the licence covers your property only, the codes must be kept confidential, and the software may not be copied or resold.</p>
  <div class="tip"><b>Keep the codes safe.</b> Codes are tied to your property and won't work anywhere else. Pegasus support usually applies them for you. If you're asked to enter one yourself, use Settings › Licence.</div>
  <p>securePMS starts reminding administrators 30 days before a licence ends. A licence that isn't renewed has a grace period of up to 30 days.</p>
  <h3>The Invoice</h3>
- <p>The invoice shows an invoice number (for example INV-2026-0001), the invoice date, the due date and the billing period. Underneath are one line for the securePMS edition and one line for each add-on, then the total due in $. Payment details and terms are at the bottom. Quote the invoice number as the reference when you pay.</p>
+ <p>The invoice shows an invoice number (for example INV-2026-0001), the invoice date, the due date and the billing period. Underneath are one line for the securePMS edition and one line for each add-on, then the total due in $. If securePMS is priced per room, its line shows the number of rooms and the price of each, for example 24 rooms at $4.00. Payment details and terms are at the bottom. Quote the invoice number as the reference when you pay.</p>
  <p>There is one invoice per billing period. If Pegasus sends the same month's invoice again, it keeps the same number. If anything on the letter or invoice doesn't match what you ordered, reply to the email.</p>
 </section>
 
@@ -440,7 +446,7 @@ figure a{display:block}
 <div class="nores hidden" id="nores">Nothing in the guide matches that. Try a simpler word, such as folio, audit or password.</div>
 </main>
 </div>
-<footer><img src="logo.png" alt="Pegasus Hospitality">securePMS User Guide · Version 2.2 · 30 December 2026 · Pegasus Hospitality. Screens are from a test hotel with sample guests and figures.</footer>
+<footer><img src="logo.png" alt="Pegasus Hospitality">securePMS User Guide · Version 2.3 · 2 January 2027 · Pegasus Hospitality. Screens are from a test hotel with sample guests and figures.</footer>
 <script>
 {
 const secs=[...document.querySelectorAll("main section")],toc=document.getElementById("toc");

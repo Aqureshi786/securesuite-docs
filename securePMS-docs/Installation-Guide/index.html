@@ -74,7 +74,7 @@ footer img{height:38px;width:auto;display:block;margin-bottom:10px}
 
 </style></head><body>
 <nav class="nav"><div class="in"><img src="logo.png" alt="Pegasus Hospitality"><b>secure<span>PMS</span> Installation Guide</b><input type="search" id="q" placeholder="Search this document" aria-label="Search this document"></div></nav>
-<header class="hero"><h1>securePMS Installation Guide</h1><p>How to install securePMS on a hotel’s own server for On-Prem or Hybrid, check it, keep it updated and add further hotels. For the hotel IT team working with a Pegasus engineer.</p><div class="meta"><span>Version 1.0</span><span>December 2026</span><span>8 steps</span></div></header>
+<header class="hero"><h1>securePMS Installation Guide</h1><p>How to install securePMS on a hotel’s own server for On-Prem or Hybrid, check it, keep it updated and add further hotels. For the hotel IT team working with a Pegasus engineer.</p><div class="meta"><span>Version 1.4</span><span>January 2027</span><span>10 steps</span></div></header>
 <div class="wrap"><nav class="toc" id="toc" aria-label="Contents"></nav><main id="main">
 
 <section id="before"><span class="ch">Step 0</span><h2>Before You Start</h2>
@@ -97,6 +97,7 @@ footer img{height:38px;width:auto;display:block;margin-bottom:10px}
 </section>
 <section id="web"><span class="ch">Step 5</span><h2>Web Server and Certificate</h2>
 <ol class="steps"><li>Install nginx and the TLS certificate.</li><li>Add a server block for the hotel's address that passes requests to securePMS's local port.</li><li>Every hotel address needs its own server block. If an address has none, nginx falls back to its default site and staff may see the wrong hotel or an error page.</li><li>Reload nginx.</li></ol>
+<div class="tip"><b>In the Pegasus cloud</b> one certificate covers every hotel and application address, and the server checks once a day whether it is due for renewal. To see that the daily check is running, use <span class="ui">systemctl status hotel-cert.timer</span>. Don't remove the <span class="ui">_validation-persist</span> record from DNS, because the renewal depends on it.</div>
 </section>
 <section id="check"><span class="ch">Step 6</span><h2>Checks Before Handing Over</h2>
 <div class="scroll"><table><thead><tr><th>Check</th><th>What good looks like</th></tr></thead><tbody>
@@ -114,11 +115,52 @@ footer img{height:38px;width:auto;display:block;margin-bottom:10px}
 <p>Screen and template changes take effect without a restart; changes to the application code need one.</p>
 </section>
 <section id="newh"><span class="ch">Step 8</span><h2>Adding Another Hotel</h2>
-<ol class="steps"><li>Create its database.</li><li>Add the hotel and its address in the Operator Console.</li><li>Add the DNS record and an nginx server block for its address.</li><li>Run the Step 6 checks on the new address.</li></ol>
+<ol class="steps"><li>Create its database.</li><li>Add the hotel and its address in the Operator Console.</li><li>Add the DNS record and an nginx server block for its address.</li><li>Open the hotel's page, fill in <span class="ui">Hotel Profile</span> (number of rooms, star class, hotel type, address, contact and public IP) and press Save Profile.</li><li>Under Edition &amp; add-ons, choose how the securePMS licence counts rooms and set its price. See Licence By Rooms below.</li><li>Sign in to the hotel's own securePMS and open <span class="ui">Administration</span> › <span class="ui">Configuration</span> › <span class="ui">Room Types And Rooms</span>. Add the room types first, then the rooms. You can type a range, for example 101-120, or a list such as 201, 305A.</li><li>Set the prices of each room type there too.</li><li>Run the Step 6 checks on the new address.</li></ol><p>A room that has a guest or a booking can't be removed, renumbered or moved to another type. A change that would leave a night with more bookings than rooms is refused too. Changing rooms needs the SETTINGS privilege in the hotel's securePMS.</p>
+<h3>Licence By Rooms</h3>
+<p>Only the securePMS licence can go by rooms. Add-ons keep a fixed price.</p>
+<div class="scroll"><table><thead><tr><th>Setting</th><th>Choices</th></tr></thead><tbody>
+<tr><td>Licence by</td><td><b>No room limit</b>, <b>Number of rooms</b> (an exact number), or <b>Room band</b>: 1 to 99, 100 to 499, 500 to 999, 1,000 to 1,499, 1,500 to 1,999, or 2,000 and more.</td></tr>
+<tr><td>Edition price</td><td><b>Fixed amount</b>, or <b>Per room</b>. Per room is the price times the hotel's total rooms, also when the licence is by band. For example, 24 rooms at $4.00 is $96.00 a month.</td></tr></tbody></table></div>
+<ol class="steps"><li>Choose both on the hotel's page and press <span class="ui">Save Licence And Price</span>. A licence that was already issued is issued again with the same dates.</li><li>If the hotel runs on its own server (On-Premise or Hybrid), send it the new licence code and enter it there. Do this again whenever its licensed rooms change.</li></ol>
+<p>The invoice shows the rooms and the price per room, and the licence letter shows the rooms covered. If a hotel has more rooms than its licence covers, the console shows a warning and the hotel can't add rooms. Its existing rooms, guests and bookings keep working. Hotels licensed before this stay as they are until you choose a room licence for them.</p>
+</section>
+<section id="allh"><span class="ch">Step 9</span><h2>All Hotels And Apps</h2>
+<p>In the Pegasus cloud, hotels are managed once, in the Operator Console under <span class="ui">All Hotels And Apps</span>. The page lists every hotel and shows whether it is Ready in each application. A hotel added here is created in the applications it uses, each with its own data and its own address, such as <span class="ui">grandhotel.hk.securehotelsystems.com:9090</span>.</p>
+<p>It replaces the separate operator consoles of secureHR, secureHSIA, secureLOYALTY, securePOS, secureSIGNAGE and secureSPA, which are closed.</p>
+<h3>Switching It On, Once</h3>
+<ol class="steps"><li>Choose the hotel that keeps the data already in the applications. Only one hotel can have it, and the choice can't be changed on this page later.</li><li>Enter the operator's sign-in e-mail. That account is copied into each new hotel with the password it has at that moment.</li><li>Press <b>Switch On</b>.</li><li>Press <b>Connect</b> beside a hotel, or <b>Connect All Hotels</b>. Hotels added later connect by themselves once they are active.</li></ol>
+<h3>Daily Use</h3>
+<div class="scroll"><table><thead><tr><th>What you do</th><th>What happens in the applications</th></tr></thead><tbody>
+<tr><td>Rename a hotel</td><td>The new name arrives within about a minute. The name on bills is changed inside securePMS, under Settings.</td></tr>
+<tr><td>Suspend or reopen a hotel</td><td>Its application addresses close or open again.</td></tr>
+<tr><td>Switch an application on for a hotel</td><td>An application the hotel doesn't use says <b>Off</b>. Press <b>Switch On</b> beside it, and it turns to Ready within about a minute. If the page says a licence is needed, make it on the hotel's own page.</td></tr>
+<tr><td>Switch an application off for a hotel</td><td>Done on the hotel's own page, in the add-on list. The hotel can no longer open the application. Its data stays; nothing is ever deleted.</td></tr>
+<tr><td>Set the employee limit of secureHR</td><td>Set it under Products &amp; Licensing, Capacity. secureHR receives it.</td></tr>
+<tr><td>Switch secureBizTalk on</td><td>Per hotel, on the same page.</td></tr></tbody></table></div>
+<div class="tip"><b>A hotel is not Ready?</b> The reason is written under its row, with how many minutes ago it was last tried. The console keeps trying by itself; <b>Try Again Now</b> sends it at once. "Does not open yet" means the web address still needs its DNS record or certificate.</div>
+<p>secureRMS Marhala serves travel companies, so its companies stay in its own console. The page links to it.</p>
+<h3>On-Premise Hotels</h3>
+<p>The row of an on-premise hotel says <b>On-Premise</b>, because its applications run at the hotel and are not connected here. If Hybrid is set up for the hotel, the row also shows when its own securePMS server was last heard from. The other applications don't report from the hotel.</p>
+<div class="scroll"><table><thead><tr><th>Changing the hotel type</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Cloud to On-Premise</td><td>Nothing is moved or deleted. Applications the hotel already used in the cloud stay open until you press <b>Close Its Cloud Applications</b> on its row. Their data is kept, and the same place opens them again. securePMS and secureFIN stay open in the cloud.</td></tr>
+<tr><td>On-Premise to Cloud</td><td>The cloud applications open again with the data they had. Anything entered at the hotel does not come along by itself.</td></tr></tbody></table></div><h3>Hybrid Hotels</h3><p>A Hybrid hotel runs securePMS on its own server and keeps a copy in the cloud. Its other applications stay connected on All Hotels, and its row shows when the hotel's server was last heard from.</p><ol class="steps"><li>On the hotel's page, set Deployment to <span class="ui">Hybrid</span> and save. This does not start the copying yet.</li><li>Open the Hybrid settings from the link beside it and connect the hotel's own server there.</li></ol><p>While the hotel's own server is live, the cloud copy accepts no entries. Change the hotel's rooms on its own server. A cloud application, such as the restaurant, can't post a charge to the cloud copy during that time.</p>
+</section>
+<section id="cost"><span class="ch">Step 10</span><h2>Hosting Cost And Server Pages</h2>
+<p>These pages are in the Operator Console under <span class="ui">Utilities</span>. They cover all hotels on the server.</p>
+<h3>Hosting Cost</h3>
+<p>Shows what it costs to host all hotels, and each hotel, per day, month and year. The cost is split into data (disk and backups), compute (servers) and transactions (internet traffic and load balancer). The same setup is priced on Microsoft Azure, Oracle Cloud, Google Cloud, Amazon AWS, DigitalOcean and Hetzner.</p>
+<ol class="steps"><li>Open <span class="ui">Hosting Cost</span> and press <span class="ui">Measure Now</span> the first time. After that the console records usage by itself.</li><li>Under Usage, choose <b>Measured on our server now</b>, or <b>As busy hotels, by number of rooms</b> to plan for working hotels. Fill in the number of rooms in each Hotel Profile first. A hotel without one counts as 100 rooms.</li><li>Choose a platform and press Show. <b>Cost By Platform</b> compares them all, and <b>Cost By Hotel</b> lists each hotel on the one you chose.</li><li>Read <b>Future Cost</b> for 3, 6, 12 and 24 months ahead. With measured usage it needs 14 full days of records, and the page says how many it has.</li><li>Open <b>Assumptions</b> or <b>Prices Of The Platforms</b> at the bottom to change a value. To compare your own server, enter its monthly cost under Assumptions.</li></ol>
+<div class="warn"><b>These are estimates.</b> They use list prices in $ read on 2 January 2027, before tax and without contracts or paid support. The prices don't update by themselves. Managed databases are not included. Platforms marked Not usable now are shown for comparison only.</div>
+<p>Every console user can read the page and use Download For Excel. Measuring and changing values needs the manage level.</p>
+<h3>Database, Server And Change Log</h3>
+<div class="scroll"><table><thead><tr><th>Page</th><th>What it shows</th></tr></thead><tbody>
+<tr><td>Database</td><td>The size of each hotel's databases in PostgreSQL, securePMS and the other applications together, and how fast they grow. Shared By All Hotels is what the hotels use in common. <b>Sample now</b> updates today's figure.</td></tr>
+<tr><td>Server &amp; maintenance</td><td>For each hotel, the size of its securePMS database, its business date and its number of reservations. Backups On Disk counts the hotels' database backups and shows the newest.</td></tr>
+<tr><td>Change log (under Administration)</td><td>Choose a hotel to see what its staff changed inside securePMS as well. Those times are in UTC.</td></tr></tbody></table></div>
 </section>
 <div class="nores hidden" id="nores">Nothing here matches that. Try a simpler word.</div>
 </main></div>
-<footer><img src="logo.png" alt="Pegasus Hospitality">securePMS Installation Guide · December 2026 · Pegasus Hospitality. Names and figures in examples are sample data.</footer>
+<footer><img src="logo.png" alt="Pegasus Hospitality">securePMS Installation Guide · January 2027 · Pegasus Hospitality. Names and figures in examples are sample data.</footer>
 <script>
 {
 const secs=[...document.querySelectorAll("main section")],toc=document.getElementById("toc");
